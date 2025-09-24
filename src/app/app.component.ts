@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
 import { IonicModule } from '@ionic/angular';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
-  template: `<router-outlet></router-outlet>`,
-  standalone: true, // importante
-  imports: [IonicModule] //
+  standalone: true,
+  imports: [IonicModule, RouterModule] // RouterModule necessário para router-outlet
 })
-export class AppComponent {
-  constructor() {}
-}
+export class AppComponent {}

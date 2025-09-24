@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+<!-- dashboard.page.html -->
+>>>>>>> 24579fb1 (alterações porem com erros)
 <ion-header class="ion-text-center">
   <h3>Painel de Sistemas</h3>
 </ion-header>
@@ -5,6 +9,7 @@
 <ion-content class="ion-padding">
   <ion-grid fixed>
     <ion-row class="ion-justify-content-start ion-align-items-start">
+<<<<<<< HEAD
       @for (sistema of sistemas; track sistema.id) {
         <ion-col size="12" size-md="6" size-lg="3">
           <ion-card button [routerLink]="sistema.rota" [queryParams]="{ id: sistema.id }" [color]="sistema.cor">
@@ -18,6 +23,19 @@
           </ion-card>
         </ion-col>
       }
+=======
+      <ion-col *ngFor="let sistema of sistemas" size="12" size-md="6" size-lg="3">
+        <ion-card button [routerLink]="sistema.rota" [color]="sistema.cor">
+          <ion-card-header>
+            <ion-card-title>{{ sistema.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ sistema.descricao }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content class="ion-text-center">
+            <ion-icon size="large" [name]="sistema.icone"></ion-icon>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+>>>>>>> 24579fb1 (alterações porem com erros)
     </ion-row>
   </ion-grid>
 </ion-content>

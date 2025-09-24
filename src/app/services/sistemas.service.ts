@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { Observable } from "rxjs";
@@ -20,10 +21,39 @@ export class SistemasService {
   // Busca sistemas filhos
   getSistemasFilhos(parentId: number): Observable<Sistema[]> {
     return this.http.get<Sistema[]>(`${this.apiUrl}/${parentId}/filhos`);
+=======
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { AuthService } from './auth.service'; // para pegar o token
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SistemasService {
+  private apiUrl = 'http://localhost:3000/sistemas';
+
+  constructor(private http: HttpClient, private auth: AuthService) {}
+
+  // Lista apenas os sistemas permitidos para o usuário logado
+  getSistemas(): Observable<any> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${this.auth.getAccessToken()}`
+    });
+    debugger;
+    return this.http.get(this.apiUrl, { headers });
+>>>>>>> 24579fb1 (alterações porem com erros)
   }
 
   // Exemplo: rota protegida do sistema "register"
   acessarRegister(): Observable<any> {
+<<<<<<< HEAD
     return this.http.get(`${this.apiUrl}/register`);
+=======
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${this.auth.getAccessToken()}`
+    });
+    return this.http.get(`${this.apiUrl}/register`, { headers });
+>>>>>>> 24579fb1 (alterações porem com erros)
   }
 }

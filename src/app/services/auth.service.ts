@@ -7,8 +7,13 @@ import { environment } from "src/environments/environment";
   providedIn: "root",
 })
 export class AuthService {
+<<<<<<< HEAD
   private apiUrl = `${environment.apiUrl}/auth`;
   private accessToken: string | null = localStorage.getItem("accessToken");
+=======
+  private apiUrl = "http://localhost:3000/auth";
+  private accessToken: string | null = null;
+>>>>>>> 24579fb1 (alterações porem com erros)
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -70,9 +75,14 @@ export class AuthService {
       return false;
     }
   }
+<<<<<<< HEAD
 
   // === Controle de Permissões ===
   hasPermission(systemId: string): boolean {
+=======
+  hasPermission(systemId: string): boolean {
+    // exemplo: pega do localStorage ou do token decodificado
+>>>>>>> 24579fb1 (alterações porem com erros)
     const permissions = JSON.parse(localStorage.getItem("permissions") || "[]");
     return permissions.includes(systemId);
   }

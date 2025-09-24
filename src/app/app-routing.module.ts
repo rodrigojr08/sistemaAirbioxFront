@@ -22,11 +22,16 @@ export const routes: Routes = [
         path: "dashboard",
         loadComponent: () =>
           import("./pages/principal/dashboard/dashboard.page").then(
+<<<<<<< HEAD
             (m) => m.DashboardPage,
+=======
+            (m) => m.DashboardPage
+>>>>>>> 24579fb1 (alterações porem com erros)
           ),
         data: { title: "Dashboard" },
       },
       {
+<<<<<<< HEAD
         path: "sistemas/usuarios",
         loadComponent: () =>
           import("./pages/principal/sistemas/usuarios/usuarios.page").then(
@@ -188,6 +193,16 @@ export const routes: Routes = [
         data: { title: "Buscar Tabuleiro" },
         canMatch: [authGuard],
       },
+=======
+        path: "sistemas/register",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/register/register.page").then(
+            (m) => m.RegisterPage
+          ),
+        data: { title: "Criar Usuário" },
+        canMatch: [authGuard],
+      },
+>>>>>>> 24579fb1 (alterações porem com erros)
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
@@ -195,6 +210,7 @@ export const routes: Routes = [
     path: "sistemas/:id",
     loadComponent: () =>
       import("./pages/principal/sistema-detalhe/sistema-detalhe.page").then(
+<<<<<<< HEAD
         (m) => m.SistemaDetalhePage,
       ),
     canMatch: [authGuard],
@@ -202,5 +218,13 @@ export const routes: Routes = [
   {
     path: "**",
     redirectTo: "login",
+=======
+        (m) => m.SistemaDetalhePage
+      ),
+    canMatch: [authGuard],
+  },
+  { 
+    path: "**", redirectTo: "login" 
+>>>>>>> 24579fb1 (alterações porem com erros)
   },
 ];
