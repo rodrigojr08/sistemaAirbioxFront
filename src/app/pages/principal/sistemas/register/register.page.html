@@ -1,0 +1,28 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Cadastrar Novo Usuário</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid fixed>
+      <form [formGroup]="form">
+        <ion-item>
+          <ion-label class="labels" position="stacked">Nome de Usuário</ion-label>
+          <ion-input type="text" formControlName="username"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label class="labels" position="stacked">Email</ion-label>
+          <ion-input type="text" formControlName="email"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label class="labels" position="stacked">Senha</ion-label>
+          <ion-input type="password" formControlName="password"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="register()" [disabled]="form.invalid">
+          Registrar
+        </ion-button>
+      </form>
+  </ion-grid>
+</ion-content>
