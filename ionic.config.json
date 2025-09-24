@@ -1,0 +1,7 @@
+{
+  "name": "sistema-login-front",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

@@ -1,0 +1,4 @@
+ion-item[disabled] {
+  opacity: 0.5;          // deixa esmaecido
+  pointer-events: none;  // bloqueia clique
+}
