@@ -1,0 +1,22 @@
+<!-- dashboard.page.html -->
+<ion-header class="ion-text-center">
+  <h3>Painel de Sistemas</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid fixed>
+    <ion-row class="ion-justify-content-start ion-align-items-start">
+      <ion-col *ngFor="let sistema of sistemas" size="12" size-md="6" size-lg="3">
+        <ion-card button [routerLink]="sistema.rota" [color]="sistema.cor">
+          <ion-card-header>
+            <ion-card-title>{{ sistema.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ sistema.descricao }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content class="ion-text-center">
+            <ion-icon size="large" [name]="sistema.icone"></ion-icon>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

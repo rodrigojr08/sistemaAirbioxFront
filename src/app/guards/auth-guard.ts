@@ -1,8 +1,11 @@
-import { inject } from '@angular/core';
-import { CanMatchFn, Router } from '@angular/router';
-import { AuthService } from '../services/auth.service';
+import { inject } from "@angular/core";
+import { CanActivateFn, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from "@angular/router";
+import { AuthService } from "../services/auth.service";
 
-export const authGuard: CanMatchFn = () => {
+export const authGuard: CanActivateFn = (
+  route: ActivatedRouteSnapshot,
+  state: RouterStateSnapshot
+) => {
   const authService = inject(AuthService);
   const router = inject(Router);
 
@@ -10,7 +13,6 @@ export const authGuard: CanMatchFn = () => {
     return true;
   }
 
-  // Redireciona para login
-  router.navigate(['/login']);
+  authService.logout();
   return false;
 };

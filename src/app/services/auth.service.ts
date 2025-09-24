@@ -4,16 +4,20 @@ import { BehaviorSubject } from "rxjs";
 import { Router } from "@angular/router";
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: "root",
 })
 export class AuthService {
-  private apiUrl = 'http://localhost:3000/auth';
+  private apiUrl = "http://localhost:3000/auth";
   private accessToken: string | null = null;
 
   constructor(private http: HttpClient, private router: Router) {}
 
   register(username: string, email: string, password: string) {
-    return this.http.post(`${this.apiUrl}/register`, { username, email, password });
+    return this.http.post(`${this.apiUrl}/register`, {
+      username,
+      email,
+      password,
+    });
   }
 
   login(username: string, password: string) {
@@ -22,7 +26,7 @@ export class AuthService {
 
   setAccessToken(token: string) {
     this.accessToken = token;
-    localStorage.setItem("accessToken", token); // 🔑 persistir token
+    localStorage.setItem("accessToken", token);
   }
 
   getAccessToken() {
@@ -52,5 +56,10 @@ export class AuthService {
     } catch {
       return false;
     }
+  }
+  hasPermission(systemId: string): boolean {
+    // exemplo: pega do localStorage ou do token decodificado
+    const permissions = JSON.parse(localStorage.getItem("permissions") || "[]");
+    return permissions.includes(systemId);
   }
 }

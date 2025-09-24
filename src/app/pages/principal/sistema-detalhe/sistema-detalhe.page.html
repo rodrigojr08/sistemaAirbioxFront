@@ -1,0 +1,34 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Sistemas disponíveis</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid fixed>
+    <ion-row>
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="3"
+        *ngFor="let sistema of sistemasFilhos"
+      >
+        <ion-card
+          button
+          (click)="abrirSistema(sistema)"
+          [color]="sistema.cor || 'secondary'"
+        >
+          <ion-card-header>
+            <ion-card-title>{{ sistema.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ sistema.descricao }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content class="ion-text-center">
+            <ion-icon
+              *ngIf="sistema.icone"
+              size="large"
+              [name]="sistema.icone"
+            ></ion-icon>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

@@ -1,36 +1,52 @@
-import { Routes } from '@angular/router';
-import { MainPage } from './pages/principal/main.page';
-import { authGuard } from './guards/auth-guard';
+import { Routes } from "@angular/router";
+import { MainPage } from "./pages/principal/main.page";
+import { authGuard } from "./guards/auth-guard";
 
 export const routes: Routes = [
   {
-    path: '',
+    path: "",
+    redirectTo: "login",
+    pathMatch: "full",
+  },
+  {
+    path: "login",
+    loadComponent: () =>
+      import("./pages/login/login.page").then((m) => m.LoginPage),
+  },
+  {
+    path: "",
     component: MainPage,
+    canActivate: [authGuard],
     children: [
       {
-        path: 'dashboard',
+        path: "dashboard",
         loadComponent: () =>
-          import('./pages/principal/sistemas/dashboard/dashboard.page')
-            .then(m => m.DashboardPage),
-        canMatch: [authGuard],
-        data: { title: 'Página Principal' },
+          import("./pages/principal/dashboard/dashboard.page").then(
+            (m) => m.DashboardPage
+          ),
+        data: { title: "Dashboard" },
       },
       {
-        path: 'sistemas/register',
+        path: "sistemas/register",
         loadComponent: () =>
-          import('./pages/principal/sistemas/register/register.page')
-            .then(m => m.RegisterPage),
+          import("./pages/principal/sistemas/register/register.page").then(
+            (m) => m.RegisterPage
+          ),
+        data: { title: "Criar Usuário" },
         canMatch: [authGuard],
-        data: { title: 'Registrar Usuários' },
       },
-      { path: '', pathMatch: 'full', redirectTo: 'dashboard' }
+      { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
   {
-    path: 'login',
+    path: "sistemas/:id",
     loadComponent: () =>
-      import('./pages/login/login.page').then(m => m.LoginPage),
+      import("./pages/principal/sistema-detalhe/sistema-detalhe.page").then(
+        (m) => m.SistemaDetalhePage
+      ),
+    canMatch: [authGuard],
   },
-  // ✅ apenas um catch-all no final
-  { path: '**', redirectTo: 'login' },
+  { 
+    path: "**", redirectTo: "login" 
+  },
 ];

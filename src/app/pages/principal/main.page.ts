@@ -1,48 +1,48 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { SHARED_IMPORTS } from './../../shared/shared-imports';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
-import { filter, map, mergeMap } from 'rxjs/operators';
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { filter } from 'rxjs/operators';
 import { AuthService } from './../../services/auth.service';
-
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationService } from 'src/app/services/navigation.service';
 
 @Component({
-  selector: 'main',
+  selector: "main",
   standalone: true,
   imports: [SHARED_IMPORTS],
-  templateUrl: './main.page.html',
-  styleUrls: ['./main.page.scss'],
+  templateUrl: "./main.page.html",
+  styleUrls: ["./main.page.scss"],
 })
 export class MainPage implements OnInit {
-  pageTitle = 'Página Principal';
   isDashboard = false;
+  private router = inject(Router);
+  private auth = inject(AuthService);
+  private destroyRef = inject(DestroyRef);
 
-  constructor(private router: Router, private route: ActivatedRoute, private auth: AuthService) { }
+  constructor(
+    private navService: NavigationService
+  ) {}
 
   ngOnInit() {
-      this.router.events
+    this.router.events
       .pipe(
-        filter(e => e instanceof NavigationEnd),
-        map(() => {
-          let r = this.route.root;
-          while (r.firstChild) {
-            r = r.firstChild;
-          }
-          return { data: r.snapshot.data, url: this.router.url };
-        })
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
       )
-      .subscribe(({ data, url }) => {
-        this.pageTitle = data['title'] ?? 'App';
-        this.isDashboard = url === '/dashboard';
+      .subscribe((e) => {
+        this.isDashboard = e.urlAfterRedirects === '/dashboard';
       });
   }
 
-    isActive(route: string): boolean {
+  voltar() {
+    this.navService.back();
+  }
+
+  isActive(route: string): boolean {
     return this.router.url === route;
   }
 
-    logout() {
+  logout() {
     this.auth.logout();
   }
-
 }

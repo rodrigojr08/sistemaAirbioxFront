@@ -9,18 +9,12 @@
   </ion-header>
   <ion-content class="ion-padding">
     <ion-list>
-      <ion-item 
-        routerLink="/dashboard" 
-        routerLinkActive="active" 
-        [routerLinkActiveOptions]="{ exact: true }"
+      <ion-item routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
         [disabled]="isActive('/dashboard')">
         Dashboard
       </ion-item>
 
-      <ion-item 
-        routerLink="/sistemas/register" 
-        routerLinkActive="active" 
-        [routerLinkActiveOptions]="{ exact: true }"
+      <ion-item routerLink="/sistemas/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
         [disabled]="isActive('/sistemas/register')">
         Criar Usuário
       </ion-item>
@@ -37,8 +31,10 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      @if (!isDashboard){
-      <ion-back-button defaultHref="/dashboard"></ion-back-button>
+      @if (!isDashboard) {
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
       }
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
@@ -52,5 +48,5 @@
 </ion-header>
 
 <ion-content id="main-content" class="ion-padding">
-    <ion-router-outlet></ion-router-outlet>
+  <ion-router-outlet></ion-router-outlet>
 </ion-content>
