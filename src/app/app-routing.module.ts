@@ -35,6 +35,24 @@ export const routes: Routes = [
         data: { title: "Criar Usuário" },
         canMatch: [authGuard],
       },
+      {
+        path: "sistemas/gestao-horaria",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/gestao-horaria/gestao-horaria.page"
+          ).then((m) => m.GestaoHorariaPage),
+        data: { title: "Gestão Horária" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/gestao-horaria/registro-mensal",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/gestao-horaria/registros-mensal/registros-mensal.page"
+          ).then((m) => m.RegistrosMensalPage),
+        data: { title: "Gestão Horária" },
+        canMatch: [authGuard],
+      },
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
@@ -46,7 +64,8 @@ export const routes: Routes = [
       ),
     canMatch: [authGuard],
   },
-  { 
-    path: "**", redirectTo: "login" 
+  {
+    path: "**",
+    redirectTo: "login",
   },
 ];

@@ -2,7 +2,7 @@
 <ion-menu contentId="main-content">
   <ion-header>
     <ion-toolbar>
-      <ion-title>
+      <ion-title >
         <img src="assets/logo_airbiox.png" alt="Logo" style="height: 32px;" />
       </ion-title>
     </ion-toolbar>
@@ -18,6 +18,12 @@
         [disabled]="isActive('/sistemas/register')">
         Criar Usuário
       </ion-item>
+
+      <ion-item routerLink="/sistemas/gestao-horaria" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        [disabled]="isActive('/sistemas/gestao-horaria')">
+        Gestão Horária
+      </ion-item>
+
     </ion-list>
   </ion-content>
   <ion-footer>
@@ -39,7 +45,7 @@
       <ion-menu-button></ion-menu-button>
     </ion-buttons>
     <ion-title>
-      <img src="assets/logo_airbiox.png" alt="Logo" style="height: 32px; vertical-align: middle; margin-right: 8px;" />
+      <img src="assets/logo_airbiox.png" alt="Logo" style="height: 32px; vertical-align: middle; margin-right: 8px;" [routerLink]="['/dashboard']"/>
 
     </ion-title>
 

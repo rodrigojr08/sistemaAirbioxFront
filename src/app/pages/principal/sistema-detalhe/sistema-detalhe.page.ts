@@ -1,9 +1,8 @@
 import { Component, OnInit } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { IonicModule } from "@ionic/angular";
 import { ActivatedRoute, Router } from "@angular/router";
 import { SistemasService } from "./../../../services/sistemas.service";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { Sistema } from "./../../../models/sistema.model";
 
 @Component({
   selector: "app-sistema-detalhe",

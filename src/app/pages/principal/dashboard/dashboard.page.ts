@@ -16,15 +16,10 @@ export class DashboardPage implements OnInit {
   constructor(private sistemasService: SistemasService, private router: Router) {}
 
   ngOnInit() {
-    debugger;
     this.sistemasService.getSistemas().subscribe((res) => {
-      debugger;
       this.sistemas = res;
+      debugger;
     });
   }
 
-  abrirSistema(sistema: any) {
-    debugger;
-  this.router.navigate([`/sistemas/${sistema.id}`]);
-}
 }
