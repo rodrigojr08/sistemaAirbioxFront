@@ -8,7 +8,10 @@ const routes: Routes = [
     path: '',
     component: MainPage
   },
+<<<<<<< HEAD
 
+=======
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
 ];
 
 @NgModule({

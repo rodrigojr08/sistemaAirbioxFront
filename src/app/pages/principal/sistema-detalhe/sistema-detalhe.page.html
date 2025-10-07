@@ -6,6 +6,7 @@
   <ion-grid fixed>
     <ion-row>
 <<<<<<< HEAD
+<<<<<<< HEAD
       @for (sistema of sistemasFilhos; track sistema.id) {
       <ion-col size="12" size-md="6" size-lg="3">
         <ion-card button (click)="abrirSistema(sistema)" [color]="sistema.cor || 'secondary'">
@@ -22,11 +23,17 @@
           [color]="sistema.cor || 'secondary'"
         >
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+      @for (sistema of sistemasFilhos; track sistema.id) {
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card button (click)="abrirSistema(sistema)" [color]="sistema.cor || 'secondary'">
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
           <ion-card-header>
             <ion-card-title>{{ sistema.nome }}</ion-card-title>
             <ion-card-subtitle>{{ sistema.descricao }}</ion-card-subtitle>
           </ion-card-header>
           <ion-card-content class="ion-text-center">
+<<<<<<< HEAD
 <<<<<<< HEAD
             @if (sistema.icone) {
             <ion-icon size="large" [name]="sistema.icone"></ion-icon>
@@ -44,9 +51,15 @@
               size="large"
               [name]="sistema.icone"
             ></ion-icon>
+=======
+            @if (sistema.icone) {
+            <ion-icon size="large" [name]="sistema.icone"></ion-icon>
+            }
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
           </ion-card-content>
         </ion-card>
       </ion-col>
+      }
     </ion-row>
   </ion-grid>
 </ion-content>

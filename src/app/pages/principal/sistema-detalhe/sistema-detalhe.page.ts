@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { ActivatedRoute, Router } from "@angular/router";
 import { SistemasService } from "../../../services/sistemas.service";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
@@ -13,6 +14,12 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { SistemasService } from "./../../../services/sistemas.service";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+import { ActivatedRoute, Router } from "@angular/router";
+import { SistemasService } from "./../../../services/sistemas.service";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { Sistema } from "./../../../models/sistema.model";
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
 
 @Component({
   selector: "app-sistema-detalhe",

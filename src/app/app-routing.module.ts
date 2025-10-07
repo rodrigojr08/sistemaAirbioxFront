@@ -202,7 +202,28 @@ export const routes: Routes = [
         data: { title: "Criar Usuário" },
         canMatch: [authGuard],
       },
+<<<<<<< HEAD
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+      {
+        path: "sistemas/gestao-horaria",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/gestao-horaria/gestao-horaria.page"
+          ).then((m) => m.GestaoHorariaPage),
+        data: { title: "Gestão Horária" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/gestao-horaria/registro-mensal",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/gestao-horaria/registros-mensal/registros-mensal.page"
+          ).then((m) => m.RegistrosMensalPage),
+        data: { title: "Gestão Horária" },
+        canMatch: [authGuard],
+      },
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
@@ -223,8 +244,14 @@ export const routes: Routes = [
       ),
     canMatch: [authGuard],
   },
+<<<<<<< HEAD
   { 
     path: "**", redirectTo: "login" 
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+  {
+    path: "**",
+    redirectTo: "login",
+>>>>>>> 9db4f3cb (adição do primeiro sistema)
   },
 ];
