@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import {
@@ -20,6 +21,15 @@ import {
   IonInput,
   IonButton,
 } from "@ionic/angular/standalone";
+=======
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { IonicModule, NavController } from '@ionic/angular';
+import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
+import { LoadingService } from 'src/app/services/loading.service';
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 
 @Component({
   selector: "app-login",
@@ -61,6 +71,7 @@ export class LoginPage implements OnInit {
     });
   }
 
+<<<<<<< HEAD
   login() {
     this.loading.show("Carregando...");
     this.auth
@@ -88,4 +99,28 @@ export class LoginPage implements OnInit {
         },
       });
   }
+=======
+login() {
+  this.loading.show('Carregando...');
+  this.auth.login(this.form.value.username, this.form.value.password).subscribe({
+    next: (res: any) => {
+      console.log("🔑 Resposta do login:", res);
+
+      // salva o token principal
+      this.auth.setAccessToken(res.accessToken);
+
+      // opcional: salvar refreshToken
+      localStorage.setItem("refreshToken", res.refreshToken);
+
+      // Redireciona
+      this.router.navigate(['/dashboard']);
+      this.loading.hide();
+    },
+    error: (err) => {
+      alert(err.error.error || 'Erro ao fazer login');
+      this.loading.hide();
+    },
+  });
+}
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 }

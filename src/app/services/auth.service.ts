@@ -8,15 +8,21 @@ import { environment } from "src/environments/environment";
 })
 export class AuthService {
 <<<<<<< HEAD
+<<<<<<< HEAD
   private apiUrl = `${environment.apiUrl}/auth`;
   private accessToken: string | null = localStorage.getItem("accessToken");
 =======
   private apiUrl = "http://localhost:3000/auth";
   private accessToken: string | null = null;
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+  private apiUrl = `${environment.apiUrl}/auth`;
+  private accessToken: string | null = localStorage.getItem("accessToken");
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  // === Métodos de Autenticação ===
   register(username: string, email: string, password: string) {
     return this.http.post(`${this.apiUrl}/register`, {
       username,
@@ -76,6 +82,7 @@ export class AuthService {
     }
   }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
   // === Controle de Permissões ===
   hasPermission(systemId: string): boolean {
@@ -83,6 +90,11 @@ export class AuthService {
   hasPermission(systemId: string): boolean {
     // exemplo: pega do localStorage ou do token decodificado
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+
+  // === Controle de Permissões ===
+  hasPermission(systemId: string): boolean {
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
     const permissions = JSON.parse(localStorage.getItem("permissions") || "[]");
     return permissions.includes(systemId);
   }

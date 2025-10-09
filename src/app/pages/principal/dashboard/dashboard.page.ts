@@ -3,9 +3,13 @@ import { SistemasService } from "../../../services/sistemas.service";
 import { SHARED_IMPORTS } from "../../../shared/shared-imports";
 import { Router } from "@angular/router";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { LoadingService } from "src/app/services/loading.service";
 =======
 >>>>>>> 24579fb1 (alterações porem com erros)
+=======
+import { LoadingService } from "src/app/services/loading.service";
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 
 @Component({
   selector: "dashboard",
@@ -17,6 +21,7 @@ import { LoadingService } from "src/app/services/loading.service";
 export class DashboardPage implements OnInit {
   sistemas: any[] = [];
 
+<<<<<<< HEAD
 <<<<<<< HEAD
   constructor(private sistemasService: SistemasService, private router: Router, private loading: LoadingService) {}
 
@@ -30,11 +35,15 @@ export class DashboardPage implements OnInit {
 
 =======
   constructor(private sistemasService: SistemasService, private router: Router) {}
+=======
+  constructor(private sistemasService: SistemasService, private router: Router, private loading: LoadingService) {}
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 
   ngOnInit() {
+     this.loading.show('Carregando...');
     this.sistemasService.getSistemas().subscribe((res) => {
       this.sistemas = res;
-      debugger;
+      this.loading.hide();
     });
   }
 

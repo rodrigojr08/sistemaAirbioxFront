@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
@@ -81,4 +82,23 @@ export class GestaoBancoHorasPage implements OnInit {
       this.relatorioAtivoVigia = false;
     }
   }
+=======
+import { Component, OnInit } from '@angular/core';
+import { IonHeader } from "@ionic/angular/standalone";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+
+@Component({
+  selector: 'app-gestao-banco-horas',
+  templateUrl: './gestao-banco-horas.page.html',
+  styleUrls: ['./gestao-banco-horas.page.scss'],
+  imports: [SHARED_IMPORTS]
+})
+export class GestaoBancoHorasPage implements OnInit {
+
+  constructor() { }
+
+  ngOnInit() {
+  }
+
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 }

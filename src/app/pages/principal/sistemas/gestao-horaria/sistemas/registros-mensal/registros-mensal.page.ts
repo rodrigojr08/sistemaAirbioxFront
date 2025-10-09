@@ -1,5 +1,9 @@
 import { Component, OnInit } from "@angular/core";
+<<<<<<< HEAD
 import { ModalController } from '@ionic/angular/standalone';
+=======
+import { ModalController } from "@ionic/angular";
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { ModalAdicionarHorarioPage } from "./modal-adicionar-horario/modal-adicionar-horario.page";
 import { ModalRemoverHorarioPage } from "./modal-remover-horario/modal-remover-horario.page";
@@ -7,14 +11,24 @@ import { RegistrosService } from "src/app/pages/principal/sistemas/gestao-horari
 import { Registro } from "src/app/pages/principal/sistemas/gestao-horaria/models/registro.model";
 import { RegistrosApiService } from "../../services/registros-api.service";
 import { LoadingService } from "src/app/services/loading.service";
+<<<<<<< HEAD
 import { ScrollingModule } from "@angular/cdk/scrolling";
 import { firstValueFrom } from "rxjs";
+=======
+
+// Import do Angular CDK
+import { ScrollingModule } from "@angular/cdk/scrolling";
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 
 @Component({
   selector: "app-registros-mensal",
   templateUrl: "./registros-mensal.page.html",
   styleUrls: ["./registros-mensal.page.scss"],
+<<<<<<< HEAD
   imports: [SHARED_IMPORTS, ScrollingModule],
+=======
+  imports: [SHARED_IMPORTS, ScrollingModule], // ✅ importa ScrollingModule
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
   standalone: true,
 })
 export class RegistrosMensalPage implements OnInit {
@@ -113,14 +127,19 @@ export class RegistrosMensalPage implements OnInit {
       return a.hora.localeCompare(b.hora);
     });
 
+<<<<<<< HEAD
     const classificados = this.classificarRegistros(registrosOrdenados);
 
     this.registrosService.setRegistros(classificados);
+=======
+    this.registrosService.setRegistros(registrosOrdenados);
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
     this.atualizarLinhasComEspaco();
     this.loading.hide();
     this.arquivoCarregado = true;
   }
 
+<<<<<<< HEAD
   private classificarRegistros(registros: Registro[]): Registro[] {
     const classificados: Registro[] = [];
     const grupos: { [key: string]: Registro[] } = {};
@@ -148,6 +167,8 @@ export class RegistrosMensalPage implements OnInit {
     return classificados;
   }
 
+=======
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -191,7 +212,10 @@ export class RegistrosMensalPage implements OnInit {
         data: data.data,
         hora: data.hora,
         maquina: data.maquina || "",
+<<<<<<< HEAD
         tipo_ponto: "Extra", // sempre válido
+=======
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
       });
       this.registrosService.setRegistros(registros);
       this.ordenarRegistros();
@@ -228,6 +252,7 @@ export class RegistrosMensalPage implements OnInit {
     return "00:00:00";
   }
 
+<<<<<<< HEAD
 async enviarParaBackend() {
   const registros = this.registrosService.getAll();
 
@@ -294,6 +319,48 @@ async enviarParaBackend() {
 
     this.linhasComEspaco = [];
     this.tabelaSalva = true;
+=======
+  enviarParaBackend() {
+    const registros = this.registrosService.getAll();
+    const payload = registros.map((r) => ({
+      id: r.id,
+      nome: r.nome,
+      data: r.data,
+      hora: this.normalizarHora(r.hora),
+    }));
+
+    this.loading.show("Carregando...");
+    this.registrosApi.enviarRegistros(payload).subscribe({
+      next: (res) => {
+        if (res.sucesso) {
+          if (parseInt(res.inseridos) > 0) {
+            this.mensagemSucesso = "Registros salvos com sucesso!";
+            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
+          } else {
+            this.mensagemSucesso = "Nenhuma linha Inserida!";
+            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
+          }
+        } else {
+          this.mensagemSucesso = `Falha ao salvar os registros.`;
+          this.linhasComEspaco = [];
+          this.arquivoCarregado = false;
+          this.tabelaSalva = false;
+        }
+        this.linhasComEspaco = [];
+        this.tabelaSalva = true;
+        this.loading.hide();
+      },
+      error: (err) => {
+        this.mensagemSucesso = `Erro ao enviar registros: ${
+          err.message || err
+        }`;
+        this.linhasComEspaco = [];
+        this.arquivoCarregado = false;
+        this.tabelaSalva = false;
+        this.loading.hide();
+      },
+    });
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
   }
 
   cancelar() {

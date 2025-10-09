@@ -7,10 +7,13 @@ const routes: Routes = [
   {
     path: '',
     component: GestaoBancoHorasPage
+<<<<<<< HEAD
   },
   {
     path: 'relatorio-banco',
     loadChildren: () => import('./relatorio-banco/relatorio-banco.page').then( m => m.RelatorioBancoPage)
+=======
+>>>>>>> 9f786883 (finalização e add do sistema registro mensal)
   }
 ];
 
