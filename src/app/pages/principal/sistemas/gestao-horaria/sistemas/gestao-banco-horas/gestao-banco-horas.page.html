@@ -1,1 +1,31 @@
-<p>TESTE</p>
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Gestão Horária</h3>
+
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
+  <ion-grid>
+    <ion-row>
+      <!-- Percorre a lista de funcionários -->
+      <ion-col size="12" size-md="6" size-lg="4">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Nome </ion-card-title>
+            <ion-card-subtitle>Cargo</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-chip color="success" *ngIf="">
+              <ion-label>Ativo</ion-label>
+            </ion-chip>
+            <ion-chip color="medium" *ngIf="">
+              <ion-label>Inativo</ion-label>
+            </ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>
