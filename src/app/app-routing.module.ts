@@ -48,10 +48,18 @@ export const routes: Routes = [
         path: "sistema/gestao-horaria/registro-mensal",
         loadComponent: () =>
           import(
-            "./pages/principal/sistemas/gestao-horaria/registros-mensal/registros-mensal.page"
+            "./pages/principal/sistemas/gestao-horaria/sistemas/registros-mensal/registros-mensal.page"
           ).then((m) => m.RegistrosMensalPage),
         data: { title: "Gestão Horária" },
         canMatch: [authGuard],
+      },
+      {
+        path: "sistema/gestao-horaria/gestao-banco-horas",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/gestao-horaria/sistemas/gestao-banco-horas/gestao-banco-horas.page"
+          ).then((m) => m.GestaoBancoHorasPage),
+          data: {title: "Gestão Banco de Horas" },
+          canMatch: [authGuard],
       },
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],

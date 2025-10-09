@@ -10,8 +10,12 @@ const routes: Routes = [
   },
   {
     path: 'registros-mensal',
-    loadChildren: () => import('./registros-mensal/registros-mensal.module').then( m => m.RegistrosMensalPageModule)
-  }
+    loadChildren: () => import('./sistemas/registros-mensal/registros-mensal.page').then( m => m.RegistrosMensalPage)
+  },
+  {
+    path: 'gestao-banco-horas',
+    loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.module').then( m => m.GestaoBancoHorasPageModule)
+  },
 ];
 
 @NgModule({

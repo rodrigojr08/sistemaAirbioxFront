@@ -4,6 +4,7 @@ import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } 
 import { IonicModule, NavController } from '@ionic/angular';
 import { AuthService } from '../../services/auth.service';
 import { Router } from '@angular/router';
+import { LoadingService } from 'src/app/services/loading.service';
 
 @Component({
   selector: 'app-login',
@@ -19,6 +20,7 @@ export class LoginPage implements OnInit {
     private auth: AuthService,
     private formBuilder: FormBuilder,
     private router: Router,
+    private loading: LoadingService
   ) {}
 
   ngOnInit() {
@@ -32,18 +34,26 @@ export class LoginPage implements OnInit {
     });
   }
 
-  login() {
-    this.auth.login(this.form.value.username, this.form.value.password).subscribe({
-      next: (res: any) => {
-        this.auth.setAccessToken(res.accessToken);
-        // Redirecionar
-        this.router.navigate(['/dashboard']);
-        // ou melhor para apps mobile:
-        // this.navCtrl.navigateRoot('/menu');
-      },
-      error: (err) => {
-        alert(err.error.error || 'Erro ao fazer login');
-      },
-    });
-  }
+login() {
+  this.loading.show('Carregando...');
+  this.auth.login(this.form.value.username, this.form.value.password).subscribe({
+    next: (res: any) => {
+      console.log("🔑 Resposta do login:", res);
+
+      // salva o token principal
+      this.auth.setAccessToken(res.accessToken);
+
+      // opcional: salvar refreshToken
+      localStorage.setItem("refreshToken", res.refreshToken);
+
+      // Redireciona
+      this.router.navigate(['/dashboard']);
+      this.loading.hide();
+    },
+    error: (err) => {
+      alert(err.error.error || 'Erro ao fazer login');
+      this.loading.hide();
+    },
+  });
+}
 }

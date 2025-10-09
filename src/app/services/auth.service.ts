@@ -1,17 +1,18 @@
 import { Injectable } from "@angular/core";
-import { HttpClient, HttpHeaders } from "@angular/common/http";
-import { BehaviorSubject } from "rxjs";
+import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
+import { environment } from "src/environments/environment";
 
 @Injectable({
   providedIn: "root",
 })
 export class AuthService {
-  private apiUrl = "http://localhost:3000/auth";
-  private accessToken: string | null = null;
+  private apiUrl = `${environment.apiUrl}/auth`;
+  private accessToken: string | null = localStorage.getItem("accessToken");
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  // === Métodos de Autenticação ===
   register(username: string, email: string, password: string) {
     return this.http.post(`${this.apiUrl}/register`, {
       username,
@@ -33,12 +34,12 @@ export class AuthService {
     return this.accessToken || localStorage.getItem("accessToken");
   }
 
-  getProfile() {
-    return this.http.get(`${this.apiUrl}/profile`);
-  }
-
   refreshToken(token: string) {
     return this.http.post(`${this.apiUrl}/token`, { token });
+  }
+
+  getProfile() {
+    return this.http.get(`${this.apiUrl}/profile`);
   }
 
   logout() {
@@ -46,19 +47,22 @@ export class AuthService {
     localStorage.removeItem("accessToken");
     this.router.navigate(["/login"]);
   }
+
+  // === Controle de Sessão ===
   isAuthenticated(): boolean {
     const token = this.getAccessToken();
     if (!token) return false;
 
     try {
       const payload = JSON.parse(atob(token.split(".")[1]));
-      return Date.now() < payload.exp * 1000; // true se ainda não expirou
+      return Date.now() < payload.exp * 1000; // true se não expirou
     } catch {
       return false;
     }
   }
+
+  // === Controle de Permissões ===
   hasPermission(systemId: string): boolean {
-    // exemplo: pega do localStorage ou do token decodificado
     const permissions = JSON.parse(localStorage.getItem("permissions") || "[]");
     return permissions.includes(systemId);
   }

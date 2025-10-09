@@ -1,0 +1,115 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Registros Mensal</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  @if (!tabelaSalva) {
+  <ion-grid fixed>
+
+    @if (arquivoCarregado == false) {
+    <!-- Botão para importar arquivo -->
+    <ion-row>
+      <ion-col size="12" class="ion-text-center">
+        <ion-button color="primary" (click)="fileInput.click()">
+          Importar Arquivo TXT
+        </ion-button>
+        <input type="file" accept=".txt" hidden #fileInput (change)="onFileSelected($event)" />
+      </ion-col>
+    </ion-row>
+    }
+    @if (arquivoCarregado == true) {
+    <!-- Cabeçalho fixo -->
+    <ion-row class="header">
+      <ion-col size="1"><b>ID</b></ion-col>
+      <ion-col size="3"><b>Nome</b></ion-col>
+      <ion-col size="2"><b>Departamento</b></ion-col>
+      <ion-col size="2"><b>Data</b></ion-col>
+      <ion-col size="2"><b>Hora</b></ion-col>
+      <ion-col size="2"><b>Máquina</b></ion-col>
+    </ion-row>
+
+    <!-- Virtual Scroll -->
+    <cdk-virtual-scroll-viewport itemSize="50" class="scroll-container" [minBufferPx]="800" [maxBufferPx]="1600">
+      <ng-container *cdkVirtualFor="let r of linhasComEspaco">
+
+        @if (r.breakAbove) {
+        <ion-row class="separator">
+          <ion-col size="12">
+            <div class="spacer"></div>
+          </ion-col>
+        </ion-row>
+        }
+        <!-- Linha -->
+        <ion-row>
+          <ion-col size="1">{{ r.id }}</ion-col>
+          <ion-col size="3">{{ r.nome }}</ion-col>
+          <ion-col size="2">{{ r.departamento }}</ion-col>
+          <ion-col size="2">{{ r.data }}</ion-col>
+          <ion-col size="2">{{ r.hora }}</ion-col>
+          <ion-col size="2">{{ r.maquina }}</ion-col>
+        </ion-row>
+
+        @if (r.mostrarBotaoAdicionar) {
+        <ion-row>
+          <ion-col size="12" class="ion-text-center">
+            <ion-button color="secondary"
+              (click)="abrirModalAdicionar(r.id, r.nome, r.departamento, r.data, r.maquina)">
+              Completar Grupo
+            </ion-button>
+          </ion-col>
+        </ion-row>
+        }
+
+        @if (r.mostrarBotaoRemover) {
+        <ion-row>
+          <ion-col size="12" class="ion-text-center">
+            <ion-button color="danger" (click)="abrirModalRemover(r.id, r.data)">
+              Remover Linha
+            </ion-button>
+          </ion-col>
+        </ion-row>
+        }
+
+      </ng-container>
+    </cdk-virtual-scroll-viewport>
+
+    <!-- Botão salvar -->
+    <ion-row>
+      <ion-col size="12" class="ion-text-center">
+        <ion-button color="danger" (click)="cancelar()">
+          Cancelar
+        </ion-button>
+        <ion-button color="success" (click)="enviarParaBackend()">
+          Salvar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+
+    }
+  </ion-grid>
+  }
+
+  @if (tabelaSalva) {
+  <ion-content class="ion-padding">
+
+    <ion-card class="success-card">
+      <ion-card-header color="primary" class="success-header">
+        {{mensagemSucesso}}
+      </ion-card-header>
+
+      <ion-card-content class="ion-text-center" style="margin-top: 10px;">
+        {{ linhasInseridas }}
+      </ion-card-content>
+
+      <ion-card-content class="ion-text-center">
+        <ion-button class="white-text" expand="block" color="primary" (click)="cancelar()">
+          OK
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+  </ion-content>
+  }
+
+</ion-content>
