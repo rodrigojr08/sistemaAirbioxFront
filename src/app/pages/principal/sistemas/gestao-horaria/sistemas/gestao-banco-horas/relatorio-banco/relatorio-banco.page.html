@@ -1,0 +1,50 @@
+<h3 style="text-transform: uppercase; text-align: center;">Relatório Banco de Horas</h3>
+
+<ion-content class="ion-padding ion-text-center">
+  <ion-card class="card-container">
+    <ion-card-header>
+      <ion-card-title class="titulo-card">Selecione o Mês</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Navegação de ano -->
+      <div class="ano-container">
+        <ion-button fill="clear" (click)="alterarAno(-1)">
+          <ion-icon name="chevron-back-outline"></ion-icon>
+        </ion-button>
+
+        <span class="ano-texto">{{ anoSelecionado }}</span>
+
+        <ion-button fill="clear" (click)="alterarAno(1)">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <!-- Grade de meses -->
+      <ion-grid class="grade-meses">
+        <ion-row *ngFor="let linha of linhasMeses">
+          <ion-col *ngFor="let mes of linha">
+            <ion-button
+              expand="block"
+              fill="outline"
+              [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
+              (click)="selecionarMes(mes.valor)"
+              class="botao-mes"
+            >
+              {{ mes.nome }}
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-button expand="block" color="success" (click)="enviarPeriodo()">
+        OK
+      </ion-button>
+
+      <div *ngIf="dataInicio && dataFim" class="resultado">
+        <h3>Período selecionado:</h3>
+        <p>{{ dataInicio }} até {{ dataFim }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

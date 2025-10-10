@@ -1,0 +1,60 @@
+ion-content {
+  --background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-container {
+  background: #1e1e1e;
+  border-radius: 16px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  max-width: 420px;
+  margin: auto;
+}
+
+.titulo-card {
+  color: #3ea6ff;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+ion-card-subtitle {
+  text-align: center;
+  color: #ccc;
+}
+
+.datetime-item {
+  --background: transparent;
+  margin-top: 12px;
+  margin-bottom: 24px;
+  justify-content: center;
+}
+
+.datetime-seletor {
+  --background: #2b2b2b;
+  border-radius: 12px;
+  padding: 12px;
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  color: #ffffff;
+}
+
+.btn-ok {
+  margin-top: 12px;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.resultado {
+  margin-top: 20px;
+  color: #e0e0e0;
+
+
+  p {
+    color: #fff;
+    font-weight: 500;
+  }
+}

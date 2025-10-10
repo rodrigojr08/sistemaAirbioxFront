@@ -7,15 +7,14 @@ import { RegistrosService } from "src/app/pages/principal/sistemas/gestao-horari
 import { Registro } from "src/app/pages/principal/sistemas/gestao-horaria/models/registro.model";
 import { RegistrosApiService } from "../../services/registros-api.service";
 import { LoadingService } from "src/app/services/loading.service";
-
-// Import do Angular CDK
 import { ScrollingModule } from "@angular/cdk/scrolling";
+import { firstValueFrom } from "rxjs";
 
 @Component({
   selector: "app-registros-mensal",
   templateUrl: "./registros-mensal.page.html",
   styleUrls: ["./registros-mensal.page.scss"],
-  imports: [SHARED_IMPORTS, ScrollingModule], // ✅ importa ScrollingModule
+  imports: [SHARED_IMPORTS, ScrollingModule],
   standalone: true,
 })
 export class RegistrosMensalPage implements OnInit {
@@ -114,10 +113,39 @@ export class RegistrosMensalPage implements OnInit {
       return a.hora.localeCompare(b.hora);
     });
 
-    this.registrosService.setRegistros(registrosOrdenados);
+    const classificados = this.classificarRegistros(registrosOrdenados);
+
+    this.registrosService.setRegistros(classificados);
     this.atualizarLinhasComEspaco();
     this.loading.hide();
     this.arquivoCarregado = true;
+  }
+
+  private classificarRegistros(registros: Registro[]): Registro[] {
+    const classificados: Registro[] = [];
+    const grupos: { [key: string]: Registro[] } = {};
+
+    registros.forEach((r) => {
+      const chave = `${r.id}-${r.data}`;
+      if (!grupos[chave]) grupos[chave] = [];
+      grupos[chave].push(r);
+    });
+
+    Object.values(grupos).forEach((grupo) => {
+      grupo.sort((a, b) => a.hora.localeCompare(b.hora));
+
+      grupo.forEach((r, index) => {
+        let tipo = "Extra";
+        if (index === 0) tipo = "Entrada";
+        else if (index === 1) tipo = "Saída Almoço";
+        else if (index === 2) tipo = "Retorno Almoço";
+        else if (index === 3) tipo = "Saída Final";
+
+        classificados.push({ ...r, tipo_ponto: tipo });
+      });
+    });
+
+    return classificados;
   }
 
   onFileSelected(event: any) {
@@ -163,6 +191,7 @@ export class RegistrosMensalPage implements OnInit {
         data: data.data,
         hora: data.hora,
         maquina: data.maquina || "",
+        tipo_ponto: "Extra", // sempre válido
       });
       this.registrosService.setRegistros(registros);
       this.ordenarRegistros();
@@ -199,46 +228,72 @@ export class RegistrosMensalPage implements OnInit {
     return "00:00:00";
   }
 
-  enviarParaBackend() {
-    const registros = this.registrosService.getAll();
-    const payload = registros.map((r) => ({
-      id: r.id,
-      nome: r.nome,
-      data: r.data,
-      hora: this.normalizarHora(r.hora),
-    }));
+async enviarParaBackend() {
+  const registros = this.registrosService.getAll();
 
-    this.loading.show("Carregando...");
-    this.registrosApi.enviarRegistros(payload).subscribe({
-      next: (res) => {
+  const payload = registros.map((r) => ({
+    id: r.id,
+    nome: r.nome,
+    data: r.data,
+    hora: this.normalizarHora(r.hora),
+    tipo_ponto: r.tipo_ponto || "Extra",
+  }));
+
+  const lote = 500;
+  let totalInseridos = 0;
+  let lotesConcluidos = 0;
+  const totalLotes = Math.ceil(payload.length / lote);
+
+  this.loading.show("Carregando...");
+
+  // função auxiliar pra enviar cada lote
+  const enviarLote = (chunk: any[], indice: number) => {
+    this.registrosApi.enviarRegistros(chunk).subscribe({
+      next: (res: any) => {
         if (res.sucesso) {
-          if (parseInt(res.inseridos) > 0) {
-            this.mensagemSucesso = "Registros salvos com sucesso!";
-            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
-          } else {
-            this.mensagemSucesso = "Nenhuma linha Inserida!";
-            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
-          }
+          totalInseridos += parseInt(res.inseridos || 0, 10);
         } else {
-          this.mensagemSucesso = `Falha ao salvar os registros.`;
-          this.linhasComEspaco = [];
-          this.arquivoCarregado = false;
-          this.tabelaSalva = false;
+          alert(`Falha ao enviar o lote ${indice + 1}.`);
         }
-        this.linhasComEspaco = [];
-        this.tabelaSalva = true;
-        this.loading.hide();
+
+        // incrementa contagem de lotes finalizados
+        lotesConcluidos++;
+        if (lotesConcluidos === totalLotes) {
+          this.loading.hide();
+          this.finalizarEnvio(totalInseridos);
+        }
       },
       error: (err) => {
-        this.mensagemSucesso = `Erro ao enviar registros: ${
-          err.message || err
-        }`;
-        this.linhasComEspaco = [];
-        this.arquivoCarregado = false;
-        this.tabelaSalva = false;
-        this.loading.hide();
+        alert(err.error?.erro || "Erro ao enviar registros para o servidor.");
+
+        lotesConcluidos++;
+        if (lotesConcluidos === totalLotes) {
+          this.loading.hide();
+          this.finalizarEnvio(totalInseridos);
+        }
       },
     });
+  };
+
+  // envia cada lote
+  for (let i = 0; i < payload.length; i += lote) {
+    const chunk = payload.slice(i, i + lote);
+    enviarLote(chunk, i / lote);
+  }
+}
+
+  // função auxiliar para mostrar mensagem final
+  private finalizarEnvio(totalInseridos: number) {
+    if (totalInseridos > 0) {
+      this.mensagemSucesso = "Registros salvos com sucesso!";
+      this.linhasInseridas = `Inseridos: ${totalInseridos}`;
+    } else {
+      this.mensagemSucesso = "Nenhuma linha inserida!";
+      this.linhasInseridas = `Inseridos: 0`;
+    }
+
+    this.linhasComEspaco = [];
+    this.tabelaSalva = true;
   }
 
   cancelar() {

@@ -5,4 +5,5 @@ export interface Registro {
   data: string;
   hora: string;
   maquina: string;
+  tipo_ponto?: string; // ✅ novo campo
 }

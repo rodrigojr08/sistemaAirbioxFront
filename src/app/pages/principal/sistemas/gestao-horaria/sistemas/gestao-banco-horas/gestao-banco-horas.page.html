@@ -1,25 +1,26 @@
 <ion-header class="ion-text-center">
   <h3 style="text-transform: uppercase;">Gestão Horária</h3>
-
 </ion-header>
-
+@if(relatorioAtivo == false) {
 <ion-content class="ion-padding">
   <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
+
+
   <ion-grid>
     <ion-row>
       <!-- Percorre a lista de funcionários -->
-      <ion-col size="12" size-md="6" size-lg="4">
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
         <ion-card>
           <ion-card-header>
-            <ion-card-title>Nome </ion-card-title>
-            <ion-card-subtitle>Cargo</ion-card-subtitle>
+            <ion-card-title>{{ funcionario.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ funcionario.cargo }}</ion-card-subtitle>
           </ion-card-header>
 
           <ion-card-content>
-            <ion-chip color="success" *ngIf="">
+            <ion-chip color="success" *ngIf="funcionario.ativo">
               <ion-label>Ativo</ion-label>
             </ion-chip>
-            <ion-chip color="medium" *ngIf="">
+            <ion-chip color="medium" *ngIf="!funcionario.ativo">
               <ion-label>Inativo</ion-label>
             </ion-chip>
           </ion-card-content>
@@ -28,4 +29,20 @@
     </ion-row>
   </ion-grid>
 
+  <!-- Paginação -->
+  <ion-row class="ion-justify-content-center ion-margin-top">
+    <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
+    <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
+  </ion-row>
+
+  <!-- Exibe info -->
+  <p style="text-align: center; margin-top: 10px;">
+    Página {{ page }} de {{ totalPages }}
+  </p>
 </ion-content>
+}
+@if(relatorioAtivo == true){
+<ion-content class="ion-padding">
+  <relatorio-banco></relatorio-banco>
+</ion-content>
+}
