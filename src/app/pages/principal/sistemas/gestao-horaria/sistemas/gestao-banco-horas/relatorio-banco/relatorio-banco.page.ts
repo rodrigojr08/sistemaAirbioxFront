@@ -1,4 +1,5 @@
 import { HttpClient } from "@angular/common/http";
+<<<<<<< HEAD
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../../services/banco-de-horas-api.service";
@@ -11,6 +12,11 @@ import { LoadingService } from "src/app/services/loading.service";
 import { PageStateResetService } from "src/app/services/page-state-reset.service";
 import { firstValueFrom } from "rxjs";
 (pdfMake as any).vfs = pdfFonts;
+=======
+import { Component, OnInit } from "@angular/core";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 @Component({
   selector: "relatorio-banco",
   templateUrl: "./relatorio-banco.page.html",
@@ -26,6 +32,7 @@ export class RelatorioBancoPage implements OnInit {
     { nome: "Mai", valor: 5 },
     { nome: "Jun", valor: 6 },
     { nome: "Jul", valor: 7 },
+<<<<<<< HEAD
     { nome: "Ago", valor: 8 },
     { nome: "Set", valor: 9 },
     { nome: "Out", valor: 10 },
@@ -37,10 +44,21 @@ export class RelatorioBancoPage implements OnInit {
   @Output() fecharRelatorio = new EventEmitter<any>();
   linhasMeses: any[] = [];
   linhas: any[] = [];
+=======
+    { nome: "Aug", valor: 8 },
+    { nome: "Set", valor: 9 },
+    { nome: "Out", valor: 10 },
+    { nome: "Nov", valor: 11 },
+    { nome: "Des", valor: 12 },
+  ];
+
+  linhasMeses: any[] = [];
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   mesSelecionado!: number;
   anoSelecionado = new Date().getFullYear();
   dataInicio!: string;
   dataFim!: string;
+<<<<<<< HEAD
   mesAnoSelecionado: boolean = false;
   registros: any;
   idRelatorioAtual: any;
@@ -69,6 +87,12 @@ export class RelatorioBancoPage implements OnInit {
     this.organizarMeses();
   }
 
+=======
+  constructor(private http: HttpClient) {}
+  ngOnInit() {
+    this.organizarMeses();
+  }
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   organizarMeses() {
     this.linhasMeses = [];
     for (let i = 0; i < this.meses.length; i += 3) {
@@ -83,6 +107,7 @@ export class RelatorioBancoPage implements OnInit {
   alterarAno(delta: number) {
     this.anoSelecionado += delta;
   }
+<<<<<<< HEAD
 
   enviarPeriodo() {
     this.loading.show("Aguarde...");
@@ -941,4 +966,7 @@ export class RelatorioBancoPage implements OnInit {
     const [ano, mes, dia] = dataStr.split("-");
     return `${dia}/${mes}`;
   }
+=======
+  enviarPeriodo() {}
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 }

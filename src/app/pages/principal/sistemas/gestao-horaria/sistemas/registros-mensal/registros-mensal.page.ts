@@ -12,6 +12,7 @@ import { Registro } from "src/app/pages/principal/sistemas/gestao-horaria/models
 import { RegistrosApiService } from "../../services/registros-api.service";
 import { LoadingService } from "src/app/services/loading.service";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { ScrollingModule } from "@angular/cdk/scrolling";
 import { firstValueFrom } from "rxjs";
 =======
@@ -19,16 +20,24 @@ import { firstValueFrom } from "rxjs";
 // Import do Angular CDK
 import { ScrollingModule } from "@angular/cdk/scrolling";
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+import { ScrollingModule } from "@angular/cdk/scrolling";
+import { firstValueFrom } from "rxjs";
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 
 @Component({
   selector: "app-registros-mensal",
   templateUrl: "./registros-mensal.page.html",
   styleUrls: ["./registros-mensal.page.scss"],
 <<<<<<< HEAD
+<<<<<<< HEAD
   imports: [SHARED_IMPORTS, ScrollingModule],
 =======
   imports: [SHARED_IMPORTS, ScrollingModule], // ✅ importa ScrollingModule
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+  imports: [SHARED_IMPORTS, ScrollingModule],
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   standalone: true,
 })
 export class RegistrosMensalPage implements OnInit {
@@ -128,18 +137,27 @@ export class RegistrosMensalPage implements OnInit {
     });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     const classificados = this.classificarRegistros(registrosOrdenados);
 
     this.registrosService.setRegistros(classificados);
 =======
     this.registrosService.setRegistros(registrosOrdenados);
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+    const classificados = this.classificarRegistros(registrosOrdenados);
+
+    this.registrosService.setRegistros(classificados);
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
     this.atualizarLinhasComEspaco();
     this.loading.hide();
     this.arquivoCarregado = true;
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   private classificarRegistros(registros: Registro[]): Registro[] {
     const classificados: Registro[] = [];
     const grupos: { [key: string]: Registro[] } = {};
@@ -167,8 +185,11 @@ export class RegistrosMensalPage implements OnInit {
     return classificados;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   onFileSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -213,9 +234,13 @@ export class RegistrosMensalPage implements OnInit {
         hora: data.hora,
         maquina: data.maquina || "",
 <<<<<<< HEAD
+<<<<<<< HEAD
         tipo_ponto: "Extra", // sempre válido
 =======
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+        tipo_ponto: "Extra", // sempre válido
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
       });
       this.registrosService.setRegistros(registros);
       this.ordenarRegistros();
@@ -252,6 +277,7 @@ export class RegistrosMensalPage implements OnInit {
     return "00:00:00";
   }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 async enviarParaBackend() {
   const registros = this.registrosService.getAll();
@@ -328,39 +354,78 @@ async enviarParaBackend() {
       data: r.data,
       hora: this.normalizarHora(r.hora),
     }));
+=======
+async enviarParaBackend() {
+  const registros = this.registrosService.getAll();
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 
-    this.loading.show("Carregando...");
-    this.registrosApi.enviarRegistros(payload).subscribe({
-      next: (res) => {
+  const payload = registros.map((r) => ({
+    id: r.id,
+    nome: r.nome,
+    data: r.data,
+    hora: this.normalizarHora(r.hora),
+    tipo_ponto: r.tipo_ponto || "Extra",
+  }));
+
+  const lote = 500;
+  let totalInseridos = 0;
+  let lotesConcluidos = 0;
+  const totalLotes = Math.ceil(payload.length / lote);
+
+  this.loading.show("Carregando...");
+
+  // função auxiliar pra enviar cada lote
+  const enviarLote = (chunk: any[], indice: number) => {
+    this.registrosApi.enviarRegistros(chunk).subscribe({
+      next: (res: any) => {
         if (res.sucesso) {
-          if (parseInt(res.inseridos) > 0) {
-            this.mensagemSucesso = "Registros salvos com sucesso!";
-            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
-          } else {
-            this.mensagemSucesso = "Nenhuma linha Inserida!";
-            this.linhasInseridas = `Inseridos: ${res.inseridos}`;
-          }
+          totalInseridos += parseInt(res.inseridos || 0, 10);
         } else {
-          this.mensagemSucesso = `Falha ao salvar os registros.`;
-          this.linhasComEspaco = [];
-          this.arquivoCarregado = false;
-          this.tabelaSalva = false;
+          alert(`Falha ao enviar o lote ${indice + 1}.`);
         }
-        this.linhasComEspaco = [];
-        this.tabelaSalva = true;
-        this.loading.hide();
+
+        // incrementa contagem de lotes finalizados
+        lotesConcluidos++;
+        if (lotesConcluidos === totalLotes) {
+          this.loading.hide();
+          this.finalizarEnvio(totalInseridos);
+        }
       },
       error: (err) => {
-        this.mensagemSucesso = `Erro ao enviar registros: ${
-          err.message || err
-        }`;
-        this.linhasComEspaco = [];
-        this.arquivoCarregado = false;
-        this.tabelaSalva = false;
-        this.loading.hide();
+        alert(err.error?.erro || "Erro ao enviar registros para o servidor.");
+
+        lotesConcluidos++;
+        if (lotesConcluidos === totalLotes) {
+          this.loading.hide();
+          this.finalizarEnvio(totalInseridos);
+        }
       },
     });
+<<<<<<< HEAD
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+  };
+
+  // envia cada lote
+  for (let i = 0; i < payload.length; i += lote) {
+    const chunk = payload.slice(i, i + lote);
+    enviarLote(chunk, i / lote);
+  }
+}
+
+  // função auxiliar para mostrar mensagem final
+  private finalizarEnvio(totalInseridos: number) {
+    if (totalInseridos > 0) {
+      this.mensagemSucesso = "Registros salvos com sucesso!";
+      this.linhasInseridas = `Inseridos: ${totalInseridos}`;
+    } else {
+      this.mensagemSucesso = "Nenhuma linha inserida!";
+      this.linhasInseridas = `Inseridos: 0`;
+    }
+
+    this.linhasComEspaco = [];
+    this.tabelaSalva = true;
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
   }
 
   cancelar() {

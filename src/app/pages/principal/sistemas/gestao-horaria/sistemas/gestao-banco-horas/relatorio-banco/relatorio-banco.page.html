@@ -1,6 +1,9 @@
 <h3 style="text-transform: uppercase; text-align: center;">Relatório Banco de Horas</h3>
 
+<<<<<<< HEAD
 @if(mesAnoSelecionado == false){
+=======
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 <ion-content class="ion-padding ion-text-center">
   <ion-card class="card-container">
     <ion-card-header>
@@ -25,8 +28,18 @@
       <ion-grid class="grade-meses">
         <ion-row *ngFor="let linha of linhasMeses">
           <ion-col *ngFor="let mes of linha">
+<<<<<<< HEAD
             <ion-button expand="block" fill="outline" [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
               (click)="selecionarMes(mes.valor)" class="botao-mes">
+=======
+            <ion-button
+              expand="block"
+              fill="outline"
+              [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
+              (click)="selecionarMes(mes.valor)"
+              class="botao-mes"
+            >
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
               {{ mes.nome }}
             </ion-button>
           </ion-col>
@@ -37,6 +50,7 @@
         OK
       </ion-button>
 
+<<<<<<< HEAD
 
     </ion-card-content>
   </ion-card>
@@ -240,3 +254,12 @@
 
   </ion-grid>
 }
+=======
+      <div *ngIf="dataInicio && dataFim" class="resultado">
+        <h3>Período selecionado:</h3>
+        <p>{{ dataInicio }} até {{ dataFim }}</p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)

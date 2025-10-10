@@ -4,6 +4,7 @@ import { Observable } from "rxjs";
 import { environment } from "src/environments/environment";
 
 @Injectable({
+<<<<<<< HEAD
   providedIn: "root",
 })
 export class BancoDeHorasApiService {
@@ -58,4 +59,17 @@ export class BancoDeHorasApiService {
       payload
     );
   }
+=======
+  providedIn: 'root'
+})
+export class BancoDeHorasApiService {
+   private apiUrl = `${environment.apiUrl}/banco-de-horas/funcionarios`;
+
+   constructor(private http: HttpClient){}
+
+   buscarFuncionarios(pag: number, limitPage: number){
+    return this.http.get(`${this.apiUrl}/banco-de-horas/funcionarios?page=${pag}&limit=${limitPage}`)
+   }
+
+>>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 }
