@@ -1,4 +1,4 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
 import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
@@ -11,10 +11,12 @@ import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
 })
 export class GestaoBancoHorasPage implements OnInit {
   funcionarios: any[] = [];
+  @Input() idfunc!: number; 
   page: number = 1;
   limit: number = 12; // quantidade de registros por página
   totalPages: number = 1;
-  relatorioAtivo: boolean = true;
+  relatorioAtivo: boolean = false;
+  funcionario: any;
 
   constructor(private service: BancoDeHorasApiService) {}
 
@@ -22,10 +24,11 @@ export class GestaoBancoHorasPage implements OnInit {
     this.loadFuncionarios();
   }
 
-  loadFuncionarios() {
+  loadFuncionarios() {debugger;
      this.service.buscarFuncionarios(this.page, this.limit).subscribe({
         next: (res: any) => {
           this.funcionarios = res.data;
+          debugger;
           this.totalPages = res.totalPages;
         },
         error: (err) => {
@@ -46,5 +49,12 @@ export class GestaoBancoHorasPage implements OnInit {
       this.page--;
       this.loadFuncionarios();
     }
+  }
+
+  funcionarioSelecionado(func: any){
+    debugger;
+    this.funcionario = func;
+    debugger;
+    this.relatorioAtivo = true;
   }
 }

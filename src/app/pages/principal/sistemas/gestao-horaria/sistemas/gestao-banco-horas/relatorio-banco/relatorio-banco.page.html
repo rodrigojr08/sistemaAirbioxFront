@@ -1,5 +1,6 @@
 <h3 style="text-transform: uppercase; text-align: center;">Relatório Banco de Horas</h3>
 
+@if(mesAnoSelecionado == false){
 <ion-content class="ion-padding ion-text-center">
   <ion-card class="card-container">
     <ion-card-header>
@@ -24,13 +25,8 @@
       <ion-grid class="grade-meses">
         <ion-row *ngFor="let linha of linhasMeses">
           <ion-col *ngFor="let mes of linha">
-            <ion-button
-              expand="block"
-              fill="outline"
-              [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
-              (click)="selecionarMes(mes.valor)"
-              class="botao-mes"
-            >
+            <ion-button expand="block" fill="outline" [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
+              (click)="selecionarMes(mes.valor)" class="botao-mes">
               {{ mes.nome }}
             </ion-button>
           </ion-col>
@@ -41,10 +37,68 @@
         OK
       </ion-button>
 
-      <div *ngIf="dataInicio && dataFim" class="resultado">
-        <h3>Período selecionado:</h3>
-        <p>{{ dataInicio }} até {{ dataFim }}</p>
-      </div>
+
     </ion-card-content>
   </ion-card>
 </ion-content>
+}
+
+@if (mesAnoSelecionado) {
+<ion-grid>
+  <ion-row class="header">
+    <ion-col><b>Dia</b></ion-col>
+    <ion-col><b>Entrada</b></ion-col>
+    <ion-col><b>Almoço</b></ion-col>
+    <ion-col><b>Retorno</b></ion-col>
+    <ion-col><b>Saída</b></ion-col>
+    <ion-col><b>Total</b></ion-col>
+    <ion-col><b>Banco</b></ion-col>
+    <ion-col><b>Tipo</b></ion-col>
+    <ion-col><b>Obs.</b></ion-col>
+  </ion-row>
+
+  @for (linha of linhas; track linha.data) {
+  <ion-row>
+    <ion-col>{{ linha.data | date: 'dd/MM/yyyy' }}</ion-col>
+
+    <!-- Horários editáveis -->
+    <ion-col>
+      <ion-input [(ngModel)]="linha.entrada.hora" type="time"></ion-input>
+    </ion-col>
+    <ion-col>
+      <ion-input [(ngModel)]="linha.almoco.hora" type="time"></ion-input>
+    </ion-col>
+    <ion-col>
+      <ion-input [(ngModel)]="linha.retorno.hora" type="time"></ion-input>
+    </ion-col>
+    <ion-col>
+      <ion-input [(ngModel)]="linha.saida.hora" type="time"></ion-input>
+    </ion-col>
+
+    <!-- Total (somado automaticamente) -->
+    <ion-col>
+      {{ linha.totalHoras }}
+    +</ion-col>
+
+    <!-- Banco de horas (editável) -->
+    <ion-col>
+      <ion-input [(ngModel)]="linha.bancoHoras" type="text"></ion-input>
+    </ion-col>
+
+    <!-- Tipo -->
+    <ion-col>
+      <ion-badge [color]="linha.tipo === 'Haver' ? 'success' : 'danger'">
+        {{ linha.tipo }}
+      </ion-badge>
+    </ion-col>
+
+    <!-- Observação -->
+    <ion-col>
+      <ion-input [(ngModel)]="linha.observacao" placeholder="Observação"></ion-input>
+    </ion-col>
+  </ion-row>
+
+
+  }
+</ion-grid>
+}

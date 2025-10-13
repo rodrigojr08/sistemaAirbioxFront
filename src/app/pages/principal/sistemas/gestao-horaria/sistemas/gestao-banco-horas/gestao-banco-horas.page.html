@@ -6,10 +6,10 @@
   <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
 
-  <ion-grid>
+  <ion-grid >
     <ion-row>
       <!-- Percorre a lista de funcionários -->
-      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios" (click)="funcionarioSelecionado(funcionario)">
         <ion-card>
           <ion-card-header>
             <ion-card-title>{{ funcionario.nome }}</ion-card-title>
@@ -43,6 +43,6 @@
 }
 @if(relatorioAtivo == true){
 <ion-content class="ion-padding">
-  <relatorio-banco></relatorio-banco>
+  <relatorio-banco [funcionario]="funcionario"></relatorio-banco>
 </ion-content>
 }
