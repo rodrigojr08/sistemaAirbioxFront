@@ -1,5 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../../services/banco-de-horas-api.service";
@@ -14,7 +15,14 @@ import { firstValueFrom } from "rxjs";
 (pdfMake as any).vfs = pdfFonts;
 =======
 import { Component, OnInit } from "@angular/core";
+=======
+import { Component, Input, OnInit } from "@angular/core";
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { BancoDeHorasApiService } from "../../../services/banco-de-horas-api.service";
+import { DateTime } from "luxon";
+import { LinhaTabela } from "../../../models/linha-tabela.model";
+import { RegistroPonto } from "../../../models/registro-ponto.model";
 
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 @Component({
@@ -33,6 +41,7 @@ export class RelatorioBancoPage implements OnInit {
     { nome: "Jun", valor: 6 },
     { nome: "Jul", valor: 7 },
 <<<<<<< HEAD
+<<<<<<< HEAD
     { nome: "Ago", valor: 8 },
     { nome: "Set", valor: 9 },
     { nome: "Out", valor: 10 },
@@ -46,18 +55,27 @@ export class RelatorioBancoPage implements OnInit {
   linhas: any[] = [];
 =======
     { nome: "Aug", valor: 8 },
+=======
+    { nome: "Ago", valor: 8 },
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
     { nome: "Set", valor: 9 },
     { nome: "Out", valor: 10 },
     { nome: "Nov", valor: 11 },
-    { nome: "Des", valor: 12 },
+    { nome: "Dez", valor: 12 },
   ];
 
+  @Input() funcionario!: any;
   linhasMeses: any[] = [];
+<<<<<<< HEAD
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+  linhas: any[] = [];
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
   mesSelecionado!: number;
   anoSelecionado = new Date().getFullYear();
   dataInicio!: string;
   dataFim!: string;
+<<<<<<< HEAD
 <<<<<<< HEAD
   mesAnoSelecionado: boolean = false;
   registros: any;
@@ -89,6 +107,14 @@ export class RelatorioBancoPage implements OnInit {
 
 =======
   constructor(private http: HttpClient) {}
+=======
+  mesAnoSelecionado: boolean = false;
+  registros: any;
+  constructor(
+    private http: HttpClient,
+    private service: BancoDeHorasApiService
+  ) {}
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
   ngOnInit() {
     this.organizarMeses();
   }
@@ -107,6 +133,7 @@ export class RelatorioBancoPage implements OnInit {
   alterarAno(delta: number) {
     this.anoSelecionado += delta;
   }
+<<<<<<< HEAD
 <<<<<<< HEAD
 
   enviarPeriodo() {
@@ -204,6 +231,15 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   gerarRelatorioNovo(idfunc: number) {
+=======
+
+  enviarPeriodo() {
+    this.mesAnoSelecionado = true;
+    console.log("ano: ", this.anoSelecionado);
+    console.log("mes: ", this.anoSelecionado);
+    const idfunc = this.funcionario.id;
+    debugger;
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
     this.service
       .buscarRegistroDePontoMes(
         idfunc,
@@ -212,6 +248,7 @@ export class RelatorioBancoPage implements OnInit {
       )
       .subscribe({
         next: (res: any) => {
+<<<<<<< HEAD
           this.registros = res.registros;
           debugger;
           if (res.horaHMesPassado == 0) {
@@ -225,6 +262,13 @@ export class RelatorioBancoPage implements OnInit {
           this.linhas = this.processarRegistros(this.registros);
           this.calcularTotaisGerais();
         },
+=======
+          this.registros = res;
+          this.linhas = this.processarRegistros(this.registros);
+          console.log("Linhas geradas:", this.linhas);
+        },
+
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
         error: (err) => {
           alert(err.error?.erro || "Erro ao buscar informações no servidor!");
         },
@@ -232,6 +276,7 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   processarRegistros(registros: RegistroPonto[]): LinhaTabela[] {
+<<<<<<< HEAD
     const dias: { [data: string]: LinhaTabela } = {};
 
     // Helper: normaliza "HH:mm" -> "HH:mm:ss" (sem mexer nos outros campos)
@@ -256,6 +301,14 @@ export class RelatorioBancoPage implements OnInit {
     for (const reg of registros) {
       const dt = DateTime.fromISO(reg.data, { zone: "utc" });
       const dia = dt.toFormat("yyyy-LL-dd");
+=======
+    debugger;
+    const dias: { [data: string]: LinhaTabela } = {};
+
+    for (const reg of registros) {
+      const dt = DateTime.fromISO(reg.data, { zone: "utc" }); // seu backend manda Z (UTC)
+      const dia = dt.toFormat("yyyy-LL-dd"); // sempre string
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 
       if (!dias[dia]) {
         dias[dia] = {
@@ -268,6 +321,7 @@ export class RelatorioBancoPage implements OnInit {
         };
       }
 
+<<<<<<< HEAD
       // Aqui não forçamos segundos ainda; só guardamos como veio
       if (reg.tipo_ponto === "Entrada")
         dias[dia].entrada = { hora: reg.hora, id: reg.id };
@@ -312,11 +366,34 @@ export class RelatorioBancoPage implements OnInit {
 
       const dtDia = DateTime.fromISO(linha.data);
       const ehSabado = dtDia.weekday === 6;
+=======
+      if (reg.tipo_ponto == "Entrada") {
+        dias[dia].entrada = { hora: reg.hora, id: reg.id };
+      } else if (reg.tipo_ponto == "Saída Almoço") {
+        dias[dia].almoco = { hora: reg.hora, id: reg.id };
+      } else if (reg.tipo_ponto == "Retorno Almoço") {
+        dias[dia].retorno = { hora: reg.hora, id: reg.id };
+      } else if (reg.tipo_ponto == "Saída Final") {
+        dias[dia].saida = { hora: reg.hora, id: reg.id };
+      }
+    }
+
+    // Cálculo de total e banco de horas
+    const linhas: LinhaTabela[] = Object.values(dias).map((linha) => {
+      const parse = (h?: string) =>
+        h ? DateTime.fromFormat(h, "HH:mm:ss") : null;
+
+      const entrada = parse(linha.entrada?.hora);
+      const almoco = parse(linha.almoco?.hora);
+      const retorno = parse(linha.retorno?.hora);
+      const saida = parse(linha.saida?.hora);
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 
       let total = 0;
       if (entrada && almoco) total += almoco.diff(entrada, "seconds").seconds;
       if (retorno && saida) total += saida.diff(retorno, "seconds").seconds;
 
+<<<<<<< HEAD
       // formata um "duracionômetro" HH:mm:ss a partir de segundos
       const fmtDur = (seg: number) =>
         DateTime.fromSeconds(Math.max(seg, 0)).toUTC().toFormat("HH:mm:ss");
@@ -969,4 +1046,29 @@ export class RelatorioBancoPage implements OnInit {
 =======
   enviarPeriodo() {}
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+      const totalDur = DateTime.fromSeconds(total).toUTC();
+      const totalStr = total > 0 ? totalDur.toFormat("HH:mm:ss") : "";
+
+      const jornadaPadrao = 8 * 3600 + 48 * 60;
+      const bancoSeg = total - jornadaPadrao;
+      const bancoDur = DateTime.fromSeconds(Math.abs(bancoSeg)).toUTC();
+      const bancoStr = bancoDur.toFormat("HH:mm:ss");
+
+      linha.totalHoras = totalStr;
+      linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStr;
+      linha.tipo = bancoSeg >= 0 ? "Haver" : "Compensada";
+
+      return linha;
+      debugger;
+    });
+
+    return linhas.sort((a, b) => (a.data > b.data ? 1 : -1));
+    debugger;
+  }
+
+  abrirModalAdicionar(dados: any) {}
+
+  salvarAlteracoes(dados: any) {}
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 }

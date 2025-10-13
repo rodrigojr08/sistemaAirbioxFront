@@ -63,12 +63,16 @@ export class BancoDeHorasApiService {
   providedIn: 'root'
 })
 export class BancoDeHorasApiService {
-   private apiUrl = `${environment.apiUrl}/banco-de-horas/funcionarios`;
+   private apiUrl = `${environment.apiUrl}`;
 
    constructor(private http: HttpClient){}
 
    buscarFuncionarios(pag: number, limitPage: number){
-    return this.http.get(`${this.apiUrl}/banco-de-horas/funcionarios?page=${pag}&limit=${limitPage}`)
+    return this.http.get(`${this.apiUrl}/banco-de-horas/funcionarios?page=${pag}&limit=${limitPage}`);
+   }
+
+   buscarRegistroDePontoMes(idfunc: number, mes: number, ano: number){
+    return this.http.get(`${this.apiUrl}/banco-de-horas/registro-pontos?idfunc=${idfunc}&mes=${mes}&ano=${ano}`);
    }
 
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)

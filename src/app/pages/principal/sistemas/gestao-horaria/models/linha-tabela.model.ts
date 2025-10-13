@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { HorarioCampo } from "./horario-campo.model";
 
 export interface LinhaTabela {
@@ -7,6 +8,14 @@ export interface LinhaTabela {
   almoco?: HorarioCampo;
   retorno?: HorarioCampo;
   saida?: HorarioCampo;
+=======
+export interface LinhaTabela {
+  data: string;
+  entrada?: { hora: string; id?: number };
+  almoco?: { hora: string; id?: number };
+  retorno?: { hora: string; id?: number };
+  saida?: { hora: string; id?: number };
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
   totalHoras?: string;
   bancoHoras?: string;
   tipo?: string;

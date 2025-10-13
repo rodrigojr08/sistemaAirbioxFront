@@ -31,7 +31,10 @@
     "ionicons": "^7.4.0",
     "jwt-decode": "^4.0.0",
     "luxon": "^3.7.2",
+<<<<<<< HEAD
     "pdfmake": "^0.2.20",
+=======
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -51,7 +54,10 @@
     "@types/jasmine": "~5.1.0",
     "@types/jwt-decode": "^2.2.1",
     "@types/luxon": "^3.7.1",
+<<<<<<< HEAD
     "@types/pdfmake": "^0.2.11",
+=======
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
     "@typescript-eslint/eslint-plugin": "^8.18.0",
     "@typescript-eslint/parser": "^8.18.0",
     "eslint": "^9.16.0",

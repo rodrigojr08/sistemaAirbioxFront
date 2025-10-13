@@ -1,5 +1,6 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
@@ -89,6 +90,9 @@ import { IonHeader } from "@ionic/angular/standalone";
 =======
 import { Component, OnInit } from "@angular/core";
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
 import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
@@ -101,10 +105,12 @@ import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
 })
 export class GestaoBancoHorasPage implements OnInit {
   funcionarios: any[] = [];
+  @Input() idfunc!: number; 
   page: number = 1;
   limit: number = 12; // quantidade de registros por página
   totalPages: number = 1;
-  relatorioAtivo: boolean = true;
+  relatorioAtivo: boolean = false;
+  funcionario: any;
 
   constructor(private service: BancoDeHorasApiService) {}
 
@@ -113,12 +119,17 @@ export class GestaoBancoHorasPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 =======
   loadFuncionarios() {
+=======
+  loadFuncionarios() {debugger;
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
      this.service.buscarFuncionarios(this.page, this.limit).subscribe({
         next: (res: any) => {
           this.funcionarios = res.data;
+          debugger;
           this.totalPages = res.totalPages;
         },
         error: (err) => {
@@ -140,5 +151,15 @@ export class GestaoBancoHorasPage implements OnInit {
       this.loadFuncionarios();
     }
   }
+<<<<<<< HEAD
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+
+  funcionarioSelecionado(func: any){
+    debugger;
+    this.funcionario = func;
+    debugger;
+    this.relatorioAtivo = true;
+  }
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 }

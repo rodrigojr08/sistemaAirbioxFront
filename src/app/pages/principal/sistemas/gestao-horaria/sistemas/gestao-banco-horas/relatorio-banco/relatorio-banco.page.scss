@@ -244,4 +244,67 @@ ion-card-subtitle {
     font-weight: 500;
   }
 }
+<<<<<<< HEAD
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+
+ion-grid {
+  width: 100%;
+}
+
+ion-row {
+  align-items: center;
+}
+
+/* Centraliza todos os textos das colunas */
+ion-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Ajuste fino dos inputs */
+ion-input {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 2px;
+  --padding-bottom: 2px;
+  text-align: center;
+  width: 100%;
+  font-size: 14px;
+}
+
+/* Ícones de relógio alinhados ao texto */
+ion-icon {
+  font-size: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+/* Badge “Haver” e “Compensada” */
+ion-badge[color="success"] {
+  background: #27ae60;
+  color: white;
+}
+
+ion-badge[color="danger"] {
+  background: #e74c3c;
+  color: white;
+}
+
+/* Linhas alternadas para leitura */
+ion-row:nth-child(even) {
+  background-color: #1f1f1f;
+}
+
+ion-row:nth-child(odd) {
+  background-color: #262626;
+}
+
+.header {
+  background-color: #333;
+  color: #fff;
+  font-weight: 600;
+}
+>>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
