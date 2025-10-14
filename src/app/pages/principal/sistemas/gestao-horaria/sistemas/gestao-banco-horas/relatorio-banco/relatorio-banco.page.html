@@ -44,61 +44,144 @@
 }
 
 @if (mesAnoSelecionado) {
-<ion-grid>
-  <ion-row class="header">
-    <ion-col><b>Dia</b></ion-col>
-    <ion-col><b>Entrada</b></ion-col>
-    <ion-col><b>Almoço</b></ion-col>
-    <ion-col><b>Retorno</b></ion-col>
-    <ion-col><b>Saída</b></ion-col>
-    <ion-col><b>Total</b></ion-col>
-    <ion-col><b>Banco</b></ion-col>
-    <ion-col><b>Tipo</b></ion-col>
-    <ion-col><b>Obs.</b></ion-col>
-  </ion-row>
+<!-- 🔹 Envolve a tabela num container com scroll lateral -->
+<div class="tabela-container">
+  <ion-grid>
+    <ion-row class="header">
+      <ion-col class="col-dia"><b>Dia</b></ion-col>
+      <ion-col class="col-hora"><b>Entrada</b></ion-col>
+      <ion-col class="col-hora"><b>Almoço</b></ion-col>
+      <ion-col class="col-hora"><b>Retorno</b></ion-col>
+      <ion-col class="col-hora"><b>Saída</b></ion-col>
+      <ion-col class="col-total"><b>Total</b></ion-col>
+      <ion-col class="col-banco"><b>Banco</b></ion-col>
+      <ion-col class="col-tipo"><b>Tipo</b></ion-col>
+      <ion-col class="col-situacao"><b>Situação</b></ion-col>
+      <ion-col class="col-obs"><b>Obs.</b></ion-col>
+    </ion-row>
 
-  @for (linha of linhas; track linha.data) {
-  <ion-row>
-    <ion-col>{{ linha.data | date: 'dd/MM/yyyy' }}</ion-col>
+    @for (linha of linhas; track linha.data) {
+    <ion-row>
+      <ion-col class="col-dia">
+        {{ linha.data | date: 'dd/MM/yyyy' }}
+        <small style="color: gray;">{{ linha.diaSemana | titlecase }}</small>
+      </ion-col>
 
-    <!-- Horários editáveis -->
-    <ion-col>
-      <ion-input [(ngModel)]="linha.entrada.hora" type="time"></ion-input>
-    </ion-col>
-    <ion-col>
-      <ion-input [(ngModel)]="linha.almoco.hora" type="time"></ion-input>
-    </ion-col>
-    <ion-col>
-      <ion-input [(ngModel)]="linha.retorno.hora" type="time"></ion-input>
-    </ion-col>
-    <ion-col>
-      <ion-input [(ngModel)]="linha.saida.hora" type="time"></ion-input>
-    </ion-col>
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.entrada.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
 
-    <!-- Total (somado automaticamente) -->
-    <ion-col>
-      {{ linha.totalHoras }}
-    +</ion-col>
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.almoco.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
 
-    <!-- Banco de horas (editável) -->
-    <ion-col>
-      <ion-input [(ngModel)]="linha.bancoHoras" type="text"></ion-input>
-    </ion-col>
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.retorno.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
 
-    <!-- Tipo -->
-    <ion-col>
-      <ion-badge [color]="linha.tipo === 'Haver' ? 'success' : 'danger'">
-        {{ linha.tipo }}
-      </ion-badge>
-    </ion-col>
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.saida.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
 
-    <!-- Observação -->
-    <ion-col>
-      <ion-input [(ngModel)]="linha.observacao" placeholder="Observação"></ion-input>
-    </ion-col>
-  </ion-row>
+      <ion-col class="col-total">{{ linha.totalHoras || '—' }} </ion-col>
+
+      <ion-col class="col-banco">
+        <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
+      </ion-col>
+
+      <ion-col class="col-tipo">
+        <ion-badge [color]="
+                linha.tipo === 'Haver' ? 'success' :
+                linha.tipo === 'Compensada' ? 'danger' :
+                linha.tipo === 'Falta' ? 'medium' :
+                linha.tipo === 'Holerite' ? 'tertiary' : 'light'">
+          {{ linha.tipo || '—' }}
+        </ion-badge>
+      </ion-col>
+
+      <ion-col class="col-situacao">
+        <ion-badge [color]="
+                linha.tipo === 'Falta' ? 'danger' :
+                linha.tipo === 'Holerite' ? 'tertiary' :
+                linha.tipo === 'Haver' ? 'success' :
+                linha.tipo === 'Compensada' ? 'success' : 'success'">
+          {{ linha.tipo === 'Falta' ? 'Falta' : 'Presente' }}
+        </ion-badge>
+      </ion-col>
+
+      <ion-col class="col-obs">
+        <ion-input [(ngModel)]="linha.observacao" placeholder="Observação"></ion-input>
+      </ion-col>
+    </ion-row>
+    }
+  </ion-grid>
+</div>
 
 
-  }
-</ion-grid>
+<ion-content class="ion-padding">
+  <ion-grid>
+    <ion-row class="ion-align-items-stretch ion-justify-content-between">
+
+      <!-- Card ESQUERDA -->
+      <ion-col size="6">
+        <ion-card class="card-funcionario">
+          <ion-grid class="resumo-geral">
+            <h5><b>Nome:</b> {{ funcionario?.nome || 'Funcionário' }}</h5>
+            <label><b>Cargo:</b> {{ funcionario?.cargo || 'Cargo' }}</label>
+          </ion-grid>
+        </ion-card>
+      </ion-col>
+
+      <!-- Card DIREITA -->
+      <ion-col size="6">
+        <ion-card class="card-resumo">
+          <ion-grid class="resumo-geral">
+            <ion-row class="linha-total">
+              <ion-col size="7" class="ion-text-esquerda"><b>Horas em Haver Mês Passado:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="medium">{{ horasHaverMesPassado }}</ion-badge>
+              </ion-col>
+            </ion-row>
+
+            <ion-row class="linha-total">
+              <ion-col size="7" class="alinha-esquerda"><b>Total Haver:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="success">{{ totalHaver }}</ion-badge>
+              </ion-col>
+            </ion-row>
+
+            <ion-row class="linha-total">
+              <ion-col size="7" class="ion-text-esquerda"><b>Horas Paga no Holerite:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="tertiary">{{ totalHolerite }}</ion-badge>
+              </ion-col>
+            </ion-row>
+
+            <ion-row class="linha-total">
+              <ion-col size="7" class="ion-text-esquerda"><b>Banco de Horas:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="warning">{{ totalBancoHoras }}</ion-badge>
+              </ion-col>
+            </ion-row>
+
+            <ion-row class="linha-total">
+              <ion-col size="7" class="ion-text-esquerda"><b>Total Compensada:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="danger">{{ totalCompensada }}</ion-badge>
+              </ion-col>
+            </ion-row>
+
+            <ion-row class="linha-total">
+              <ion-col size="7" class="ion-text-esquerda"><b>Banco de Horas Total:</b></ion-col>
+              <ion-col size="5" class="ion-text-left">
+                <ion-badge color="primary">{{ totalBancoFinal }}</ion-badge>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+        </ion-card>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+</ion-content>
 }
