@@ -14,7 +14,7 @@ const routes: Routes = [
   },
   {
     path: 'gestao-banco-horas',
-    loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.module').then( m => m.GestaoBancoHorasPageModule)
+    loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.page').then( m => m.GestaoBancoHorasPage)
   },
 ];
 

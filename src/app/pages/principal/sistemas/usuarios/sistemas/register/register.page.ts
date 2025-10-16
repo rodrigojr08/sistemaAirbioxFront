@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AuthService } from '../../../../services/auth.service';
-import { SHARED_IMPORTS } from './../../../../shared/shared-imports';
+import { AuthService } from '../../../../../../services/auth.service';
+import { SHARED_IMPORTS } from '../../../../../../shared/shared-imports';
 import { LoadingService } from 'src/app/services/loading.service';
 
 @Component({
@@ -18,7 +18,7 @@ export class RegisterPage implements OnInit {
   email = '';
   password = '';
   form!: FormGroup;
-  constructor(private auth: AuthService, private router: Router, private formBuilder: FormBuilder, private loading: LoadingService,) { }
+  constructor(private auth: AuthService, private router: Router, private formBuilder: FormBuilder, private loading: LoadingService) { }
 
   ngOnInit() {
     this.criarForm();
@@ -37,7 +37,7 @@ export class RegisterPage implements OnInit {
     this.auth.register(this.form.value.username, this.form.value.email, this.form.value.password).subscribe({
       next: (res: any) => {
         this.loading.hide()
-        alert('Usuario registrado com sucesso!');
+        alert('Sucesso!\n' + res.sucesso );
         this.router.navigate(['/login']);
       },
       error: (err) => {

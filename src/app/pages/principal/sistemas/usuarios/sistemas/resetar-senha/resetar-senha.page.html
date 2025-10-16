@@ -1,0 +1,39 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Gestão Horária</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
+
+
+  <ion-grid>
+    <ion-row>
+      <!-- Percorre a lista de funcionários -->
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let user of usuarios">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ user.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ user.username }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-button color="warning" (click)="resetarSenhaUsuario(user.id)">
+              <ion-icon slot="start" name="refresh-circle-outline"></ion-icon>
+              Resetar Senha
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <!-- Paginação -->
+  <ion-row class="ion-justify-content-center ion-margin-top">
+    <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
+    <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
+  </ion-row>
+
+  <!-- Exibe info -->
+  <p style="text-align: center; margin-top: 10px;">
+    Página {{ page }} de {{ totalPages }}
+  </p>
+</ion-content>

@@ -27,13 +27,40 @@ export const routes: Routes = [
         data: { title: "Dashboard" },
       },
       {
-        path: "sistemas/register",
+        path: "sistemas/usuarios",
         loadComponent: () =>
-          import("./pages/principal/sistemas/register/register.page").then(
+          import("./pages/principal/sistemas/usuarios/usuarios.page").then(
+            (m) => m.UsuariosPage
+          ),
+          data: {title: "Gerenciar Usuarios"},
+          canMatch: [authGuard],
+      },
+      {
+        path: "sistema/usuarios/criar-usuarios",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/usuarios/sistemas/register/register.page").then(
             (m) => m.RegisterPage
           ),
         data: { title: "Criar Usuário" },
         canMatch: [authGuard],
+      },
+      {
+        path: "sistema/usuarios/resetar-senha",
+        loadComponent: () => 
+          import("./pages/principal/sistemas/usuarios/sistemas/resetar-senha/resetar-senha.page").then(
+            (m) => m.ResetarSenhaPage
+          ),
+          data: { title: "Resetar Senha" },
+          canMatch: [authGuard],
+      },
+      {
+        path: "sistema/usuarios/alterar-senha",
+        loadComponent: () => 
+          import("./pages/principal/sistemas/usuarios/sistemas/alterar-senha/alterar-senha.page").then(
+            (m) => m.AlterarSenhaPage
+          ),
+          data: { title: "Alterar Senha" },
+          canMatch: [authGuard]
       },
       {
         path: "sistemas/gestao-horaria",

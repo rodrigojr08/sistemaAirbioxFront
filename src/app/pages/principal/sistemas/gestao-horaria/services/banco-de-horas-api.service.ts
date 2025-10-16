@@ -35,4 +35,27 @@ export class BancoDeHorasApiService {
       dados
     );
   }
+  buscarRelatorioSalvo(idfunc: number, mes: number, ano: number) {
+    return this.http.get(
+      `${this.apiUrl}/banco-de-horas/buscar-relatorio-salvo`,
+      {
+        params: { idfunc, mes, ano },
+      }
+    );
+  }
+  excluirHorario(id: number) {
+    return this.http.delete(`${this.apiUrl}/banco-de-horas/excluir-horario/${id}`);
+  }
+  atualizarRelatorio(payload: any) {
+    return this.http.put(
+      `${this.apiUrl}/banco-de-horas/atualizar-relatorio`,
+      payload
+    );
+  }
+  salvarRelatorio(payload: any) {
+    return this.http.post(
+      `${this.apiUrl}/banco-de-horas/salvar-relatorio`,
+      payload
+    );
+  }
 }

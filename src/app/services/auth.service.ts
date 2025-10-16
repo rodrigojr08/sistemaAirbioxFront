@@ -12,7 +12,6 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  // === Métodos de Autenticação ===
   register(username: string, email: string, password: string) {
     return this.http.post(`${this.apiUrl}/register`, {
       username,
@@ -23,6 +22,17 @@ export class AuthService {
 
   login(username: string, password: string) {
     return this.http.post(`${this.apiUrl}/login`, { username, password });
+  }
+
+  buscarUsuarios(page: any, limit: any) {
+    return this.http.get(`${this.apiUrl}/usuarios?page=${page}&limit=${limit}`);
+  }
+  resetarSenha(id: number) {
+    return this.http.post(`${this.apiUrl}/reset-password/${id}`, {});
+  }
+
+  alterarSenha(dados: any) {
+    return this.http.put(`${this.apiUrl}/change-password`, dados);
   }
 
   setAccessToken(token: string) {

@@ -43,6 +43,6 @@
 }
 @if(relatorioAtivo == true){
 <ion-content class="ion-padding">
-  <relatorio-banco [funcionario]="funcionario"></relatorio-banco>
+  <relatorio-banco [funcionario]="funcionario" (fecharRelatorio)="fecharRelatorio($event)"></relatorio-banco>
 </ion-content>
 }

@@ -253,7 +253,7 @@ async enviarParaBackend() {
         if (res.sucesso) {
           totalInseridos += parseInt(res.inseridos || 0, 10);
         } else {
-          alert(`Falha ao enviar o lote ${indice + 1}.`);
+          alert(res.error);
         }
 
         // incrementa contagem de lotes finalizados

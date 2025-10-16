@@ -3,6 +3,7 @@ import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
 import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
 
+
 @Component({
   selector: "app-gestao-banco-horas",
   templateUrl: "./gestao-banco-horas.page.html",
@@ -56,5 +57,11 @@ export class GestaoBancoHorasPage implements OnInit {
     this.funcionario = func;
     debugger;
     this.relatorioAtivo = true;
+  }
+
+  fecharRelatorio(fechar: any){
+    if (fechar){
+      this.relatorioAtivo = false;
+    }
   }
 }

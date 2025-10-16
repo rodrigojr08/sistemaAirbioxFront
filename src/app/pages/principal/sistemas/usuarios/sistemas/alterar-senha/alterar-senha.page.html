@@ -1,0 +1,23 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Alterar Senha</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-grid fixed>
+      <form [formGroup]="form">
+        <ion-item>
+          <ion-label class="labels" position="stacked">Senha Atual</ion-label>
+          <ion-input type="password" formControlName="senhaAtual"></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label class="labels" position="stacked">Nova senha</ion-label>
+          <ion-input type="password" formControlName="novaSenha"></ion-input>
+        </ion-item>
+
+        <ion-button expand="block" (click)="alterarSenha()">
+          Alterar Senha
+        </ion-button>
+      </form>
+  </ion-grid>
+</ion-content>

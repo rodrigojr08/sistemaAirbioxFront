@@ -1,11 +1,15 @@
 import { HttpClient } from "@angular/common/http";
-import { Component, Input, OnInit } from "@angular/core";
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../../services/banco-de-horas-api.service";
 import { DateTime } from "luxon";
 import { LinhaTabela } from "../../../models/linha-tabela.model";
 import { RegistroPonto } from "../../../models/registro-ponto.model";
-
+import * as pdfMake from "pdfmake/build/pdfmake";
+import * as pdfFonts from "pdfmake/build/vfs_fonts";
+import { LoadingService } from "src/app/services/loading.service";
+import { PageStateResetService } from "src/app/services/page-state-reset.service";
+(pdfMake as any).vfs = pdfFonts;
 @Component({
   selector: "relatorio-banco",
   templateUrl: "./relatorio-banco.page.html",
@@ -29,6 +33,7 @@ export class RelatorioBancoPage implements OnInit {
   ];
 
   @Input() funcionario!: any;
+  @Output() fecharRelatorio = new EventEmitter<any>();
   linhasMeses: any[] = [];
   linhas: any[] = [];
   mesSelecionado!: number;
@@ -37,6 +42,7 @@ export class RelatorioBancoPage implements OnInit {
   dataFim!: string;
   mesAnoSelecionado: boolean = false;
   registros: any;
+  idRelatorioAtual: any;
 
   totalHaver: string = "00:00:00";
   totalHolerite: string = "00:00:00";
@@ -47,9 +53,14 @@ export class RelatorioBancoPage implements OnInit {
   tipo?: "Haver" | "Compensada" | "Falta" | "Holerite";
 
   constructor(
-    private http: HttpClient,
-    private service: BancoDeHorasApiService
+    private service: BancoDeHorasApiService,
+    private loading: LoadingService,
+    private resetService: PageStateResetService
   ) {}
+
+    ionViewWillEnter() {
+    this.resetService.clear(this);
+  }
 
   ngOnInit() {
     this.organizarMeses();
@@ -71,8 +82,38 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   enviarPeriodo() {
+    this.loading.show("Aguarde...");
     this.mesAnoSelecionado = true;
     const idfunc = this.funcionario.id;
+    const mesReferencia = `${this.anoSelecionado}-${String(
+      this.mesSelecionado
+    ).padStart(2, "0")}`;
+
+    // 1️⃣ Primeiro tenta buscar relatório salvo
+    this.service
+      .buscarRelatorioSalvo(idfunc, this.mesSelecionado, this.anoSelecionado)
+      .subscribe({
+        next: (res: any) => {
+          if (res.encontrado && res.relatorio) {
+            const json = res.relatorio.json_relatorio;
+
+            this.linhas = json.linhas;
+            this.idRelatorioAtual = res.relatorio.id;
+            this.calcularTotaisGerais();
+            this.loading.hide(); // salva para saber se vai atualizar
+          } else {
+            this.gerarRelatorioNovo(idfunc);
+            this.loading.hide();
+          }
+        },
+        error: (err) => {
+          console.error("Erro ao verificar relatório salvo:", err);
+          this.gerarRelatorioNovo(idfunc);
+        },
+      });
+  }
+
+  gerarRelatorioNovo(idfunc: number) {
     this.service
       .buscarRegistroDePontoMes(
         idfunc,
@@ -84,9 +125,7 @@ export class RelatorioBancoPage implements OnInit {
           this.registros = res;
           this.linhas = this.processarRegistros(this.registros);
           this.calcularTotaisGerais();
-          console.log("Linhas geradas:", this.linhas);
         },
-
         error: (err) => {
           alert(err.error?.erro || "Erro ao buscar informações no servidor!");
         },
@@ -96,7 +135,6 @@ export class RelatorioBancoPage implements OnInit {
   processarRegistros(registros: RegistroPonto[]): LinhaTabela[] {
     const dias: { [data: string]: LinhaTabela } = {};
 
-    // --- 1️⃣ Mapeia registros existentes
     for (const reg of registros) {
       const dt = DateTime.fromISO(reg.data, { zone: "utc" });
       const dia = dt.toFormat("yyyy-LL-dd");
@@ -122,7 +160,6 @@ export class RelatorioBancoPage implements OnInit {
         dias[dia].saida = { hora: reg.hora, id: reg.id };
     }
 
-    // --- 2️⃣ Gera dias do mês
     const ano = this.anoSelecionado;
     const mes = this.mesSelecionado;
     const primeiroDia = DateTime.local(ano, mes, 1);
@@ -145,7 +182,6 @@ export class RelatorioBancoPage implements OnInit {
       }
     }
 
-    // --- 3️⃣ Calcula totais
     const linhas: LinhaTabela[] = Object.values(dias).map((linha) => {
       const parse = (h?: string) =>
         h ? DateTime.fromFormat(h, "HH:mm:ss") : null;
@@ -193,8 +229,7 @@ export class RelatorioBancoPage implements OnInit {
     return linhas.sort((a, b) => (a.data > b.data ? 1 : -1));
   }
 
-  // === 🔧 Recalcular e sincronizar horários no backend (inserir/atualizar)
-  recalcularLinha(linha: LinhaTabela) {
+  async recalcularLinha(linha: LinhaTabela) {
     const parse = (h?: string) => {
       if (!h) return null;
       const time = h.length === 5 ? h + ":00" : h;
@@ -226,89 +261,129 @@ export class RelatorioBancoPage implements OnInit {
     const tipos = ["Entrada", "Saída Almoço", "Retorno Almoço", "Saída Final"];
     const campos = [linha.entrada, linha.almoco, linha.retorno, linha.saida];
 
-    campos.forEach((campo, i) => {
-      if (!campo?.hora) return;
+    this.loading.show("Aguarde...");
 
-      const payload = {
-        idfunc: this.funcionario.id,
-        nome: this.funcionario.nome,
-        data: linha.data,
-        hora: campo.hora,
-        tipo_ponto: tipos[i],
-      };
+    try {
+      for (let i = 0; i < campos.length; i++) {
+        const campo = campos[i];
+        const tipo = tipos[i];
 
-      if (campo.id) {
-        this.service
-          .atualizarHorario({ id: campo.id, hora: campo.hora })
-          .subscribe({
-            next: () => console.log(`Horário ID ${campo.id} atualizado.`),
-            error: (err) => console.error("Erro ao atualizar horário:", err),
-          });
-      } else {
-        this.service.inserirHorario(payload).subscribe({
-          next: (res: any) => {
-            console.log(`Novo horário inserido ID ${res.id}`);
-            campo.id = res.id;
-          },
-          error: (err) => console.error("Erro ao inserir horário:", err),
-        });
+        // 🧩 Caso o campo esteja vazio e tenha ID → excluir horário
+        if (!campo?.hora && campo?.id) {
+          try {
+            await this.service.excluirHorario(campo.id).toPromise();
+            campo.id = undefined; // limpa o ID localmente
+          } catch (err) {
+            console.error("Erro ao excluir horário:", err);
+            alert("Erro ao excluir horário no servidor!");
+          }
+          continue;
+        }
+
+        // 🧩 Caso o campo esteja vazio e não tenha ID → não faz nada
+        if (!campo?.hora) continue;
+
+        const payload = {
+          idfunc: this.funcionario.id,
+          nome: this.funcionario.nome,
+          data: linha.data,
+          hora: campo.hora,
+          tipo_ponto: tipo,
+        };
+
+        // Atualiza ou insere conforme o caso
+        if (campo.id) {
+          await this.service
+            .atualizarHorario({ id: campo.id, hora: campo.hora })
+            .toPromise();
+        } else {
+          const res: any = await this.service
+            .inserirHorario(payload)
+            .toPromise();
+          campo.id = res.id;
+        }
       }
-    });
 
-    this.calcularTotaisGerais();
+      this.calcularTotaisGerais();
+    } catch (err) {
+      console.error("Erro ao atualizar/inserir horários:", err);
+      alert("Erro ao atualizar ou inserir horários!");
+    } finally {
+      this.loading.hide();
+    }
+  }
+
+  private parseDuracaoSeg(valor: string): number {
+    if (!valor) return 0;
+    const s = valor.trim();
+
+    // Sinal
+    const sinal = s.startsWith("-") ? -1 : 1;
+
+    // Limpa +/-
+    const limpo = s.replace(/[+-]/g, "").trim();
+
+    // Aceita HH:mm:ss ou HH:mm
+    let dt = DateTime.fromFormat(limpo, "HH:mm:ss");
+    if (!dt.isValid) dt = DateTime.fromFormat(limpo, "HH:mm");
+
+    if (!dt.isValid) return 0;
+
+    const seg = dt.hour * 3600 + dt.minute * 60 + dt.second;
+    return seg * sinal;
   }
 
   calcularTotaisGerais() {
-    let totalHaverSeg = 0;
-    let totalCompSeg = 0;
-    let totalHoleriteSeg = 0;
-    const limiteHaverSeg = 1 * 3600 + 16 * 60;
+    this.loading.hide();
+    const LIMITE_HOLERITE_SEG = 1 * 3600 + 16 * 60; // 01:16:00 = 4560s
+
+    let totalHaverSeg = 0; // soma de TODOS os positivos
+    let totalCompSeg = 0; // soma do módulo dos negativos
+    let totalHoleriteSeg = 0; // excedente (> 01:16:00) dos positivos
 
     for (const linha of this.linhas) {
-      const banco = linha.bancoHoras;
-      if (!banco) continue;
+      const bancoStr = (linha.bancoHoras || "").trim();
+      if (!bancoStr) continue;
 
-      const valor = banco.replace(/[+-]/, "").trim();
-      const dt = DateTime.fromFormat(valor, "HH:mm:ss");
-      if (!dt.isValid) continue;
-
-      const segundos = dt.hour * 3600 + dt.minute * 60 + dt.second;
-      if (linha.tipo === "Holerite") {
-        totalHoleriteSeg += segundos;
-        continue;
-      }
-      if (banco.startsWith("-")) {
-        totalCompSeg += segundos;
-        continue;
-      }
-      if (banco.startsWith("+")) {
-        if (segundos <= limiteHaverSeg) totalHaverSeg += segundos;
-        else totalHoleriteSeg += segundos;
+      const seg = this.parseDuracaoSeg(bancoStr);
+      if (seg < 0) {
+        totalCompSeg += Math.abs(seg);
+      } else if (seg > 0) {
+        totalHaverSeg += seg;
+        const excedente = Math.max(0, seg - LIMITE_HOLERITE_SEG);
+        totalHoleriteSeg += excedente;
       }
     }
 
-    const haverDur = DateTime.fromSeconds(totalHaverSeg).toUTC();
-    const compDur = DateTime.fromSeconds(totalCompSeg).toUTC();
-    const holeriteDur = DateTime.fromSeconds(totalHoleriteSeg).toUTC();
+    this.totalHaver = DateTime.fromSeconds(totalHaverSeg)
+      .toUTC()
+      .toFormat("HH:mm:ss");
+    this.totalCompensada = DateTime.fromSeconds(totalCompSeg)
+      .toUTC()
+      .toFormat("HH:mm:ss");
+    this.totalHolerite = DateTime.fromSeconds(totalHoleriteSeg)
+      .toUTC()
+      .toFormat("HH:mm:ss");
 
-    this.totalHaver = haverDur.toFormat("HH:mm:ss");
-    this.totalCompensada = compDur.toFormat("HH:mm:ss");
-    this.totalHolerite = holeriteDur.toFormat("HH:mm:ss");
-
-    const baseDt = DateTime.fromFormat(this.horasHaverMesPassado, "HH:mm:ss");
+    const baseDt = DateTime.fromFormat(
+      this.horasHaverMesPassado || "00:00:00",
+      "HH:mm:ss"
+    );
     const baseSeg = baseDt.isValid
       ? baseDt.hour * 3600 + baseDt.minute * 60 + baseDt.second
       : 0;
 
     const bancoSeg = baseSeg + totalHaverSeg - totalHoleriteSeg;
-    const bancoDur = DateTime.fromSeconds(Math.abs(bancoSeg)).toUTC();
-    this.totalBancoHoras =
-      (bancoSeg >= 0 ? "+" : "-") + bancoDur.toFormat("HH:mm:ss");
+    const bancoFmt = DateTime.fromSeconds(Math.abs(bancoSeg))
+      .toUTC()
+      .toFormat("HH:mm:ss");
+    this.totalBancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoFmt;
 
     const bancoFinalSeg = bancoSeg - totalCompSeg;
-    const bancoFinalDur = DateTime.fromSeconds(Math.abs(bancoFinalSeg)).toUTC();
-    this.totalBancoFinal =
-      (bancoFinalSeg >= 0 ? "+" : "-") + bancoFinalDur.toFormat("HH:mm:ss");
+    const bancoFinalFmt = DateTime.fromSeconds(Math.abs(bancoFinalSeg))
+      .toUTC()
+      .toFormat("HH:mm:ss");
+    this.totalBancoFinal = (bancoFinalSeg >= 0 ? "+" : "-") + bancoFinalFmt;
   }
 
   atualizarTipo(linha: LinhaTabela) {
@@ -326,5 +401,202 @@ export class RelatorioBancoPage implements OnInit {
 
     linha.bancoHoras = valor;
     this.calcularTotaisGerais();
+  }
+
+  salvarRelatorio() {
+    this.loading.show("Salvando, Aguarde...");
+    const payload = {
+      id: this.idRelatorioAtual, // pode ser undefined
+      idfunc: this.funcionario.id,
+      nomeFuncionario: this.funcionario.nome,
+      jsonRelatorio: {
+        funcionario: this.funcionario.nome,
+        mes: `${this.anoSelecionado}-${String(this.mesSelecionado).padStart(
+          2,
+          "0"
+        )}`,
+        linhas: this.linhas,
+        totais: {
+          totalHaver: this.totalHaver,
+          totalCompensada: this.totalCompensada,
+          totalBancoFinal: this.totalBancoFinal,
+        },
+      },
+      saldoBancoFinal: this.totalBancoFinal,
+      horasPagasHolerite: this.totalHolerite,
+      mesReferencia: `${this.anoSelecionado}-${String(
+        this.mesSelecionado
+      ).padStart(2, "0")}`,
+    };
+
+    if (this.idRelatorioAtual) {
+      // atualizar
+      this.service.atualizarRelatorio(payload).subscribe({
+        next: () => {
+          this.loading.hide();
+          alert("✅ Relatório atualizado com sucesso!");
+          this.fecharRelatorio.emit(true);
+          return;
+        },
+        error: (err) => {
+          this.loading.hide();
+          alert("Erro ao atualizar relatório: " + err.message);
+        },
+      });
+    } else {
+      // salvar novo
+      this.service.salvarRelatorio(payload).subscribe({
+        next: (res: any) => {
+          this.loading.hide();
+          alert("Relatório salvo com sucesso!");
+          this.idRelatorioAtual = res.id;
+          this.fecharRelatorio.emit(true);
+          return;
+        },
+        error: (err) => {
+          this.loading.hide();
+          alert("Erro ao salvar relatório: " + err.message);
+        },
+      });
+    }
+  }
+
+  gerarPdfRelatorio() {
+    if (!this.linhas || this.linhas.length === 0) {
+      alert("Nenhum dado para gerar o relatório PDF!");
+      return;
+    }
+
+    const funcionario = this.funcionario?.nome || "Funcionário";
+    const cargo = this.funcionario?.cargo || "Cargo";
+    const mesAno = `${String(this.mesSelecionado).padStart(2, "0")}/${
+      this.anoSelecionado
+    }`;
+
+    // === Cabeçalho da tabela ===
+    const tabelaBody: any[] = [
+      [
+        { text: "Dia", bold: true },
+        { text: "Entrada", bold: true },
+        { text: "Almoço", bold: true },
+        { text: "Retorno", bold: true },
+        { text: "Saída", bold: true },
+        { text: "Total", bold: true },
+        { text: "Banco", bold: true },
+        { text: "Tipo", bold: true },
+        { text: "Obs.", bold: true },
+      ],
+    ];
+
+    // === Linhas ===
+    this.linhas.forEach((linha) => {
+      tabelaBody.push([
+        { text: this.formatarData(linha.data), alignment: "center" },
+        { text: linha.entrada?.hora || "-", alignment: "center" },
+        { text: linha.almoco?.hora || "-", alignment: "center" },
+        { text: linha.retorno?.hora || "-", alignment: "center" },
+        { text: linha.saida?.hora || "-", alignment: "center" },
+        { text: linha.totalHoras || "-", alignment: "center" },
+        { text: linha.bancoHoras || "-", alignment: "center" },
+        {
+          text: linha.tipo || "-",
+          alignment: "center",
+          color:
+            linha.tipo === "Haver"
+              ? "green"
+              : linha.tipo === "Compensada"
+              ? "red"
+              : "black",
+        },
+        { text: linha.observacao || "-", alignment: "center" },
+      ]);
+    });
+
+    // === Monta o documento PDF ===
+    const docDefinition: any = {
+      content: [
+        {
+          text: "Espelho do Cartão Ponto",
+          style: "titulo",
+        },
+        {
+          text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: 08:00 HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
+          style: "subtitulo",
+        },
+        {
+          table: {
+            headerRows: 1,
+            widths: [
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "auto",
+              "*",
+            ],
+            body: tabelaBody,
+          },
+          layout: {
+            fillColor: (rowIndex: number) =>
+              rowIndex === 0 ? "#e0e0e0" : null,
+          },
+          margin: [0, 10, 0, 10],
+        },
+
+        // === Bloco de totais fora da tabela ===
+        {
+          alignment: "right", // alinha o bloco no canto direito da folha
+          margin: [0, 10, 0, 0],
+          stack: [
+            {
+              text: [
+                { text: "Haver Mês Passado: ", bold: true },
+                { text: `${this.horasHaverMesPassado}\n` },
+                { text: "Haver: ", bold: true },
+                { text: `${this.totalHaver}\n` },
+                { text: "Horas Pagas no Holerite: ", bold: true },
+                { text: `${this.totalHolerite}\n` },
+                { text: "Compensada: ", bold: true },
+                { text: `${this.totalCompensada}\n` },
+                { text: "Banco Final: ", bold: true },
+                { text: `${this.totalBancoFinal}` },
+              ],
+              alignment: "left", // textos alinhados à esquerda dentro do bloco
+            },
+          ],
+        },
+
+        // === Assinatura ===
+        {
+          text: "_________________________________________\nAssinatura do Funcionário",
+          alignment: "center",
+          margin: [0, 40, 0, 0],
+        },
+      ],
+      styles: {
+        titulo: {
+          fontSize: 15,
+          bold: true,
+          alignment: "center",
+          margin: [0, 0, 0, 10],
+        },
+        subtitulo: {
+          fontSize: 10,
+          margin: [0, 0, 0, 10],
+        },
+      },
+      pageSize: "A4",
+      pageMargins: [30, 40, 30, 40],
+    };
+
+    pdfMake.createPdf(docDefinition).open();
+  }
+
+  formatarData(dataStr: string): string {
+    const [ano, mes, dia] = dataStr.split("-");
+    return `${dia}/${mes}`;
   }
 }
