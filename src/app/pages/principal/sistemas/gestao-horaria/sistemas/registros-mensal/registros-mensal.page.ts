@@ -305,6 +305,7 @@ async enviarParaBackend() {
           totalInseridos += parseInt(res.inseridos || 0, 10);
         } else {
           alert(res.error);
+<<<<<<< HEAD
         }
 
         // incrementa contagem de lotes finalizados
@@ -382,6 +383,8 @@ async enviarParaBackend() {
           totalInseridos += parseInt(res.inseridos || 0, 10);
         } else {
           alert(`Falha ao enviar o lote ${indice + 1}.`);
+=======
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
         }
 
         // incrementa contagem de lotes finalizados

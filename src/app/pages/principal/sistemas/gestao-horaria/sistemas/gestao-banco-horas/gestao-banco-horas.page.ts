@@ -8,6 +8,7 @@ import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
 import { RelatorioBancoVigiaPage } from "./relatorio-banco-vigia/relatorio-banco-vigia.page";
 
 
+
 @Component({
   selector: "app-gestao-banco-horas",
   templateUrl: "./gestao-banco-horas.page.html",
@@ -161,5 +162,14 @@ export class GestaoBancoHorasPage implements OnInit {
     debugger;
     this.relatorioAtivo = true;
   }
+<<<<<<< HEAD
 >>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
+=======
+
+  fecharRelatorio(fechar: any){
+    if (fechar){
+      this.relatorioAtivo = false;
+    }
+  }
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
 }

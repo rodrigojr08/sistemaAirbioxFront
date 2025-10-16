@@ -19,6 +19,7 @@ const routes: Routes = [
   {
     path: 'gestao-banco-horas',
 <<<<<<< HEAD
+<<<<<<< HEAD
     loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.page').then( m => m.GestaoBancoHorasPage)
   },
 =======
@@ -27,6 +28,9 @@ const routes: Routes = [
 >>>>>>> 9db4f3cb (adição do primeiro sistema)
 =======
     loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.module').then( m => m.GestaoBancoHorasPageModule)
+=======
+    loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.page').then( m => m.GestaoBancoHorasPage)
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
   },
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 ];

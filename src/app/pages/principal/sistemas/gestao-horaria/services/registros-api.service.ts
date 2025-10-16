@@ -85,9 +85,6 @@ export class RegistrosApiService {
 
         if (res.sucesso) {
           totalInseridos += parseInt(res.inseridos || 0, 10);
-          console.log(
-            `✅ Lote ${i / tamanhoLote + 1} enviado com sucesso (${chunk.length} registros)`
-          );
         } else {
           console.error(`❌ Falha no lote ${i / tamanhoLote + 1}`);
         }

@@ -22,7 +22,6 @@ export class AuthService {
 
   constructor(private http: HttpClient, private router: Router) {}
 
-  // === Métodos de Autenticação ===
   register(username: string, email: string, password: string) {
     return this.http.post(`${this.apiUrl}/register`, {
       username,

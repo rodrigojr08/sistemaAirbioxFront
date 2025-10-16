@@ -104,15 +104,10 @@ login() {
   this.loading.show('Carregando...');
   this.auth.login(this.form.value.username, this.form.value.password).subscribe({
     next: (res: any) => {
-      console.log("🔑 Resposta do login:", res);
-
-      // salva o token principal
       this.auth.setAccessToken(res.accessToken);
 
-      // opcional: salvar refreshToken
       localStorage.setItem("refreshToken", res.refreshToken);
 
-      // Redireciona
       this.router.navigate(['/dashboard']);
       this.loading.hide();
     },

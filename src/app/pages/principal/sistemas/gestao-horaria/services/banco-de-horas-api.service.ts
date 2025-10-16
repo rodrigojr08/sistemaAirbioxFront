@@ -60,6 +60,7 @@ export class BancoDeHorasApiService {
       payload
     );
   }
+<<<<<<< HEAD
 =======
   providedIn: 'root'
 =======
@@ -99,4 +100,6 @@ export class BancoDeHorasApiService {
     );
   }
 >>>>>>> 77c15d2b (relatorio de banco ajustado layout e altera horario no registro de ponto e adiciona horario no registro de ponto)
+=======
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
 }

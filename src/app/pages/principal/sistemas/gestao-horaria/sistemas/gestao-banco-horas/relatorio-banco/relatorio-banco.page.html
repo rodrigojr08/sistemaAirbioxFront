@@ -305,25 +305,25 @@
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.entrada.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.entrada.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.almoco.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.almoco.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.retorno.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.retorno.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.saida.hora" type="time" (ionChange)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.saida.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-total">{{ linha.totalHoras || '—' }} </ion-col>
 
       <ion-col class="col-banco">
-        <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
+        <ion-input [(ngModel)]="linha.bancoHoras" (ionBlur)="atualizarTipo(linha)" type="text"></ion-input>
       </ion-col>
 
       <ion-col class="col-tipo">
@@ -356,12 +356,15 @@
 
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   }
 </ion-grid>
 }
 >>>>>>> 59278cee (add tela e calculo relatorio do sistema relatorio-banco)
 =======
 <ion-content class="ion-padding">
+=======
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
   <ion-grid>
     <ion-row class="ion-align-items-stretch ion-justify-content-between">
 
@@ -373,6 +376,22 @@
             <label><b>Cargo:</b> {{ funcionario?.cargo || 'Cargo' }}</label>
           </ion-grid>
         </ion-card>
+        <ion-row class="ion-text-end">
+          <ion-col>
+            <ion-button color="success" (click)="salvarRelatorio()">
+              <ion-icon slot="start" name="save-outline"></ion-icon>
+              Salvar Relatório
+            </ion-button>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-text-end">
+          <ion-col>
+            <ion-button color="primary" (click)="gerarPdfRelatorio()">
+              <ion-icon slot="start" name="document-text-outline"></ion-icon>
+              Gerar PDF
+            </ion-button>
+          </ion-col>
+        </ion-row>
       </ion-col>
 
       <!-- Card DIREITA -->
@@ -425,7 +444,12 @@
       </ion-col>
 
     </ion-row>
+
   </ion-grid>
+<<<<<<< HEAD
 </ion-content>
 }
 >>>>>>> 77c15d2b (relatorio de banco ajustado layout e altera horario no registro de ponto e adiciona horario no registro de ponto)
+=======
+}
+>>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
