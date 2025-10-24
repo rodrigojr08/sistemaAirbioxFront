@@ -26,6 +26,7 @@ import {
   IonGrid,
   IonRow,
   IonCol,
+<<<<<<< HEAD
 
   // Badge / Chip
   IonBadge,
@@ -43,7 +44,20 @@ import {
   IonDatetimeButton, 
   IonDatetime,
 } from '@ionic/angular/standalone';
+=======
+>>>>>>> 4fdbfd15 (correção dos imports)
 
+  // Badge / Chip
+  IonBadge,
+  IonChip,   // 👈 ADICIONE ESTA LINHA
+
+  // Card
+  IonCard,
+  IonCardHeader,
+  IonCardContent,
+  IonCardTitle,
+  IonCardSubtitle
+} from '@ionic/angular/standalone';
 
 export const SHARED_IMPORTS = [
   CommonModule,
@@ -70,9 +84,12 @@ export const SHARED_IMPORTS = [
   IonMenuToggle,
   IonRouterOutlet,
   IonText,
+<<<<<<< HEAD
   IonModal, 
   IonDatetimeButton, 
   IonDatetime,
+=======
+>>>>>>> 4fdbfd15 (correção dos imports)
 
   // Grid
   IonGrid,
@@ -88,8 +105,12 @@ export const SHARED_IMPORTS = [
   IonCardHeader,
   IonCardContent,
   IonCardTitle,
+<<<<<<< HEAD
   IonCardSubtitle,
 
   IonSelect,
   IonSelectOption,
+=======
+  IonCardSubtitle
+>>>>>>> 4fdbfd15 (correção dos imports)
 ];
