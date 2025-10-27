@@ -105,12 +105,11 @@ pipeline {
     environment {
         SERVER = "192.168.1.10"
         REMOTE_BASE = "/var/www/html/frontends"
-        SYSTEM_NAME = "sistema-airbiox-front"   // 🔹 nome do sistema (pode trocar quando publicar outro)
+        SYSTEM_NAME = "sistema-airbiox-front"
         BRANCH_NAME = "main"
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 git branch: "${BRANCH_NAME}",
@@ -127,7 +126,6 @@ pipeline {
 
         stage('Build (com base-href dinâmico)') {
             steps {
-                // 🔹 Gera o build com caminho base ajustado automaticamente
                 sh "ionic build --prod -- --base-href /${SYSTEM_NAME}/"
             }
         }
@@ -163,9 +161,9 @@ pipeline {
                         CONF_FILE="/etc/nginx/sites-available/${SYSTEM_NAME}.conf"
                         ENABLED_FILE="/etc/nginx/sites-enabled/${SYSTEM_NAME}.conf"
 
-                        if [ ! -f "$CONF_FILE" ]; then
+                        if [ ! -f "\$CONF_FILE" ]; then
                             echo "Criando nova configuração Nginx para ${SYSTEM_NAME}..."
-                            sudo bash -c "cat > $CONF_FILE" <<CONF
+                            sudo bash -c "cat > \$CONF_FILE" <<CONF
 server {
     listen 80;
     server_name ${SYSTEM_NAME}.local;
@@ -179,10 +177,10 @@ server {
     }
 }
 CONF
-                            sudo ln -sf $CONF_FILE $ENABLED_FILE
+                            sudo ln -sf \$CONF_FILE \$ENABLED_FILE
                         else
                             echo "Atualizando caminho existente no Nginx..."
-                            sudo sed -i "s|root .*|root /var/www/html/frontends/${SYSTEM_NAME}/${BRANCH_NAME};|" $CONF_FILE
+                            sudo sed -i "s|root .*|root /var/www/html/frontends/${SYSTEM_NAME}/${BRANCH_NAME};|" \$CONF_FILE
                         fi
 
                         sudo nginx -t && sudo systemctl reload nginx
