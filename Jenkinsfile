@@ -136,9 +136,9 @@ pipeline {
                 script {
                     def appName = env.JOB_NAME.toLowerCase().replaceAll(/[^a-z0-9]/, '-')
                     sh """
-                        ssh -o StrictHostKeyChecking=no airbiox@192.168.20.11 "sudo systemctl stop nginx"
-                        scp -r www/ airbiox@192.168.20.11:/var/www/html/${appName}/
-                        ssh airbiox@192.168.20.11 "sudo systemctl start nginx"
+                        ssh -o StrictHostKeyChecking=no airbiox@192.168.1.10 "sudo systemctl stop nginx"
+                        scp -r www/ airbiox@192.168.1.10:/var/www/html/${appName}/
+                        ssh airbiox@192.168.1.10 "sudo systemctl start nginx"
                     """
                 }
             }
