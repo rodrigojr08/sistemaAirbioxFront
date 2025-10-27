@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 pipeline {
 <<<<<<< HEAD
   agent any
@@ -85,65 +86,35 @@ pipeline {
 }
 =======
     agent any
+=======
+stage('Deploy') {
+    steps {
+        script {
+            def server = "192.168.1.10"
+            def remoteBase = "/var/www/html/frontends"
+            def systemName = "sistema-airbiox-front"
+            def branchName = env.BRANCH_NAME ?: "main"
+            def remotePath = "${remoteBase}/${systemName}/${branchName}"
+>>>>>>> 80ea9255 (correção jekinsfile para criar pastas automaticamente)
 
-    tools {
-        nodejs "node20"
-    }
+            sh """
+            echo "==> Criando diretório remoto (se não existir)..."
+            ssh -o StrictHostKeyChecking=no airbiox@${server} "mkdir -p ${remotePath} && sudo chown -R airbiox:airbiox ${remotePath}"
 
-    stages {
-        stage('Checkout') {
-            steps {
-                checkout scm
-            }
-        }
+            echo "==> Parando Nginx..."
+            ssh -o StrictHostKeyChecking=no airbiox@${server} "sudo systemctl stop nginx || true"
 
-        stage('Instalar dependências') {
-            steps {
-                sh 'npm ci'
-            }
-        }
+            echo "==> Enviando arquivos..."
+            scp -r www/* airbiox@${server}:${remotePath}/
 
-        stage('Build') {
-            steps {
-                sh 'ionic build --prod'
-            }
-        }
+            echo "==> Reiniciando Nginx..."
+            ssh -o StrictHostKeyChecking=no airbiox@${server} "sudo systemctl start nginx"
 
-        stage('Verificação de qualidade') {
-            steps {
-                sh 'npm run lint || true'
-            }
-        }
-
-        stage('Aprovação Manual') {
-            when {
-                branch 'main'
-            }
-            steps {
-                script {
-                    timeout(time: 2, unit: 'HOURS') {
-                        input message: "Aprovar deploy para produção?", submitter: 'rodrigo'
-                    }
-                }
-            }
-        }
-
-        stage('Deploy') {
-            when {
-                branch 'main'
-            }
-            steps {
-                script {
-                    def appName = env.JOB_NAME.toLowerCase().replaceAll(/[^a-z0-9]/, '-')
-                    sh """
-                        ssh -o StrictHostKeyChecking=no airbiox@192.168.1.10 "sudo systemctl stop nginx"
-                        scp -r www/ airbiox@192.168.1.10:/var/www/html/${appName}/
-                        ssh airbiox@192.168.1.10 "sudo systemctl start nginx"
-                    """
-                }
-            }
+            echo "==> Deploy concluído com sucesso em ${remotePath}"
+            """
         }
     }
+<<<<<<< HEAD
 
     post {
         success {
@@ -155,3 +126,6 @@ pipeline {
     }
 }
 >>>>>>> 141d1e9b (Create Jenkinsfile)
+=======
+}
+>>>>>>> 80ea9255 (correção jekinsfile para criar pastas automaticamente)
