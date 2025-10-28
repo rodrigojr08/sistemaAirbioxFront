@@ -70,23 +70,35 @@ pipeline {
                         ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
                         sudo bash -c "cat > \\\$CONF_FILE" <<CONF
-server {
-    listen 80;
-    server_name 192.168.1.10;
+                    server {
+                        listen 80;
+                        server_name 192.168.1.10;
 
-    location ^~ /\${SYSTEM_NAME}/ {
-        alias /var/www/html/frontends/\${SYSTEM_NAME}/;
-        index index.html;
-        try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
-    }
+                        root /var/www/html/frontends;
+                        index index.html;
 
-    access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
-    error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
-}
-CONF
+                        location = / {
+                            return 301 /\${SYSTEM_NAME}/;
+                        }
+
+                        location /\${SYSTEM_NAME}/ {
+                            try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
+                        }
+
+                        location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)$ {
+                            expires 7d;
+                            add_header Cache-Control "public";
+                            try_files \$uri =404;
+                        }
+
+                        access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
+                        error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
+                    }
+                    CONF
                         sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
                         sudo nginx -t && sudo systemctl reload nginx
                     '
+
                     echo "==> ✅ Deploy concluído com sucesso em ${remotePath}"
                     """
                 }
