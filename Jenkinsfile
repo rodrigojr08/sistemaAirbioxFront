@@ -103,7 +103,7 @@ pipeline {
 >>>>>>> ee3bbd69 (correção jenkinsfile)
 
     parameters {
-        string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox-front', description: 'Nome do sistema (ex: sistema-airbiox-front)')
+        string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox', description: 'Nome do sistema (ex: sistema-airbiox)')
         string(name: 'REPO_NAME', defaultValue: 'sistemaAirBioxFront', description: 'Nome do repositório no GitHub (sem o prefixo airbiox-frontend/)')
         string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Nome da branch (ex: main ou dev)')
     }
@@ -131,6 +131,7 @@ pipeline {
 
         stage('Build (com base-href dinâmico)') {
             steps {
+                // base-href configurado automaticamente conforme o nome do sistema
                 sh "ionic build --prod -- --base-href /${params.SYSTEM_NAME}/"
             }
         }
@@ -163,32 +164,32 @@ pipeline {
 
                     echo "==> Configurando Nginx automaticamente..."
                     ssh -o StrictHostKeyChecking=no airbiox@${SERVER} '
+                        SYSTEM_NAME="${params.SYSTEM_NAME}"
                         CONF_FILE="/etc/nginx/sites-available/\${SYSTEM_NAME}.conf"
                         ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
-                        SYSTEM_NAME="${params.SYSTEM_NAME}"
-                        BRANCH_NAME="${params.BRANCH_NAME}"
-
-                        if [ ! -f "\\\$CONF_FILE" ]; then
+                        if [ ! -f "\\$CONF_FILE" ]; then
                             echo "Criando nova configuração Nginx para \${SYSTEM_NAME}..."
-                            sudo bash -c "cat > \\\$CONF_FILE" <<CONF
+                            sudo bash -c "cat > \\$CONF_FILE" <<CONF
 server {
     listen 80;
     server_name \${SYSTEM_NAME}.local;
 
-    root /var/www/html/frontends/\${SYSTEM_NAME}/\${BRANCH_NAME};
+    root /var/www/html/frontends/\${SYSTEM_NAME};
     index index.html;
 
     location /\${SYSTEM_NAME}/ {
-        alias /var/www/html/frontends/\${SYSTEM_NAME}/\${BRANCH_NAME}/;
-        try_files \\\$uri \\\$uri/ /\${SYSTEM_NAME}/index.html;
+        try_files \\$uri \\$uri/ /\${SYSTEM_NAME}/index.html;
     }
+
+    location = /\${SYSTEM_NAME} {
+        return 301 /\${SYSTEM_NAME}/;
+    }
+
+    error_page 404 /\${SYSTEM_NAME}/index.html;
 }
 CONF
-                            sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
-                        else
-                            echo "Atualizando caminho existente no Nginx..."
-                            sudo sed -i "s|root .*|root /var/www/html/frontends/\${SYSTEM_NAME}/\${BRANCH_NAME};|" \\\$CONF_FILE
+                            sudo ln -sf \\$CONF_FILE \\$ENABLED_FILE
                         fi
 
                         sudo nginx -t && sudo systemctl reload nginx
@@ -212,6 +213,7 @@ CONF
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     post {
         success {
@@ -232,3 +234,6 @@ CONF
 =======
 }
 >>>>>>> 8abcf449 (deixando o arquivo jenkinsfile dinamico)
+=======
+}
+>>>>>>> 5a6798b8 (orreção jenkinsfile)
