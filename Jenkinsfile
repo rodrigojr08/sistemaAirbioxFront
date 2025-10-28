@@ -168,9 +168,9 @@ pipeline {
                         CONF_FILE="/etc/nginx/sites-available/\${SYSTEM_NAME}.conf"
                         ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
-                        if [ ! -f "\\$CONF_FILE" ]; then
+                        if [ ! -f "\\\$CONF_FILE" ]; then
                             echo "Criando nova configuração Nginx para \${SYSTEM_NAME}..."
-                            sudo bash -c "cat > \\$CONF_FILE" <<CONF
+                            sudo bash -c "cat > \\\$CONF_FILE" <<CONF
 server {
     listen 80;
     server_name \${SYSTEM_NAME}.local;
@@ -179,7 +179,7 @@ server {
     index index.html;
 
     location /\${SYSTEM_NAME}/ {
-        try_files \\$uri \\$uri/ /\${SYSTEM_NAME}/index.html;
+        try_files \\\$uri \\\$uri/ /\${SYSTEM_NAME}/index.html;
     }
 
     location = /\${SYSTEM_NAME} {
@@ -189,7 +189,10 @@ server {
     error_page 404 /\${SYSTEM_NAME}/index.html;
 }
 CONF
-                            sudo ln -sf \\$CONF_FILE \\$ENABLED_FILE
+                            sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
+                        else
+                            echo "Atualizando configuração existente no Nginx..."
+                            sudo sed -i "s|root .*|root /var/www/html/frontends/\${SYSTEM_NAME};|" \\\$CONF_FILE
                         fi
 
                         sudo nginx -t && sudo systemctl reload nginx
@@ -200,7 +203,7 @@ CONF
                 }
             }
         }
-    }
+    } // <-- FECHA o bloco stages aqui 👈
 
     post {
         success {
