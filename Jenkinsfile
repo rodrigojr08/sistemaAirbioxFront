@@ -6,6 +6,7 @@ pipeline {
 
   parameters {
 <<<<<<< HEAD
+<<<<<<< HEAD
     string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox', description: 'Nome do sistema (ex: sistema-airbiox)')
     string(name: 'REPO_NAME', defaultValue: 'sistemaAirBioxFront', description: 'Nome do repositório no GitHub (sem o prefixo airbiox-frontend/)')
     string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Nome da branch (ex: main ou dev)')
@@ -116,11 +117,16 @@ pipeline {
     string(name: 'REPO_NAME',   defaultValue: 'sistemaAirBioxFront', description: 'Repositório no GitHub (sem o prefixo airbiox-frontend/)')
     string(name: 'BRANCH_NAME', defaultValue: 'main',                description: 'Branch (ex: main ou dev)')
 >>>>>>> 4f8f7294 (correção da correção final do jenkinsfile)
+=======
+    string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox', description: 'Nome do sistema (ex: sistema-airbiox)')
+    string(name: 'REPO_NAME',   defaultValue: 'sistemaAirBioxFront', description: 'Repositório no GitHub')
+    string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Branch (ex: main ou dev)')
+>>>>>>> e3155af8 (correção da correção da correção final do jenkinsfile)
   }
 
   environment {
     SERVER      = "192.168.1.10"
-    REMOTE_BASE = "/var/www/html/frontends"   // raiz PAI
+    REMOTE_BASE = "/var/www/html/frontends"
     GITHUB_ORG  = "airbiox-frontend"
   }
 
@@ -170,50 +176,41 @@ pipeline {
             echo "==> Preparando diretório remoto…"
             ssh -o StrictHostKeyChecking=no airbiox@${SERVER} "sudo mkdir -p ${remotePath} && sudo chown -R airbiox:airbiox ${REMOTE_BASE}"
 
-            echo "==> Enviando build com rsync…"
+            echo "==> Enviando build com rsync..."
             rsync -az --delete --info=progress2 ./www/ airbiox@${SERVER}:${remotePath}/
 
-            echo "==> Escrevendo vhost Nginx de forma idempotente…"
-            ssh -o StrictHostKeyChecking=no airbiox@${SERVER} 'bash -s' <<'BASH'
+            echo "==> Configurando Nginx..."
+            ssh -o StrictHostKeyChecking=no airbiox@${SERVER} \\
+              SYSTEM_NAME=${params.SYSTEM_NAME} \\
+              SERVER=${SERVER} \\
+              REMOTE_BASE=${REMOTE_BASE} \\
+              'bash -s' <<'BASH'
+
 set -e
-SYSTEM_NAME="${params.SYSTEM_NAME}"
-SERVER_IP="${SERVER}"
-REMOTE_BASE="${REMOTE_BASE}"
-CONF_FILE="/etc/nginx/sites-available/${params.SYSTEM_NAME}.conf"
-ENABLED_FILE="/etc/nginx/sites-enabled/${params.SYSTEM_NAME}.conf"
+CONF_FILE="/etc/nginx/sites-available/\${SYSTEM_NAME}.conf"
+ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
-sudo install -d -m 0755 /etc/nginx/sites-available /etc/nginx/sites-enabled
-
-# Gera arquivo do vhost. O heredoc está com aspas para NÃO expandir \$ dentro do servidor.
-sudo bash -c "cat > \"${CONF_FILE}\"" <<'CONF'
+sudo bash -c "cat > \${CONF_FILE}" <<CONF
 server {
     listen 80;
-    server_name ${SERVER} ${params.SYSTEM_NAME}.local;
+    server_name \${SERVER} \${SYSTEM_NAME}.local;
 
-    # raiz aponta para a pasta PAI; a app vive em /${params.SYSTEM_NAME}
-    root ${REMOTE_BASE};
+    root \${REMOTE_BASE};
     index index.html;
 
-    # SPA Angular/Ionic sob /${params.SYSTEM_NAME}/ com fallback
-    location /${params.SYSTEM_NAME}/ {
-        try_files \$uri \$uri/ /${params.SYSTEM_NAME}/index.html;
+    location /\${SYSTEM_NAME}/ {
+        try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
     }
 
-    # garante a barra final
-    location = /${params.SYSTEM_NAME} {
-        return 301 /${params.SYSTEM_NAME}/;
+    location = /\${SYSTEM_NAME} {
+        return 301 /\${SYSTEM_NAME}/;
     }
 }
 CONF
 
-# Habilita site
-sudo ln -sf "${CONF_FILE}" "${ENABLED_FILE}"
-
-# (Opcional) Desabilitar o 'default' se quiser que só seus vhosts respondam
-# sudo rm -f /etc/nginx/sites-enabled/default || true
-
-echo "==> Testando e recarregando Nginx…"
+sudo ln -sf "\${CONF_FILE}" "\${ENABLED_FILE}"
 sudo nginx -t && sudo systemctl reload nginx
+
 BASH
 
             echo "==> ✅ Deploy concluído em: http://${SERVER}/${params.SYSTEM_NAME}/"
@@ -257,4 +254,7 @@ BASH
     failure { echo "❌ Falha no processo!" }
   }
 }
+<<<<<<< HEAD
 >>>>>>> fbd86b4e (correção final jenkinsfile)
+=======
+>>>>>>> e3155af8 (correção da correção da correção final do jenkinsfile)
