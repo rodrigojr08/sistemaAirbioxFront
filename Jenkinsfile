@@ -5,6 +5,7 @@ pipeline {
   agent any
 
   parameters {
+<<<<<<< HEAD
     string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox', description: 'Nome do sistema (ex: sistema-airbiox)')
     string(name: 'REPO_NAME', defaultValue: 'sistemaAirBioxFront', description: 'Nome do repositório no GitHub (sem o prefixo airbiox-frontend/)')
     string(name: 'BRANCH_NAME', defaultValue: 'main', description: 'Nome da branch (ex: main ou dev)')
@@ -110,11 +111,16 @@ pipeline {
     string(name: 'SYSTEM_NAME',  defaultValue: 'sistema-airbiox',      description: 'Nome do sistema (ex: sistema-airbiox)')
     string(name: 'REPO_NAME',    defaultValue: 'sistemaAirBioxFront',  description: 'Repositório no GitHub (sem o prefixo airbiox-frontend/)')
     string(name: 'BRANCH_NAME',  defaultValue: 'main',                 description: 'Branch (ex: main ou dev)')
+=======
+    string(name: 'SYSTEM_NAME', defaultValue: 'sistema-airbiox',     description: 'Nome do sistema (ex: sistema-airbiox)')
+    string(name: 'REPO_NAME',   defaultValue: 'sistemaAirBioxFront', description: 'Repositório no GitHub (sem o prefixo airbiox-frontend/)')
+    string(name: 'BRANCH_NAME', defaultValue: 'main',                description: 'Branch (ex: main ou dev)')
+>>>>>>> 4f8f7294 (correção da correção final do jenkinsfile)
   }
 
   environment {
-    SERVER      = "192.168.1.10"               // IP do servidor Nginx
-    REMOTE_BASE = "/var/www/html/frontends"    // pasta PAI (não a da app)
+    SERVER      = "192.168.1.10"
+    REMOTE_BASE = "/var/www/html/frontends"   // raiz PAI
     GITHUB_ORG  = "airbiox-frontend"
   }
 
@@ -135,7 +141,6 @@ pipeline {
 
     stage('Build (com base-href dinâmico)') {
       steps {
-        // Gera a app para ser servida em http://IP/${SYSTEM_NAME}/...
         sh "ionic build --prod -- --base-href /${params.SYSTEM_NAME}/"
       }
     }
@@ -165,49 +170,51 @@ pipeline {
             echo "==> Preparando diretório remoto…"
             ssh -o StrictHostKeyChecking=no airbiox@${SERVER} "sudo mkdir -p ${remotePath} && sudo chown -R airbiox:airbiox ${REMOTE_BASE}"
 
-            echo "==> Enviando build com rsync (limpando arquivos antigos)…"
+            echo "==> Enviando build com rsync…"
             rsync -az --delete --info=progress2 ./www/ airbiox@${SERVER}:${remotePath}/
 
-            echo "==> Escrevendo vhost Nginx…"
-            ssh -o StrictHostKeyChecking=no airbiox@${SERVER} '
-              set -e
-              SYSTEM_NAME="${params.SYSTEM_NAME}"
-              SERVER_IP="${SERVER}"
-              CONF_FILE="/etc/nginx/sites-available/\\${SYSTEM_NAME}.conf"
-              ENABLED_FILE="/etc/nginx/sites-enabled/\\${SYSTEM_NAME}.conf"
-              REMOTE_BASE="${REMOTE_BASE}"
+            echo "==> Escrevendo vhost Nginx de forma idempotente…"
+            ssh -o StrictHostKeyChecking=no airbiox@${SERVER} 'bash -s' <<'BASH'
+set -e
+SYSTEM_NAME="${params.SYSTEM_NAME}"
+SERVER_IP="${SERVER}"
+REMOTE_BASE="${REMOTE_BASE}"
+CONF_FILE="/etc/nginx/sites-available/${params.SYSTEM_NAME}.conf"
+ENABLED_FILE="/etc/nginx/sites-enabled/${params.SYSTEM_NAME}.conf"
 
-              # Cria/atualiza o vhost SEM alias e com fallback SPA
-              sudo bash -c "cat > \\${CONF_FILE}" <<CONF
+sudo install -d -m 0755 /etc/nginx/sites-available /etc/nginx/sites-enabled
+
+# Gera arquivo do vhost. O heredoc está com aspas para NÃO expandir \$ dentro do servidor.
+sudo bash -c "cat > \"${CONF_FILE}\"" <<'CONF'
 server {
     listen 80;
-    server_name \\${SERVER_IP} \\${SYSTEM_NAME}.local;
+    server_name ${SERVER} ${params.SYSTEM_NAME}.local;
 
-    # raiz aponta pro PAI; arquivos do app ficam em /\\${SYSTEM_NAME}
-    root \\${REMOTE_BASE};
+    # raiz aponta para a pasta PAI; a app vive em /${params.SYSTEM_NAME}
+    root ${REMOTE_BASE};
     index index.html;
 
-    # SPA Angular/Ionic sob /\\${SYSTEM_NAME}/
-    location /\\${SYSTEM_NAME}/ {
-        try_files \\$uri \\$uri/ /\\${SYSTEM_NAME}/index.html;
+    # SPA Angular/Ionic sob /${params.SYSTEM_NAME}/ com fallback
+    location /${params.SYSTEM_NAME}/ {
+        try_files \$uri \$uri/ /${params.SYSTEM_NAME}/index.html;
     }
 
-    # força barra final
-    location = /\\${SYSTEM_NAME} {
-        return 301 /\\${SYSTEM_NAME}/;
+    # garante a barra final
+    location = /${params.SYSTEM_NAME} {
+        return 301 /${params.SYSTEM_NAME}/;
     }
 }
 CONF
 
-              # habilita o site (idempotente)
-              sudo ln -sf "\\${CONF_FILE}" "\\${ENABLED_FILE}"
+# Habilita site
+sudo ln -sf "${CONF_FILE}" "${ENABLED_FILE}"
 
-              # opcional: manter o default habilitado; se quiser, descomente a linha abaixo para desabilitar
-              # sudo rm -f /etc/nginx/sites-enabled/default || true
+# (Opcional) Desabilitar o 'default' se quiser que só seus vhosts respondam
+# sudo rm -f /etc/nginx/sites-enabled/default || true
 
-              echo "==> Testando e recarregando Nginx…"
-              sudo nginx -t && sudo systemctl reload nginx
-            '
+echo "==> Testando e recarregando Nginx…"
+sudo nginx -t && sudo systemctl reload nginx
+BASH
 
             echo "==> ✅ Deploy concluído em: http://${SERVER}/${params.SYSTEM_NAME}/"
           """
