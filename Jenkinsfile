@@ -155,6 +155,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 git branch: "${params.BRANCH_NAME}",
@@ -169,7 +170,6 @@ pipeline {
             }
         }
 
-        // 🔧 AQUI: build com base-href dinâmico
         stage('Build (com base-href dinâmico)') {
             steps {
                 script {
@@ -210,32 +210,32 @@ pipeline {
                         CONF_FILE="/etc/nginx/sites-available/\${SYSTEM_NAME}.conf"
                         ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
-                        sudo bash -c "cat > \\\$CONF_FILE" <<CONF
-                    server {
-                        listen 80;
-                        server_name 192.168.1.10;
+                        sudo bash -c "cat > \\\$CONF_FILE" <<'CONF'
+server {
+    listen 80;
+    server_name 192.168.1.10;
 
-                        root /var/www/html/frontends;
-                        index index.html;
+    root /var/www/html/frontends;
+    index index.html;
 
-                        location = / {
-                            return 301 /\${SYSTEM_NAME}/;
-                        }
+    location = / {
+        return 301 /\${SYSTEM_NAME}/;
+    }
 
-                        location /\${SYSTEM_NAME}/ {
-                            try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
-                        }
+    location /\${SYSTEM_NAME}/ {
+        try_files \\\$uri \\\$uri/ /\${SYSTEM_NAME}/index.html;
+    }
 
-                        location ~* \.(?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)$ {
-                            expires 7d;
-                            add_header Cache-Control "public";
-                            try_files \$uri =404;
-                        }
+    location ~* \\\\.(?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)\$ {
+        expires 7d;
+        add_header Cache-Control "public";
+        try_files \\\$uri =404;
+    }
 
-                        access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
-                        error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
-                    }
-                    CONF
+    access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
+    error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
+}
+CONF
                         sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
                         sudo nginx -t && sudo systemctl reload nginx
                     '
@@ -294,8 +294,12 @@ pipeline {
             echo "❌ Falha no processo!"
         }
     }
+<<<<<<< HEAD
 }
 <<<<<<< HEAD
 >>>>>>> fbd86b4e (correção final jenkinsfile)
 =======
 >>>>>>> e3155af8 (correção da correção da correção final do jenkinsfile)
+=======
+}
+>>>>>>> 8c84608c (correção jenkinsfile)
