@@ -32,10 +32,7 @@ pipeline {
         stage('Build (com base-href dinâmico)') {
             steps {
                 script {
-                    // Se quiser rodar na raiz (http://192.168.1.10/), use base-href "/"
-                    // Se for subcaminho (http://192.168.1.10/sistema-airbiox/), use "/${params.SYSTEM_NAME}/"
-                    def baseHref = "/${params.SYSTEM_NAME}/"
-                    sh "ionic build --prod -- --base-href ${baseHref}"
+                    sh "ionic build --prod -- --base-href \"/${params.SYSTEM_NAME}/\" --deploy-url \"/${params.SYSTEM_NAME}/\""
                 }
             }
         }
