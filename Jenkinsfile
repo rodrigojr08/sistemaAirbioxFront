@@ -169,10 +169,15 @@ pipeline {
             }
         }
 
+        // 🔧 AQUI: build com base-href dinâmico
         stage('Build (com base-href dinâmico)') {
             steps {
-                // base-href configurado automaticamente conforme o nome do sistema
-                sh "ionic build --prod -- --base-href /${params.SYSTEM_NAME}/"
+                script {
+                    // Se quiser rodar na raiz (http://192.168.1.10/), use base-href "/"
+                    // Se for subcaminho (http://192.168.1.10/sistema-airbiox/), use "/${params.SYSTEM_NAME}/"
+                    def baseHref = "/${params.SYSTEM_NAME}/"
+                    sh "ionic build --prod -- --base-href ${baseHref}"
+                }
             }
         }
 
@@ -196,53 +201,42 @@ pipeline {
                     def remotePath = "${REMOTE_BASE}/${params.SYSTEM_NAME}"
 
                     sh """
-                    echo "==> Criando diretório remoto (se não existir)..."
+                    echo "==> Criando diretório remoto..."
                     ssh -o StrictHostKeyChecking=no airbiox@${SERVER} "sudo mkdir -p ${remotePath} && sudo chown -R airbiox:airbiox ${remotePath}"
 
-                    echo "==> Enviando arquivos compilados..."
+                    echo "==> Enviando build..."
                     scp -r www/* airbiox@${SERVER}:${remotePath}/
 
-                    echo "==> Configurando Nginx automaticamente..."
+                    echo "==> Criando/atualizando config Nginx..."
                     ssh -o StrictHostKeyChecking=no airbiox@${SERVER} '
                         SYSTEM_NAME="${params.SYSTEM_NAME}"
                         CONF_FILE="/etc/nginx/sites-available/\${SYSTEM_NAME}.conf"
                         ENABLED_FILE="/etc/nginx/sites-enabled/\${SYSTEM_NAME}.conf"
 
-                        if [ ! -f "\\\$CONF_FILE" ]; then
-                            echo "Criando nova configuração Nginx para \${SYSTEM_NAME}..."
-                            sudo bash -c "cat > \\\$CONF_FILE" <<CONF
+                        sudo bash -c "cat > \\\$CONF_FILE" <<CONF
 server {
     listen 80;
-    server_name \${SYSTEM_NAME}.local;
+    server_name 192.168.1.10;
 
-    root /var/www/html/frontends/\${SYSTEM_NAME};
-    index index.html;
-
-    location /\${SYSTEM_NAME}/ {
-        try_files \\\$uri \\\$uri/ /\${SYSTEM_NAME}/index.html;
+    location ^~ /\${SYSTEM_NAME}/ {
+        alias /var/www/html/frontends/\${SYSTEM_NAME}/;
+        index index.html;
+        try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
     }
 
-    location = /\${SYSTEM_NAME} {
-        return 301 /\${SYSTEM_NAME}/;
-    }
-
-    error_page 404 /\${SYSTEM_NAME}/index.html;
+    access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
+    error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
 }
 CONF
-                            sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
-                        else
-                            echo "Atualizando configuração existente no Nginx..."
-                            sudo sed -i "s|root .*|root /var/www/html/frontends/\${SYSTEM_NAME};|" \\\$CONF_FILE
-                        fi
-
+                        sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
                         sudo nginx -t && sudo systemctl reload nginx
                     '
-
                     echo "==> ✅ Deploy concluído com sucesso em ${remotePath}"
                     """
                 }
             }
         }
+<<<<<<< HEAD
 <<<<<<< HEAD
       }
     }
@@ -279,6 +273,9 @@ CONF
 =======
     } // <-- FECHA o bloco stages aqui 👈
 >>>>>>> 61c6206f (voltando versao anterior jenkinsfile)
+=======
+    }
+>>>>>>> fff524a0 (correção jenkinsfile)
 
     post {
         success {
