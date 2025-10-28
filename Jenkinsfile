@@ -152,7 +152,7 @@ pipeline {
         stage('Deploy') {
             steps {
                 script {
-                    def remotePath = "${REMOTE_BASE}/${params.SYSTEM_NAME}/${params.BRANCH_NAME}"
+                    def remotePath = "${REMOTE_BASE}/${params.SYSTEM_NAME}"
 
                     sh """
                     echo "==> Criando diretório remoto (se não existir)..."
