@@ -292,6 +292,7 @@ export class RelatorioBancoPage implements OnInit {
 =======
 >>>>>>> c39a96ce (correção para buscar banco de horas mes passado no sistema banco de hohras)
           if (res.encontrado && res.relatorio) {
+            console.log(res);
             const json = res.relatorio.registros[0].json_relatorio;
 
             this.linhas = json.linhas;
