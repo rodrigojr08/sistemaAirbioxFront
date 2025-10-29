@@ -1,7 +1,7 @@
 import { Component, OnInit, Input } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
-import { ModalController } from "@ionic/angular";
+import { ModalController } from '@ionic/angular/standalone';
 
 @Component({
   selector: "app-modal-adicionar-horario",

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
-import { ModalController } from "@ionic/angular";
+import { ModalController } from '@ionic/angular/standalone';
 import { RegistrosService } from "src/app/pages/principal/sistemas/gestao-horaria/services/registros.service";
 import { Registro } from "src/app/pages/principal/sistemas/gestao-horaria/models/registro.model";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
