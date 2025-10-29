@@ -1,12 +1,13 @@
 import { Injectable } from "@angular/core";
 import { HttpClient } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
+import { environment } from "src/environments/environment";
 
 @Injectable({
   providedIn: "root",
 })
 export class RegistrosApiService {
-  private apiUrl = "http://localhost:3000/registros"; // ajuste conforme seu backend
+  private apiUrl = `${environment.apiUrl}`; // ajuste conforme seu backend
 
   constructor(private http: HttpClient) {}
 
