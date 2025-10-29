@@ -3,6 +3,7 @@ import { HttpClient } from "@angular/common/http";
 <<<<<<< HEAD
 <<<<<<< HEAD
 import { firstValueFrom } from "rxjs";
+<<<<<<< HEAD
 =======
 import { Observable } from "rxjs";
 import { RegistroEnvio } from "../models/registro-api.model";
@@ -11,6 +12,9 @@ import { environment } from "src/environments/environment";
 =======
 import { firstValueFrom } from "rxjs";
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+import { environment } from "src/environments/environment";
+>>>>>>> 41b9c3cd (correção environment)
 
 @Injectable({
   providedIn: "root",
@@ -18,6 +22,9 @@ import { firstValueFrom } from "rxjs";
 export class RegistrosApiService {
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 41b9c3cd (correção environment)
   private apiUrl = `${environment.apiUrl}`; // ajuste conforme seu backend
 
   constructor(private http: HttpClient) {}
