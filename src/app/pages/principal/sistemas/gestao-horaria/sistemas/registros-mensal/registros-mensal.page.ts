@@ -1,9 +1,13 @@
 import { Component, OnInit } from "@angular/core";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { ModalController } from '@ionic/angular/standalone';
 =======
 import { ModalController } from "@ionic/angular";
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+import { ModalController } from '@ionic/angular/standalone';
+>>>>>>> b2f94cef (correção no import do modal)
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { ModalAdicionarHorarioPage } from "./modal-adicionar-horario/modal-adicionar-horario.page";
 import { ModalRemoverHorarioPage } from "./modal-remover-horario/modal-remover-horario.page";
