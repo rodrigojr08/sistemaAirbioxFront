@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { ModalController } from "@ionic/angular";
+import { ModalController } from '@ionic/angular/standalone';
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { ModalAdicionarHorarioPage } from "./modal-adicionar-horario/modal-adicionar-horario.page";
 import { ModalRemoverHorarioPage } from "./modal-remover-horario/modal-remover-horario.page";
