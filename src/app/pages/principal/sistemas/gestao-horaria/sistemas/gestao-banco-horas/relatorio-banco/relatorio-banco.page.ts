@@ -186,6 +186,7 @@ export class RelatorioBancoPage implements OnInit {
         next: (res: any) => {
           debugger;
 <<<<<<< HEAD
+<<<<<<< HEAD
           console.log(res);
           if (res.encontrado && res.relatorio) {
             const json = res.relatorio.json_relatorio;
@@ -291,8 +292,11 @@ export class RelatorioBancoPage implements OnInit {
         next: (res: any) => {
 =======
 >>>>>>> c39a96ce (correção para buscar banco de horas mes passado no sistema banco de hohras)
+=======
+          console.log(res);
+>>>>>>> ad0bc6d9 (mudança de lugar do console.log)
           if (res.encontrado && res.relatorio) {
-            console.log(res);
+
             const json = res.relatorio.registros[0].json_relatorio;
 
             this.linhas = json.linhas;
