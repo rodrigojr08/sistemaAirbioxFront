@@ -185,6 +185,7 @@ export class RelatorioBancoPage implements OnInit {
       .subscribe({
         next: (res: any) => {
           debugger;
+<<<<<<< HEAD
           console.log(res);
           if (res.encontrado && res.relatorio) {
             const json = res.relatorio.json_relatorio;
@@ -288,11 +289,15 @@ export class RelatorioBancoPage implements OnInit {
       .buscarRelatorioSalvo(idfunc, this.mesSelecionado, this.anoSelecionado)
       .subscribe({
         next: (res: any) => {
+=======
+>>>>>>> c39a96ce (correção para buscar banco de horas mes passado no sistema banco de hohras)
           if (res.encontrado && res.relatorio) {
-            const json = res.relatorio.json_relatorio;
+            const json = res.relatorio.registros[0].json_relatorio;
 
             this.linhas = json.linhas;
-            this.idRelatorioAtual = res.relatorio.id;
+            this.idRelatorioAtual = res.relatorio.registros[0].id;
+            this.horasHaverMesPassado = res.relatorio.horaHMesPassado == 0 ? this.horasHaverMesPassado : res.relatorio.horaHMesPassado;
+            debugger;
             this.calcularTotaisGerais();
             this.loading.hide(); // salva para saber se vai atualizar
           } else {
@@ -318,6 +323,7 @@ export class RelatorioBancoPage implements OnInit {
       .subscribe({
         next: (res: any) => {
 <<<<<<< HEAD
+<<<<<<< HEAD
           this.registros = res.registros;
           debugger;
           if (res.horaHMesPassado == 0) {
@@ -333,6 +339,11 @@ export class RelatorioBancoPage implements OnInit {
         },
 =======
           this.registros = res;
+=======
+          this.registros = res.registros;
+          this.horasHaverMesPassado = res.horaHMesPassado == 0 ? this.horasHaverMesPassado : res.horaHMesPassado;
+          debugger;
+>>>>>>> c39a96ce (correção para buscar banco de horas mes passado no sistema banco de hohras)
           this.linhas = this.processarRegistros(this.registros);
           this.calcularTotaisGerais();
         },
@@ -1328,11 +1339,12 @@ export class RelatorioBancoPage implements OnInit {
     this.totalHolerite = DateTime.fromSeconds(totalHoleriteSeg)
       .toUTC()
       .toFormat("HH:mm:ss");
-
+debugger;
     const baseDt = DateTime.fromFormat(
       this.horasHaverMesPassado || "00:00:00",
       "HH:mm:ss"
     );
+    debugger;
     const baseSeg = baseDt.isValid
       ? baseDt.hour * 3600 + baseDt.minute * 60 + baseDt.second
       : 0;
