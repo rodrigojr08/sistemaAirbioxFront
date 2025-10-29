@@ -95,8 +95,9 @@ export class RelatorioBancoPage implements OnInit {
       .subscribe({
         next: (res: any) => {
           debugger;
+          console.log(res);
           if (res.encontrado && res.relatorio) {
-            console.log(res);
+
             const json = res.relatorio.registros[0].json_relatorio;
 
             this.linhas = json.linhas;
