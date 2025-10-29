@@ -13,7 +13,7 @@ export class RegistrosApiService {
 
   // Envia 1 lote
   enviarRegistros(payload: any[]) {
-    return this.http.post(`${this.apiUrl}`, payload);
+    return this.http.post(`${this.apiUrl}/registros`, payload);
   }
 
   // Envia em lotes de tamanho definido
