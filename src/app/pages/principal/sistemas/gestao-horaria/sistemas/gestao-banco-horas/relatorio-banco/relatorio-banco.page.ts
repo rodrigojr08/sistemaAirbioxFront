@@ -98,10 +98,10 @@ export class RelatorioBancoPage implements OnInit {
           console.log(res);
           if (res.encontrado && res.relatorio) {
 
-            const json = res.relatorio.registros[0].json_relatorio;
+            const json = res.relatorio.json_relatorio;
 
             this.linhas = json.linhas;
-            this.idRelatorioAtual = res.relatorio.registros[0].id;
+            this.idRelatorioAtual = res.relatorio.id;
             this.horasHaverMesPassado = res.relatorio.horaHMesPassado == 0 ? this.horasHaverMesPassado : res.relatorio.horaHMesPassado;
             debugger;
             this.calcularTotaisGerais();
