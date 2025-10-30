@@ -145,7 +145,7 @@ export class RelatorioBancoPage implements OnInit {
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
 =======
 
-    ionViewWillEnter() {
+  ionViewWillEnter() {
     this.resetService.clear(this);
   }
 
@@ -189,6 +189,7 @@ export class RelatorioBancoPage implements OnInit {
 <<<<<<< HEAD
           console.log(res);
           if (res.encontrado && res.relatorio) {
+<<<<<<< HEAD
             const json = res.relatorio.json_relatorio;
 
             this.linhas = json.linhas;
@@ -297,11 +298,16 @@ export class RelatorioBancoPage implements OnInit {
 >>>>>>> ad0bc6d9 (mudança de lugar do console.log)
           if (res.encontrado && res.relatorio) {
 
+=======
+>>>>>>> 633058ae (correção na formatação de horasMesPassado)
             const json = res.relatorio.json_relatorio;
 
             this.linhas = json.linhas;
             this.idRelatorioAtual = res.relatorio.id;
-            this.horasHaverMesPassado = res.relatorio.horaHMesPassado == 0 ? this.horasHaverMesPassado : res.relatorio.horaHMesPassado;
+            this.horasHaverMesPassado =
+              res.relatorio.horaHMesPassado == 0
+                ? this.horasHaverMesPassado
+                : res.relatorio.horaHMesPassado;
             debugger;
             this.calcularTotaisGerais();
             this.loading.hide(); // salva para saber se vai atualizar
@@ -317,6 +323,55 @@ export class RelatorioBancoPage implements OnInit {
       });
   }
 
+  secondsToHHMMSS(totalSeconds: number): string {
+    const sign = totalSeconds < 0 ? "-" : "";
+    const abs = Math.abs(Math.trunc(totalSeconds));
+    const hh = String(Math.floor(abs / 3600)).padStart(2, "0");
+    const mm = String(Math.floor((abs % 3600) / 60)).padStart(2, "0");
+    const ss = String(abs % 60).padStart(2, "0");
+    return `${sign}${hh}:${mm}:${ss}`;
+  }
+
+  toHHMMSS(value: any): string {
+    if (value == null || value === "") return "00:00:00";
+
+    // Objeto {hours?, minutes?, seconds?}
+    if (typeof value === "object") {
+      const h = Number(value.hours ?? 0);
+      const m = Number(value.minutes ?? 0);
+      const s = Number(value.seconds ?? 0);
+      const total = h * 3600 + m * 60 + s; // sinal resolvido pela soma
+      return this.secondsToHHMMSS(total);
+    }
+
+    // Número: interpreta como segundos totais
+    if (typeof value === "number") {
+      return this.secondsToHHMMSS(value);
+    }
+
+    // String: "-HH:MM" ou "-HH:MM:SS"
+    if (typeof value === "string") {
+      const m1 = value.match(/^\s*(-)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*$/);
+      if (m1) {
+        const sign = m1[1] ? -1 : 1;
+        const hh = parseInt(m1[2], 10);
+        const mm = parseInt(m1[3], 10);
+        const ss = m1[4] ? parseInt(m1[4], 10) : 0;
+        const total = sign * (hh * 3600 + mm * 60 + ss);
+        return this.secondsToHHMMSS(total);
+      }
+
+      // String só com horas inteiras (ex: "-7")
+      const m2 = value.match(/^\s*(-?\d+)\s*$/);
+      if (m2) {
+        const total = parseInt(m2[1], 10) * 3600;
+        return this.secondsToHHMMSS(total);
+      }
+    }
+
+    return "00:00:00";
+  }
+
   gerarRelatorioNovo(idfunc: number) {
 >>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
     this.service
@@ -330,6 +385,7 @@ export class RelatorioBancoPage implements OnInit {
 <<<<<<< HEAD
 <<<<<<< HEAD
           this.registros = res.registros;
+<<<<<<< HEAD
           debugger;
           if (res.horaHMesPassado == 0) {
             // mantém o valor anterior
@@ -337,6 +393,13 @@ export class RelatorioBancoPage implements OnInit {
             this.horasHaverMesPassado = this.horasHaverMesPassado;
           } else {
             debugger;
+=======
+
+          if (res.horaHMesPassado == 0) {
+            // mantém o valor anterior
+            this.horasHaverMesPassado = this.horasHaverMesPassado;
+          } else {
+>>>>>>> 633058ae (correção na formatação de horasMesPassado)
             this.horasHaverMesPassado = this.toHHMMSS(res.horaHMesPassado);
           }
           this.linhas = this.processarRegistros(this.registros);
@@ -1344,7 +1407,7 @@ export class RelatorioBancoPage implements OnInit {
     this.totalHolerite = DateTime.fromSeconds(totalHoleriteSeg)
       .toUTC()
       .toFormat("HH:mm:ss");
-debugger;
+    debugger;
     const baseDt = DateTime.fromFormat(
       this.horasHaverMesPassado || "00:00:00",
       "HH:mm:ss"
