@@ -109,6 +109,7 @@ export class RelatorioBancoPage implements OnInit {
               this.horasHaverMesPassado = this.toHHMMSS(
                 res.relatorio.horaHMesPassado
               );
+              console.log('Horas mes passado: ', this.horasHaverMesPassado);
             }
             debugger;
             this.calcularTotaisGerais();
