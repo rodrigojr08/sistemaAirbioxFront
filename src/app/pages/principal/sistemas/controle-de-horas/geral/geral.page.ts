@@ -14,6 +14,8 @@ export class GeralPage implements OnInit {
   limit: number = 12; // quantidade de registros por página
   totalPages: number = 1;
 
+  mesAnoSelecionado = false;
+
   mesSelecionado!: number;
   anoSelecionado = new Date().getFullYear();
   linhasMeses: any[] = [];
@@ -35,7 +37,18 @@ export class GeralPage implements OnInit {
   constructor(private service: BuscarHorasService) {}
 
   ngOnInit() {
+    this.mesAnoSelecionado = false;
     this.organizarMeses();
+  }
+
+  ionViewWillEnter() {
+    this.mesAnoSelecionado = false;
+    this.mesSelecionado = undefined!;
+    this.anoSelecionado = new Date().getFullYear();
+
+    // opcional: resetar lista e paginação também, se quiser
+    this.page = 1;
+    this.funcionarios = [];
   }
 
   loadFuncionarios() {
@@ -81,5 +94,7 @@ export class GeralPage implements OnInit {
     }
   }
 
-  enviarPeriodo() {}
+  enviarPeriodo() {
+    this.mesAnoSelecionado = true;
+  }
 }

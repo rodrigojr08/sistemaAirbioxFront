@@ -1,12 +1,12 @@
 <ion-header class="ion-text-center">
   <h3 style="text-transform: uppercase;">Controle de Banco de Horas Geral</h3>
 </ion-header>
-
+@if (mesAnoSelecionado) {
 <ion-content class="ion-padding">
   <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
 
-  <ion-grid >
+  <ion-grid>
     <ion-row>
       <!-- Percorre a lista de funcionários -->
       <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
@@ -31,7 +31,7 @@
     </ion-row>
   </ion-grid>
 
-    <!-- Paginação -->
+  <!-- Paginação -->
   <ion-row class="ion-justify-content-center ion-margin-top">
     <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
     <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
@@ -43,8 +43,8 @@
   </p>
 
 </ion-content>
-
-
+}
+@if (!mesAnoSelecionado) {
 <ion-content class="ion-padding ion-text-center">
   <ion-card class="card-container">
     <ion-card-header>
@@ -85,3 +85,4 @@
     </ion-card-content>
   </ion-card>
 </ion-content>
+}
