@@ -9,6 +9,7 @@ import * as pdfMake from "pdfmake/build/pdfmake";
 import * as pdfFonts from "pdfmake/build/vfs_fonts";
 import { LoadingService } from "src/app/services/loading.service";
 import { PageStateResetService } from "src/app/services/page-state-reset.service";
+import { firstValueFrom } from "rxjs";
 (pdfMake as any).vfs = pdfFonts;
 @Component({
   selector: "relatorio-banco",
@@ -43,6 +44,7 @@ export class RelatorioBancoPage implements OnInit {
   mesAnoSelecionado: boolean = false;
   registros: any;
   idRelatorioAtual: any;
+  private recalculando = false;
 
   totalHaver: string = "00:00:00";
   totalHolerite: string = "00:00:00";
@@ -109,7 +111,7 @@ export class RelatorioBancoPage implements OnInit {
               this.horasHaverMesPassado = this.toHHMMSS(
                 res.relatorio.horaHMesPassado
               );
-              console.log('Horas mes passado: ', this.horasHaverMesPassado);
+              console.log("Horas mes passado: ", this.horasHaverMesPassado);
             }
             debugger;
             this.calcularTotaisGerais();
@@ -319,19 +321,20 @@ export class RelatorioBancoPage implements OnInit {
     return linhas.sort((a, b) => (a.data > b.data ? 1 : -1));
   }
 
-  async recalcularLinha(linha: LinhaTabela) {
-    // Normaliza "H:mm" / "HH:mm" -> "HH:mm:00" e "H:mm:ss" -> "HH:mm:ss"
+ async recalcularLinha(linha: LinhaTabela) {
+    // Evita chamadas simultâneas (usuário clicando rápido entre campos)
+    if (this.recalculando) return;
+    this.recalculando = true;
+
+    // 🔧 Normaliza "H:mm" → "HH:mm:00" / "H:mm:ss" → "HH:mm:ss"
     const toHHMMSS = (h?: string) => {
       if (!h) return "";
-      // "H:mm" ou "HH:mm" -> completa :00
-      if (/^\d{1,2}:\d{2}$/.test(h))
-        return (h.length === 4 ? "0" + h : h) + ":00";
-      // "H:mm:ss" -> garante zero à esquerda da hora
-      if (/^\d{1,2}:\d{2}:\d{2}$/.test(h)) return h.length === 7 ? "0" + h : h;
-      return h; // mantém como veio (se já estiver OK)
+      if (/^\d{1,2}:\d{2}$/.test(h)) return h.padStart(5, "0") + ":00";
+      if (/^\d{1,2}:\d{2}:\d{2}$/.test(h)) return h.padStart(8, "0");
+      return h;
     };
 
-    // Parser flexível: aceita HH:mm e HH:mm:ss sem afetar os outros campos
+    // 🧩 Parser flexível
     const parseFlexible = (h?: string) => {
       const s = toHHMMSS(h);
       if (!s) return null;
@@ -339,11 +342,13 @@ export class RelatorioBancoPage implements OnInit {
       return dt.isValid ? dt : null;
     };
 
+    // ⏱️ Obtém as horas
     const entrada = parseFlexible(linha.entrada?.hora);
     const almoco = parseFlexible(linha.almoco?.hora);
     const retorno = parseFlexible(linha.retorno?.hora);
     const saida = parseFlexible(linha.saida?.hora);
 
+    // 🕒 Cálculo total
     let total = 0;
     if (entrada && almoco) total += almoco.diff(entrada, "seconds").seconds;
     if (retorno && saida) total += saida.diff(retorno, "seconds").seconds;
@@ -361,21 +366,26 @@ export class RelatorioBancoPage implements OnInit {
     linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStr;
     linha.tipo = bancoSeg >= 0 ? "Haver" : "Compensada";
 
+    // 🔠 Mapeamento de campos
     const tipos = ["Entrada", "Saída Almoço", "Retorno Almoço", "Saída Final"];
     const campos = [linha.entrada, linha.almoco, linha.retorno, linha.saida];
-
-    this.loading.show("Aguarde...");
 
     try {
       for (let i = 0; i < campos.length; i++) {
         const campo = campos[i];
         const tipo = tipos[i];
+        if (!campo) continue;
 
-        // Se o campo está vazio e tinha ID -> excluir no servidor
-        if (!campo?.hora && campo?.id) {
+        const horaNormalizada = toHHMMSS(campo.hora);
+
+        // 🕵️ Só envia se o valor realmente mudou
+        if (campo.horaAnterior === horaNormalizada) continue;
+
+        // 🗑️ Caso tenha sido apagado e tinha ID → excluir
+        if (!campo.hora && campo.id) {
           try {
-            await this.service.excluirHorario(campo.id).toPromise();
-            campo.id = undefined; // limpa ID local
+            await firstValueFrom(this.service.excluirHorario(campo.id));
+            campo.id = undefined;
           } catch (err) {
             console.error("Erro ao excluir horário:", err);
             alert("Erro ao excluir horário no servidor!");
@@ -383,11 +393,7 @@ export class RelatorioBancoPage implements OnInit {
           continue;
         }
 
-        // Se o campo está vazio e não tinha ID -> nada a fazer
-        if (!campo?.hora) continue;
-
-        // Normaliza para HH:mm:ss antes de enviar/atualizar
-        const horaNormalizada = toHHMMSS(campo.hora);
+        if (!campo.hora) continue;
 
         const payload = {
           idfunc: this.funcionario.id,
@@ -397,27 +403,34 @@ export class RelatorioBancoPage implements OnInit {
           tipo_ponto: tipo,
         };
 
-        if (campo.id) {
-          await this.service
-            .atualizarHorario({ id: campo.id, hora: horaNormalizada })
-            .toPromise();
-        } else {
-          const res: any = await this.service
-            .inserirHorario(payload)
-            .toPromise();
-          campo.id = res.id;
-        }
+        try {
+          if (campo.id) {
+            await firstValueFrom(
+              this.service.atualizarHorario({ id: campo.id, hora: horaNormalizada })
+            );
+          } else {
+            const res: any = await firstValueFrom(
+              this.service.inserirHorario(payload)
+            );
+            campo.id = res.id;
+          }
 
-        // Atualiza também o valor local para a versão normalizada (consistência na UI)
-        campo.hora = horaNormalizada;
+          // Atualiza valores locais
+          campo.hora = horaNormalizada;
+          campo.horaAnterior = horaNormalizada;
+        } catch (err) {
+          console.error("Erro ao salvar horário:", err);
+          alert("Erro ao salvar horário no servidor!");
+        }
       }
 
+      // 🔄 Atualiza totais gerais no final
       this.calcularTotaisGerais();
     } catch (err) {
-      console.error("Erro ao atualizar/inserir horários:", err);
-      alert("Erro ao atualizar ou inserir horários!");
+      console.error("Erro geral no recalcularLinha:", err);
+      alert("Erro ao atualizar horários!");
     } finally {
-      this.loading.hide();
+      this.recalculando = false; // ✅ Libera para próxima execução
     }
   }
 
@@ -441,50 +454,59 @@ export class RelatorioBancoPage implements OnInit {
     return seg * sinal;
   }
 
-calcularTotaisGerais() {
-  this.loading.hide();
-  const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
+  calcularTotaisGerais() {
+    this.loading.hide();
+    const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
 
-  let totalHaverSeg = 0;    // positivos
-  let totalCompSeg = 0;     // manter NEGATIVO
-  let totalHoleriteSeg = 0; // excedente dos positivos
+    let totalHaverSeg = 0; // positivos
+    let totalCompSeg = 0; // manter NEGATIVO
+    let totalHoleriteSeg = 0; // excedente dos positivos
 
-  // 1) Soma das linhas do mês atual
-  for (const linha of this.linhas) {
-    const bancoStr = (linha.bancoHoras || "").trim();
-    if (!bancoStr) continue;
+    // 1) Soma das linhas do mês atual
+    for (const linha of this.linhas) {
+      const bancoStr = (linha.bancoHoras || "").trim();
+      if (!bancoStr) continue;
 
-    const seg = this.parseDuracaoSeg(bancoStr); // seu parser robusto
-    if (seg < 0) {
-      totalCompSeg += seg; // mantém negativo
-    } else if (seg > 0) {
-      totalHaverSeg += seg;
-      const excedente = Math.max(0, seg - LIMITE_HOLERITE_SEG);
-      totalHoleriteSeg += excedente;
+      const seg = this.parseDuracaoSeg(bancoStr); // seu parser robusto
+      if (seg < 0) {
+        totalCompSeg += seg; // mantém negativo
+      } else if (seg > 0) {
+        totalHaverSeg += seg;
+        const excedente = Math.max(0, seg - LIMITE_HOLERITE_SEG);
+        totalHoleriteSeg += excedente;
+      }
     }
+
+    // 2) Saldo do mês passado (usar parser de DURAÇÃO, não DateTime)
+    const baseSeg = this.parseDuracaoSeg(
+      this.horasHaverMesPassado || "00:00:00"
+    );
+
+    // 3) Regras que você pediu
+    const totalHaverInclBaseSeg =
+      baseSeg > 0 ? totalHaverSeg + baseSeg : totalHaverSeg;
+    const totalCompInclBaseSeg =
+      baseSeg < 0 ? totalCompSeg + baseSeg : totalCompSeg;
+
+    // 4) Formatações (Duration para não “virar” em 24h)
+    this.totalHaver = this.formatDuracaoHHMMSS(totalHaverInclBaseSeg);
+    this.totalCompensada =
+      totalCompInclBaseSeg < 0
+        ? "-" + this.formatDuracaoHHMMSS(Math.abs(totalCompInclBaseSeg))
+        : this.formatDuracaoHHMMSS(0);
+    this.totalHolerite = this.formatDuracaoHHMMSS(totalHoleriteSeg);
+
+    // 5) Banco parcial e final
+    const bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
+    const bancoFinalSeg = bancoSeg + totalCompInclBaseSeg; // comp é negativo → reduz
+
+    this.totalBancoHoras =
+      (bancoSeg >= 0 ? "+" : "-") +
+      this.formatDuracaoHHMMSS(Math.abs(bancoSeg));
+    this.totalBancoFinal =
+      (bancoFinalSeg >= 0 ? "+" : "-") +
+      this.formatDuracaoHHMMSS(Math.abs(bancoFinalSeg));
   }
-
-  // 2) Saldo do mês passado (usar parser de DURAÇÃO, não DateTime)
-  const baseSeg = this.parseDuracaoSeg(this.horasHaverMesPassado || "00:00:00");
-
-  // 3) Regras que você pediu
-  const totalHaverInclBaseSeg = baseSeg > 0 ? (totalHaverSeg + baseSeg) : totalHaverSeg;
-  const totalCompInclBaseSeg  = baseSeg < 0 ? (totalCompSeg  + baseSeg) : totalCompSeg;
-
-  // 4) Formatações (Duration para não “virar” em 24h)
-  this.totalHaver       = this.formatDuracaoHHMMSS(totalHaverInclBaseSeg);
-  this.totalCompensada  = totalCompInclBaseSeg < 0
-    ? "-" + this.formatDuracaoHHMMSS(Math.abs(totalCompInclBaseSeg))
-    : this.formatDuracaoHHMMSS(0);
-  this.totalHolerite    = this.formatDuracaoHHMMSS(totalHoleriteSeg);
-
-  // 5) Banco parcial e final
-  const bancoSeg      = totalHaverInclBaseSeg - totalHoleriteSeg;
-  const bancoFinalSeg = bancoSeg + totalCompInclBaseSeg; // comp é negativo → reduz
-
-  this.totalBancoHoras = (bancoSeg >= 0 ? "+" : "-") + this.formatDuracaoHHMMSS(Math.abs(bancoSeg));
-  this.totalBancoFinal = (bancoFinalSeg >= 0 ? "+" : "-") + this.formatDuracaoHHMMSS(Math.abs(bancoFinalSeg));
-}
 
   // helper de formatação (coloque fora da função)
   formatDuracaoHHMMSS(totalSeg: number): string {

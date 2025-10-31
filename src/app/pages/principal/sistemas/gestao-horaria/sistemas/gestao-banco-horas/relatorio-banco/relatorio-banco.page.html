@@ -68,25 +68,25 @@
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.entrada.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.entrada.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.almoco.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.almoco.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.retorno.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.retorno.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.saida.hora" type="time" (ionBlur)="recalcularLinha(linha)"></ion-input>
+        <ion-input [(ngModel)]="linha.saida.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
 
       <ion-col class="col-total">{{ linha.totalHoras || '—' }} </ion-col>
 
       <ion-col class="col-banco">
-        <ion-input [(ngModel)]="linha.bancoHoras" (ionBlur)="atualizarTipo(linha)" type="text"></ion-input>
+        <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
       </ion-col>
 
       <ion-col class="col-tipo">

@@ -1,10 +1,12 @@
+import { HorarioCampo } from "./horario-campo.model";
+
 export interface LinhaTabela {
   data: string;
   diaSemana?: string;
-  entrada?: { hora: string; id?: number };
-  almoco?: { hora: string; id?: number };
-  retorno?: { hora: string; id?: number };
-  saida?: { hora: string; id?: number };
+  entrada?: HorarioCampo;
+  almoco?: HorarioCampo;
+  retorno?: HorarioCampo;
+  saida?: HorarioCampo;
   totalHoras?: string;
   bancoHoras?: string;
   tipo?: string;
