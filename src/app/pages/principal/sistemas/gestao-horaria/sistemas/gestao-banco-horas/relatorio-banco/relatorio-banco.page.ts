@@ -61,8 +61,10 @@ export class RelatorioBancoPage implements OnInit {
   ) {}
 
   ionViewWillEnter() {
+    this.mesAnoSelecionado = false;
     this.resetService.clear(this);
   }
+  
 
   ngOnInit() {
     this.organizarMeses();
