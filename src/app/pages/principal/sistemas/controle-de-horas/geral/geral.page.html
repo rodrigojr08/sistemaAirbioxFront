@@ -50,12 +50,12 @@
 =======
   <h3 style="text-transform: uppercase;">Controle de Banco de Horas Geral</h3>
 </ion-header>
-
+@if (mesAnoSelecionado) {
 <ion-content class="ion-padding">
   <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
 
-  <ion-grid >
+  <ion-grid>
     <ion-row>
       <!-- Percorre a lista de funcionários -->
       <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
@@ -134,7 +134,7 @@
 }
 =======
 
-    <!-- Paginação -->
+  <!-- Paginação -->
   <ion-row class="ion-justify-content-center ion-margin-top">
     <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
     <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
@@ -147,10 +147,15 @@
 
 </ion-content>
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
 =======
 
 
+=======
+}
+@if (!mesAnoSelecionado) {
+>>>>>>> 2f4622af (correção no html do relatorio banco de horas)
 <ion-content class="ion-padding ion-text-center">
   <ion-card class="card-container">
     <ion-card-header>
@@ -191,4 +196,8 @@
     </ion-card-content>
   </ion-card>
 </ion-content>
+<<<<<<< HEAD
 >>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
+=======
+}
+>>>>>>> 2f4622af (correção no html do relatorio banco de horas)

@@ -1457,6 +1457,7 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   calcularTotaisGerais() {
+    debugger
     this.loading.hide();
     const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
 

@@ -45,10 +45,15 @@ export class GeralPage implements OnInit {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   mesAnoSelecionado = false;
 
 =======
 >>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
+=======
+  mesAnoSelecionado = false;
+
+>>>>>>> 2f4622af (correção no html do relatorio banco de horas)
   mesSelecionado!: number;
   anoSelecionado = new Date().getFullYear();
   linhasMeses: any[] = [];
@@ -219,7 +224,18 @@ gerarPdf() {
 >>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 
   ngOnInit() {
+    this.mesAnoSelecionado = false;
     this.organizarMeses();
+  }
+
+  ionViewWillEnter() {
+    this.mesAnoSelecionado = false;
+    this.mesSelecionado = undefined!;
+    this.anoSelecionado = new Date().getFullYear();
+
+    // opcional: resetar lista e paginação também, se quiser
+    this.page = 1;
+    this.funcionarios = [];
   }
 
   loadFuncionarios() {
@@ -266,5 +282,7 @@ gerarPdf() {
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
   }
 
-  enviarPeriodo() {}
+  enviarPeriodo() {
+    this.mesAnoSelecionado = true;
+  }
 }
