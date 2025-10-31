@@ -91,6 +91,7 @@
       <small style="color: gray;">{{ linha.diaSemana | titlecase }}</small>
     </ion-col>
 
+<<<<<<< HEAD
     <ion-col class="col-hora">
       <ion-input
         [(ngModel)]="linha.entrada.hora"
@@ -126,9 +127,27 @@
         (ionChange)="recalcularLinha(linha)"
       ></ion-input>
     </ion-col>
+=======
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.entrada.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
+
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.almoco.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
+
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.retorno.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
+
+      <ion-col class="col-hora">
+        <ion-input [(ngModel)]="linha.saida.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
+      </ion-col>
+>>>>>>> 922f7d47 (correção no input para aceitar segundos e alteração na forma  de como enviar alteração no horario ao backend)
 
     <ion-col class="col-total">{{ linha.totalHoras || '—' }}</ion-col>
 
+<<<<<<< HEAD
     <ion-col class="col-banco">
       <ion-input
         [(ngModel)]="linha.bancoHoras"
@@ -136,6 +155,11 @@
         (ionChange)="calcularTotaisGerais()"></ion-input>
     
     </ion-col>
+=======
+      <ion-col class="col-banco">
+        <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
+      </ion-col>
+>>>>>>> 922f7d47 (correção no input para aceitar segundos e alteração na forma  de como enviar alteração no horario ao backend)
 
     <!-- 🔽 Novo campo: Tipo -->
     <ion-col class="col-tipo">
