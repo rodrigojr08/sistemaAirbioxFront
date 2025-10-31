@@ -1707,7 +1707,7 @@ export class RelatorioBancoPage implements OnInit {
         {
           text: "_________________________________________\nAssinatura do Funcionário",
           alignment: "center",
-          margin: [0, 40, 0, 0],
+          margin: [0, 30, 0, 0],
         },
       ],
       styles: {
