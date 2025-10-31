@@ -187,13 +187,15 @@ export class RelatorioBancoPage implements OnInit {
       .subscribe({
         next: (res: any) => {
           this.registros = res.registros;
-
-          if (res.relatorio.horaHMesPassado == 0) {
+          debugger;
+          if (res.horaHMesPassado == 0) {
             // mantém o valor anterior
+            debugger;
             this.horasHaverMesPassado = this.horasHaverMesPassado;
           } else {
+            debugger;
             this.horasHaverMesPassado = this.toHHMMSS(
-              res.relatorio.horaHMesPassado
+              res.horaHMesPassado
             );
           }
           this.linhas = this.processarRegistros(this.registros);
