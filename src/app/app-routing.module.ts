@@ -32,35 +32,35 @@ export const routes: Routes = [
           import("./pages/principal/sistemas/usuarios/usuarios.page").then(
             (m) => m.UsuariosPage
           ),
-          data: {title: "Gerenciar Usuarios"},
-          canMatch: [authGuard],
+        data: { title: "Gerenciar Usuarios" },
+        canMatch: [authGuard],
       },
       {
         path: "sistema/usuarios/criar-usuarios",
         loadComponent: () =>
-          import("./pages/principal/sistemas/usuarios/sistemas/register/register.page").then(
-            (m) => m.RegisterPage
-          ),
+          import(
+            "./pages/principal/sistemas/usuarios/sistemas/register/register.page"
+          ).then((m) => m.RegisterPage),
         data: { title: "Criar Usuário" },
         canMatch: [authGuard],
       },
       {
         path: "sistema/usuarios/resetar-senha",
-        loadComponent: () => 
-          import("./pages/principal/sistemas/usuarios/sistemas/resetar-senha/resetar-senha.page").then(
-            (m) => m.ResetarSenhaPage
-          ),
-          data: { title: "Resetar Senha" },
-          canMatch: [authGuard],
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/usuarios/sistemas/resetar-senha/resetar-senha.page"
+          ).then((m) => m.ResetarSenhaPage),
+        data: { title: "Resetar Senha" },
+        canMatch: [authGuard],
       },
       {
         path: "sistema/usuarios/alterar-senha",
-        loadComponent: () => 
-          import("./pages/principal/sistemas/usuarios/sistemas/alterar-senha/alterar-senha.page").then(
-            (m) => m.AlterarSenhaPage
-          ),
-          data: { title: "Alterar Senha" },
-          canMatch: [authGuard]
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/usuarios/sistemas/alterar-senha/alterar-senha.page"
+          ).then((m) => m.AlterarSenhaPage),
+        data: { title: "Alterar Senha" },
+        canMatch: [authGuard],
       },
       {
         path: "sistemas/gestao-horaria",
@@ -83,10 +83,38 @@ export const routes: Routes = [
       {
         path: "sistema/gestao-horaria/gestao-banco-horas",
         loadComponent: () =>
-          import("./pages/principal/sistemas/gestao-horaria/sistemas/gestao-banco-horas/gestao-banco-horas.page"
+          import(
+            "./pages/principal/sistemas/gestao-horaria/sistemas/gestao-banco-horas/gestao-banco-horas.page"
           ).then((m) => m.GestaoBancoHorasPage),
-          data: {title: "Gestão Banco de Horas" },
-          canMatch: [authGuard],
+        data: { title: "Gestão Banco de Horas" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/controle-horas",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/controle-de-horas/controle-de-horas.page"
+          ).then((m) => m.ControleDeHorasPage),
+        data: { title: "Controle de Horas" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/controle-horas/geral",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/controle-de-horas/geral/geral.page"
+          ).then((m) => m.GeralPage),
+        data: { title: "Controle de Horas Geral" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/controle-horas/individual",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/controle-de-horas/individual/individual.page"
+          ).then((m) => m.IndividualPage),
+        data: { title: "Controle de Horas Individual" },
+        canMatch: [authGuard],
       },
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],

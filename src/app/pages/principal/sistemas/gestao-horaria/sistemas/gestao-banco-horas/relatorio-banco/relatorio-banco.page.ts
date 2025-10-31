@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../../services/banco-de-horas-api.service";
-import { DateTime } from "luxon";
+import { DateTime, Duration } from "luxon";
 import { LinhaTabela } from "../../../models/linha-tabela.model";
 import { RegistroPonto } from "../../../models/registro-ponto.model";
 import * as pdfMake from "pdfmake/build/pdfmake";
@@ -101,10 +101,15 @@ export class RelatorioBancoPage implements OnInit {
 
             this.linhas = json.linhas;
             this.idRelatorioAtual = res.relatorio.id;
-            this.horasHaverMesPassado =
-              res.relatorio.horaHMesPassado == 0
-                ? this.horasHaverMesPassado
-                : res.relatorio.horaHMesPassado;
+            debugger;
+            if (res.relatorio.horaHMesPassado == 0) {
+              // mantém o valor anterior
+              this.horasHaverMesPassado = this.horasHaverMesPassado;
+            } else {
+              this.horasHaverMesPassado = this.toHHMMSS(
+                res.relatorio.horaHMesPassado
+              );
+            }
             debugger;
             this.calcularTotaisGerais();
             this.loading.hide(); // salva para saber se vai atualizar
@@ -180,11 +185,13 @@ export class RelatorioBancoPage implements OnInit {
         next: (res: any) => {
           this.registros = res.registros;
 
-          if (res.horaHMesPassado == 0) {
+          if (res.relatorio.horaHMesPassado == 0) {
             // mantém o valor anterior
             this.horasHaverMesPassado = this.horasHaverMesPassado;
           } else {
-            this.horasHaverMesPassado = this.toHHMMSS(res.horaHMesPassado);
+            this.horasHaverMesPassado = this.toHHMMSS(
+              res.relatorio.horaHMesPassado
+            );
           }
           this.linhas = this.processarRegistros(this.registros);
           this.calcularTotaisGerais();
@@ -197,6 +204,25 @@ export class RelatorioBancoPage implements OnInit {
 
   processarRegistros(registros: RegistroPonto[]): LinhaTabela[] {
     const dias: { [data: string]: LinhaTabela } = {};
+
+    // Helper: normaliza "HH:mm" -> "HH:mm:ss" (sem mexer nos outros campos)
+    const toHHMMSS = (h?: string) => {
+      if (!h) return "";
+      // "H:mm" / "HH:mm" -> completa com :00
+      if (/^\d{1,2}:\d{2}$/.test(h))
+        return (h.length === 4 ? "0" + h : h) + ":00";
+      // "H:mm:ss" -> pad à esquerda para HH:mm:ss
+      if (/^\d{1,2}:\d{2}:\d{2}$/.test(h)) return h.length === 7 ? "0" + h : h;
+      return h; // deixa como veio (caso já esteja OK)
+    };
+
+    // Parser flexível: aceita HH:mm e HH:mm:ss
+    const parseFlexible = (h?: string) => {
+      const s = toHHMMSS(h);
+      if (!s) return null;
+      const dt = DateTime.fromFormat(s, "HH:mm:ss", { zone: "utc" });
+      return dt.isValid ? dt : null;
+    };
 
     for (const reg of registros) {
       const dt = DateTime.fromISO(reg.data, { zone: "utc" });
@@ -213,6 +239,7 @@ export class RelatorioBancoPage implements OnInit {
         };
       }
 
+      // Aqui não forçamos segundos ainda; só guardamos como veio
       if (reg.tipo_ponto === "Entrada")
         dias[dia].entrada = { hora: reg.hora, id: reg.id };
       if (reg.tipo_ponto === "Saída Almoço")
@@ -245,43 +272,42 @@ export class RelatorioBancoPage implements OnInit {
       }
     }
 
+    const JORNADA_PADRAO_SEG = 8 * 3600 + 48 * 60; // 08:48:00
+
     const linhas: LinhaTabela[] = Object.values(dias).map((linha) => {
-      const parse = (h?: string) =>
-        h ? DateTime.fromFormat(h, "HH:mm:ss") : null;
+      // Normaliza e parseia cada campo individualmente
+      const entrada = parseFlexible(linha.entrada?.hora);
+      const almoco = parseFlexible(linha.almoco?.hora);
+      const retorno = parseFlexible(linha.retorno?.hora);
+      const saida = parseFlexible(linha.saida?.hora);
 
       const dtDia = DateTime.fromISO(linha.data);
       const ehSabado = dtDia.weekday === 6;
-
-      const entrada = parse(linha.entrada?.hora);
-      const almoco = parse(linha.almoco?.hora);
-      const retorno = parse(linha.retorno?.hora);
-      const saida = parse(linha.saida?.hora);
 
       let total = 0;
       if (entrada && almoco) total += almoco.diff(entrada, "seconds").seconds;
       if (retorno && saida) total += saida.diff(retorno, "seconds").seconds;
 
-      const totalDur = DateTime.fromSeconds(total).toUTC();
-      const totalStr = total > 0 ? totalDur.toFormat("HH:mm:ss") : "";
+      // formata um "duracionômetro" HH:mm:ss a partir de segundos
+      const fmtDur = (seg: number) =>
+        DateTime.fromSeconds(Math.max(seg, 0)).toUTC().toFormat("HH:mm:ss");
 
-      const jornadaPadrao = 8 * 3600 + 48 * 60;
-      const bancoSeg = total - jornadaPadrao;
-      const bancoDur = DateTime.fromSeconds(Math.abs(bancoSeg)).toUTC();
-      const bancoStr = total > 0 ? bancoDur.toFormat("HH:mm:ss") : "";
+      const totalStr = total > 0 ? fmtDur(total) : "";
+
+      const bancoSeg = total - JORNADA_PADRAO_SEG;
+      const bancoStrAbs = fmtDur(Math.abs(bancoSeg));
 
       if (total === 0) {
         linha.tipo = "Falta";
         linha.totalHoras = "";
-        const jornadaPadraoSeg = 8 * 3600 + 48 * 60;
-        const jornadaDur = DateTime.fromSeconds(jornadaPadraoSeg).toUTC();
-        linha.bancoHoras = "-" + jornadaDur.toFormat("HH:mm:ss");
+        linha.bancoHoras = "-" + fmtDur(JORNADA_PADRAO_SEG);
       } else if (ehSabado) {
         linha.tipo = "Holerite";
         linha.totalHoras = totalStr;
         linha.bancoHoras = "+" + totalStr;
       } else {
         linha.totalHoras = totalStr;
-        linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStr;
+        linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStrAbs;
         linha.tipo = bancoSeg >= 0 ? "Haver" : "Compensada";
       }
 
@@ -293,29 +319,42 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   async recalcularLinha(linha: LinhaTabela) {
-    const parse = (h?: string) => {
-      if (!h) return null;
-      const time = h.length === 5 ? h + ":00" : h;
-      const dt = DateTime.fromFormat(time, "HH:mm:ss");
+    // Normaliza "H:mm" / "HH:mm" -> "HH:mm:00" e "H:mm:ss" -> "HH:mm:ss"
+    const toHHMMSS = (h?: string) => {
+      if (!h) return "";
+      // "H:mm" ou "HH:mm" -> completa :00
+      if (/^\d{1,2}:\d{2}$/.test(h))
+        return (h.length === 4 ? "0" + h : h) + ":00";
+      // "H:mm:ss" -> garante zero à esquerda da hora
+      if (/^\d{1,2}:\d{2}:\d{2}$/.test(h)) return h.length === 7 ? "0" + h : h;
+      return h; // mantém como veio (se já estiver OK)
+    };
+
+    // Parser flexível: aceita HH:mm e HH:mm:ss sem afetar os outros campos
+    const parseFlexible = (h?: string) => {
+      const s = toHHMMSS(h);
+      if (!s) return null;
+      const dt = DateTime.fromFormat(s, "HH:mm:ss", { zone: "utc" });
       return dt.isValid ? dt : null;
     };
 
-    const entrada = parse(linha.entrada?.hora);
-    const almoco = parse(linha.almoco?.hora);
-    const retorno = parse(linha.retorno?.hora);
-    const saida = parse(linha.saida?.hora);
+    const entrada = parseFlexible(linha.entrada?.hora);
+    const almoco = parseFlexible(linha.almoco?.hora);
+    const retorno = parseFlexible(linha.retorno?.hora);
+    const saida = parseFlexible(linha.saida?.hora);
 
     let total = 0;
     if (entrada && almoco) total += almoco.diff(entrada, "seconds").seconds;
     if (retorno && saida) total += saida.diff(retorno, "seconds").seconds;
 
-    const totalDur = DateTime.fromSeconds(total).toUTC();
-    const totalStr = total > 0 ? totalDur.toFormat("HH:mm:ss") : "";
+    const fmtDur = (seg: number) =>
+      DateTime.fromSeconds(Math.max(seg, 0)).toUTC().toFormat("HH:mm:ss");
 
-    const jornadaPadrao = 8 * 3600 + 48 * 60;
-    const bancoSeg = total - jornadaPadrao;
-    const bancoDur = DateTime.fromSeconds(Math.abs(bancoSeg)).toUTC();
-    const bancoStr = bancoDur.toFormat("HH:mm:ss");
+    const totalStr = total > 0 ? fmtDur(total) : "";
+
+    const JORNADA_PADRAO_SEG = 8 * 3600 + 48 * 60; // 08:48:00
+    const bancoSeg = total - JORNADA_PADRAO_SEG;
+    const bancoStr = fmtDur(Math.abs(bancoSeg));
 
     linha.totalHoras = totalStr;
     linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStr;
@@ -331,11 +370,11 @@ export class RelatorioBancoPage implements OnInit {
         const campo = campos[i];
         const tipo = tipos[i];
 
-        // 🧩 Caso o campo esteja vazio e tenha ID → excluir horário
+        // Se o campo está vazio e tinha ID -> excluir no servidor
         if (!campo?.hora && campo?.id) {
           try {
             await this.service.excluirHorario(campo.id).toPromise();
-            campo.id = undefined; // limpa o ID localmente
+            campo.id = undefined; // limpa ID local
           } catch (err) {
             console.error("Erro ao excluir horário:", err);
             alert("Erro ao excluir horário no servidor!");
@@ -343,21 +382,23 @@ export class RelatorioBancoPage implements OnInit {
           continue;
         }
 
-        // 🧩 Caso o campo esteja vazio e não tenha ID → não faz nada
+        // Se o campo está vazio e não tinha ID -> nada a fazer
         if (!campo?.hora) continue;
+
+        // Normaliza para HH:mm:ss antes de enviar/atualizar
+        const horaNormalizada = toHHMMSS(campo.hora);
 
         const payload = {
           idfunc: this.funcionario.id,
           nome: this.funcionario.nome,
           data: linha.data,
-          hora: campo.hora,
+          hora: horaNormalizada,
           tipo_ponto: tipo,
         };
 
-        // Atualiza ou insere conforme o caso
         if (campo.id) {
           await this.service
-            .atualizarHorario({ id: campo.id, hora: campo.hora })
+            .atualizarHorario({ id: campo.id, hora: horaNormalizada })
             .toPromise();
         } else {
           const res: any = await this.service
@@ -365,6 +406,9 @@ export class RelatorioBancoPage implements OnInit {
             .toPromise();
           campo.id = res.id;
         }
+
+        // Atualiza também o valor local para a versão normalizada (consistência na UI)
+        campo.hora = horaNormalizada;
       }
 
       this.calcularTotaisGerais();
@@ -396,58 +440,56 @@ export class RelatorioBancoPage implements OnInit {
     return seg * sinal;
   }
 
-  calcularTotaisGerais() {
-    this.loading.hide();
-    const LIMITE_HOLERITE_SEG = 1 * 3600 + 16 * 60; // 01:16:00 = 4560s
+calcularTotaisGerais() {
+  this.loading.hide();
+  const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
 
-    let totalHaverSeg = 0; // soma de TODOS os positivos
-    let totalCompSeg = 0; // soma do módulo dos negativos
-    let totalHoleriteSeg = 0; // excedente (> 01:16:00) dos positivos
+  let totalHaverSeg = 0;    // positivos
+  let totalCompSeg = 0;     // manter NEGATIVO
+  let totalHoleriteSeg = 0; // excedente dos positivos
 
-    for (const linha of this.linhas) {
-      const bancoStr = (linha.bancoHoras || "").trim();
-      if (!bancoStr) continue;
+  // 1) Soma das linhas do mês atual
+  for (const linha of this.linhas) {
+    const bancoStr = (linha.bancoHoras || "").trim();
+    if (!bancoStr) continue;
 
-      const seg = this.parseDuracaoSeg(bancoStr);
-      if (seg < 0) {
-        totalCompSeg += Math.abs(seg);
-      } else if (seg > 0) {
-        totalHaverSeg += seg;
-        const excedente = Math.max(0, seg - LIMITE_HOLERITE_SEG);
-        totalHoleriteSeg += excedente;
-      }
+    const seg = this.parseDuracaoSeg(bancoStr); // seu parser robusto
+    if (seg < 0) {
+      totalCompSeg += seg; // mantém negativo
+    } else if (seg > 0) {
+      totalHaverSeg += seg;
+      const excedente = Math.max(0, seg - LIMITE_HOLERITE_SEG);
+      totalHoleriteSeg += excedente;
     }
+  }
 
-    this.totalHaver = DateTime.fromSeconds(totalHaverSeg)
-      .toUTC()
-      .toFormat("HH:mm:ss");
-    this.totalCompensada = DateTime.fromSeconds(totalCompSeg)
-      .toUTC()
-      .toFormat("HH:mm:ss");
-    this.totalHolerite = DateTime.fromSeconds(totalHoleriteSeg)
-      .toUTC()
-      .toFormat("HH:mm:ss");
-    debugger;
-    const baseDt = DateTime.fromFormat(
-      this.horasHaverMesPassado || "00:00:00",
-      "HH:mm:ss"
-    );
-    debugger;
-    const baseSeg = baseDt.isValid
-      ? baseDt.hour * 3600 + baseDt.minute * 60 + baseDt.second
-      : 0;
+  // 2) Saldo do mês passado (usar parser de DURAÇÃO, não DateTime)
+  const baseSeg = this.parseDuracaoSeg(this.horasHaverMesPassado || "00:00:00");
 
-    const bancoSeg = baseSeg + totalHaverSeg - totalHoleriteSeg;
-    const bancoFmt = DateTime.fromSeconds(Math.abs(bancoSeg))
-      .toUTC()
-      .toFormat("HH:mm:ss");
-    this.totalBancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoFmt;
+  // 3) Regras que você pediu
+  const totalHaverInclBaseSeg = baseSeg > 0 ? (totalHaverSeg + baseSeg) : totalHaverSeg;
+  const totalCompInclBaseSeg  = baseSeg < 0 ? (totalCompSeg  + baseSeg) : totalCompSeg;
 
-    const bancoFinalSeg = bancoSeg - totalCompSeg;
-    const bancoFinalFmt = DateTime.fromSeconds(Math.abs(bancoFinalSeg))
-      .toUTC()
-      .toFormat("HH:mm:ss");
-    this.totalBancoFinal = (bancoFinalSeg >= 0 ? "+" : "-") + bancoFinalFmt;
+  // 4) Formatações (Duration para não “virar” em 24h)
+  this.totalHaver       = this.formatDuracaoHHMMSS(totalHaverInclBaseSeg);
+  this.totalCompensada  = totalCompInclBaseSeg < 0
+    ? "-" + this.formatDuracaoHHMMSS(Math.abs(totalCompInclBaseSeg))
+    : this.formatDuracaoHHMMSS(0);
+  this.totalHolerite    = this.formatDuracaoHHMMSS(totalHoleriteSeg);
+
+  // 5) Banco parcial e final
+  const bancoSeg      = totalHaverInclBaseSeg - totalHoleriteSeg;
+  const bancoFinalSeg = bancoSeg + totalCompInclBaseSeg; // comp é negativo → reduz
+
+  this.totalBancoHoras = (bancoSeg >= 0 ? "+" : "-") + this.formatDuracaoHHMMSS(Math.abs(bancoSeg));
+  this.totalBancoFinal = (bancoFinalSeg >= 0 ? "+" : "-") + this.formatDuracaoHHMMSS(Math.abs(bancoFinalSeg));
+}
+
+  // helper de formatação (coloque fora da função)
+  formatDuracaoHHMMSS(totalSeg: number): string {
+    return Duration.fromObject({ seconds: totalSeg })
+      .shiftTo("hours", "minutes", "seconds")
+      .toFormat("hh:mm:ss", { floor: true });
   }
 
   atualizarTipo(linha: LinhaTabela) {

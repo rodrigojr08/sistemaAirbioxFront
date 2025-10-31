@@ -1,0 +1,45 @@
+<ion-header class="ion-text-center">
+  <h3 style="text-transform: uppercase;">Controle de Banco de Horas Geral</h3>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
+
+
+  <ion-grid >
+    <ion-row>
+      <!-- Percorre a lista de funcionários -->
+      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>{{ funcionario.nome }}</ion-card-title>
+            <ion-card-subtitle>{{ funcionario.cargo }}</ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-chip color="success" *ngIf="funcionario.bancoHoras >= 0">
+              <ion-label>Positivas</ion-label>
+              <ion-label>Banco de Horas: {{funcionario.bancoHoras}}</ion-label>
+            </ion-chip>
+            <ion-chip color="danger" *ngIf="funcionario.bancoHoras < 0">
+              <ion-label>Negativas</ion-label>
+              <ion-label>Banco de Horas: {{funcionario.bancoHoras}}</ion-label>
+            </ion-chip>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+    <!-- Paginação -->
+  <ion-row class="ion-justify-content-center ion-margin-top">
+    <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
+    <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
+  </ion-row>
+
+  <!-- Exibe info -->
+  <p style="text-align: center; margin-top: 10px;">
+    Página {{ page }} de {{ totalPages }}
+  </p>
+
+</ion-content>
