@@ -499,7 +499,13 @@ export class RelatorioBancoPage implements OnInit {
     this.totalHolerite = this.formatDuracaoHHMMSS(totalHoleriteSeg);
 
     // 5) Banco parcial e final
-    const bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
+    var bancoSeg = null;
+    if(baseSeg > 0){
+     bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg + baseSeg;
+    }
+    else{
+       bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
+    }
     const bancoFinalSeg = bancoSeg + totalCompInclBaseSeg; // comp é negativo → reduz
 
     this.totalBancoHoras =
