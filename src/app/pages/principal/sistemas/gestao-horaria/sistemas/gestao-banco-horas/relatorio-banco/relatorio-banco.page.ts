@@ -393,6 +393,7 @@ export class RelatorioBancoPage implements OnInit {
 <<<<<<< HEAD
           this.registros = res.registros;
 <<<<<<< HEAD
+<<<<<<< HEAD
           debugger;
           if (res.horaHMesPassado == 0) {
             // mantém o valor anterior
@@ -403,15 +404,24 @@ export class RelatorioBancoPage implements OnInit {
 =======
 
           if (res.relatorio.horaHMesPassado == 0) {
+=======
+          debugger;
+          if (res.horaHMesPassado == 0) {
+>>>>>>> 14cfb98a (correção para buscar corretamente banco de horas anterior quando vai gerar novo relatorio)
             // mantém o valor anterior
+            debugger;
             this.horasHaverMesPassado = this.horasHaverMesPassado;
           } else {
+<<<<<<< HEAD
 <<<<<<< HEAD
 >>>>>>> 633058ae (correção na formatação de horasMesPassado)
             this.horasHaverMesPassado = this.toHHMMSS(res.horaHMesPassado);
 =======
+=======
+            debugger;
+>>>>>>> 14cfb98a (correção para buscar corretamente banco de horas anterior quando vai gerar novo relatorio)
             this.horasHaverMesPassado = this.toHHMMSS(
-              res.relatorio.horaHMesPassado
+              res.horaHMesPassado
             );
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
           }
