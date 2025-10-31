@@ -1537,6 +1537,9 @@ export class RelatorioBancoPage implements OnInit {
 >>>>>>> 77c15d2b (relatorio de banco ajustado layout e altera horario no registro de ponto e adiciona horario no registro de ponto)
 =======
 
+  atualizarTipoManual(linha: LinhaTabela) {
+}
+
   salvarRelatorio() {
     this.loading.show("Salvando, Aguarde...");
     const payload = {

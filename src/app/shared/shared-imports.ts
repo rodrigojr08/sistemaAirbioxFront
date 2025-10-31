@@ -56,7 +56,9 @@ import {
   IonCardHeader,
   IonCardContent,
   IonCardTitle,
-  IonCardSubtitle
+  IonCardSubtitle,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular/standalone';
 
 export const SHARED_IMPORTS = [
@@ -106,11 +108,17 @@ export const SHARED_IMPORTS = [
   IonCardContent,
   IonCardTitle,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
   IonCardSubtitle,
 
   IonSelect,
   IonSelectOption,
+<<<<<<< HEAD
 =======
   IonCardSubtitle
 >>>>>>> 4fdbfd15 (correção dos imports)
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 ];

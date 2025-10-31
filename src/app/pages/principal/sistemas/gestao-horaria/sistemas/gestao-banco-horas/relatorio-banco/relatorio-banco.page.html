@@ -92,6 +92,9 @@
     </ion-col>
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
     <ion-col class="col-hora">
       <ion-input
         [(ngModel)]="linha.entrada.hora"
@@ -100,6 +103,7 @@
         (ionChange)="recalcularLinha(linha)"
       ></ion-input>
     </ion-col>
+<<<<<<< HEAD
 
     <ion-col class="col-hora">
       <ion-input
@@ -131,15 +135,28 @@
       <ion-col class="col-hora">
         <ion-input [(ngModel)]="linha.entrada.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.almoco.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.almoco.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.retorno.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.retorno.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
+<<<<<<< HEAD
       <ion-col class="col-hora">
         <ion-input [(ngModel)]="linha.saida.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
       </ion-col>
@@ -148,10 +165,24 @@
     <ion-col class="col-total">{{ linha.totalHoras || '—' }}</ion-col>
 
 <<<<<<< HEAD
+=======
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.saida.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
+
+    <ion-col class="col-total">{{ linha.totalHoras || '—' }}</ion-col>
+
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
     <ion-col class="col-banco">
       <ion-input
         [(ngModel)]="linha.bancoHoras"
         type="text"
+<<<<<<< HEAD
         (ionChange)="calcularTotaisGerais()"></ion-input>
     
     </ion-col>
@@ -160,6 +191,11 @@
         <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
       </ion-col>
 >>>>>>> 922f7d47 (correção no input para aceitar segundos e alteração na forma  de como enviar alteração no horario ao backend)
+=======
+        readonly
+      ></ion-input>
+    </ion-col>
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 
     <!-- 🔽 Novo campo: Tipo -->
     <ion-col class="col-tipo">
@@ -177,7 +213,10 @@
         <ion-select-option value="Licença">Licença</ion-select-option>
         <ion-select-option value="Holerite">Holerite</ion-select-option>
         <ion-select-option value="Falta">Falta</ion-select-option>
+<<<<<<< HEAD
         <ion-select-option value="Feriado">Feriado</ion-select-option>
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
       </ion-select>
     </ion-col>
 

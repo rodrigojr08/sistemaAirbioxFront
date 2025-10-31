@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { Component, OnInit } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BuscarHorasService } from "../services/controle-de-horas.service";
@@ -24,6 +25,17 @@ import { BuscarHorasService } from '../services/controle-de-horas.service';
   styleUrls: ['./geral.page.scss'],
   imports: [SHARED_IMPORTS]
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
+=======
+import { Component, OnInit } from "@angular/core";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { BuscarHorasService } from "../services/controle-de-horas.service";
+
+@Component({
+  selector: "app-geral",
+  templateUrl: "./geral.page.html",
+  styleUrls: ["./geral.page.scss"],
+  imports: [SHARED_IMPORTS],
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 })
 export class GeralPage implements OnInit {
   funcionarios: any[] = [];
@@ -32,8 +44,11 @@ export class GeralPage implements OnInit {
   totalPages: number = 1;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   mesAnoSelecionado = false;
 
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
   mesSelecionado!: number;
   anoSelecionado = new Date().getFullYear();
   linhasMeses: any[] = [];
@@ -53,6 +68,7 @@ export class GeralPage implements OnInit {
   ];
 
   constructor(private service: BuscarHorasService) {}
+<<<<<<< HEAD
 
   ngOnInit() {
     this.mesAnoSelecionado = false;
@@ -199,21 +215,40 @@ gerarPdf() {
     return `${prefixo}${h}:${m}:${s}`;
 =======
   constructor(private service: BuscarHorasService) { }
+=======
+>>>>>>> 194299bc (modificação para tipo ser select no relatorio de banco de horas)
 
   ngOnInit() {
+    this.organizarMeses();
   }
 
-    loadFuncionarios() {debugger;
-     this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
-        next: (res: any) => {
-          this.funcionarios = res.data;
-          debugger;
-          this.totalPages = res.totalPages;
-        },
-        error: (err) => {
-          console.error("Erro ao carregar funcionários", err);
-        },
-      });
+  loadFuncionarios() {
+    debugger;
+    this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
+      next: (res: any) => {
+        this.funcionarios = res.data;
+        debugger;
+        this.totalPages = res.totalPages;
+      },
+      error: (err) => {
+        console.error("Erro ao carregar funcionários", err);
+      },
+    });
+  }
+
+  organizarMeses() {
+    this.linhasMeses = [];
+    for (let i = 0; i < this.meses.length; i += 3) {
+      this.linhasMeses.push(this.meses.slice(i, i + 3));
+    }
+  }
+
+  selecionarMes(mes: number) {
+    this.mesSelecionado = mes;
+  }
+
+  alterarAno(delta: number) {
+    this.anoSelecionado += delta;
   }
 
   nextPage() {
@@ -230,4 +265,6 @@ gerarPdf() {
     }
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
   }
+
+  enviarPeriodo() {}
 }
