@@ -60,60 +60,99 @@
       <ion-col class="col-obs"><b>Obs.</b></ion-col>
     </ion-row>
 
-    @for (linha of linhas; track linha.data) {
-    <ion-row>
-      <ion-col class="col-dia">
-        {{ linha.data | date: 'dd/MM/yyyy' }}
-        <small style="color: gray;">{{ linha.diaSemana | titlecase }}</small>
-      </ion-col>
+   @for (linha of linhas; track linha.data) {
+  <ion-row>
+    <ion-col class="col-dia">
+      {{ linha.data | date: 'dd/MM/yyyy' }}
+      <small style="color: gray;">{{ linha.diaSemana | titlecase }}</small>
+    </ion-col>
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.entrada.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.entrada.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.almoco.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.almoco.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.retorno.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.retorno.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-hora">
-        <ion-input [(ngModel)]="linha.saida.hora" type="time" step="1" (ionChange)="recalcularLinha(linha)"></ion-input>
-      </ion-col>
+    <ion-col class="col-hora">
+      <ion-input
+        [(ngModel)]="linha.saida.hora"
+        type="time"
+        step="1"
+        (ionChange)="recalcularLinha(linha)"
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-total">{{ linha.totalHoras || '—' }} </ion-col>
+    <ion-col class="col-total">{{ linha.totalHoras || '—' }}</ion-col>
 
-      <ion-col class="col-banco">
-        <ion-input [(ngModel)]="linha.bancoHoras" (ionChange)="atualizarTipo(linha)" type="text"></ion-input>
-      </ion-col>
+    <ion-col class="col-banco">
+      <ion-input
+        [(ngModel)]="linha.bancoHoras"
+        type="text"
+        readonly
+      ></ion-input>
+    </ion-col>
 
-      <ion-col class="col-tipo">
-        <ion-badge [color]="
-                linha.tipo === 'Haver' ? 'success' :
-                linha.tipo === 'Compensada' ? 'danger' :
-                linha.tipo === 'Falta' ? 'medium' :
-                linha.tipo === 'Holerite' ? 'tertiary' : 'light'">
-          {{ linha.tipo || '—' }}
-        </ion-badge>
-      </ion-col>
+    <!-- 🔽 Novo campo: Tipo -->
+    <ion-col class="col-tipo">
+      <ion-select
+        interface="popover"
+        [(ngModel)]="linha.tipo"
+        (ionChange)="atualizarTipoManual(linha)"
+        placeholder="Selecione"
+      >
+        <ion-select-option value="Haver">Haver</ion-select-option>
+        <ion-select-option value="Compensada">Compensada</ion-select-option>
+        <ion-select-option value="Folga">Folga</ion-select-option>
+        <ion-select-option value="Férias">Férias</ion-select-option>
+        <ion-select-option value="Atestado">Atestado</ion-select-option>
+        <ion-select-option value="Licença">Licença</ion-select-option>
+        <ion-select-option value="Holerite">Holerite</ion-select-option>
+        <ion-select-option value="Falta">Falta</ion-select-option>
+      </ion-select>
+    </ion-col>
 
-      <ion-col class="col-situacao">
-        <ion-badge [color]="
-                linha.tipo === 'Falta' ? 'danger' :
-                linha.tipo === 'Holerite' ? 'tertiary' :
-                linha.tipo === 'Haver' ? 'success' :
-                linha.tipo === 'Compensada' ? 'success' : 'success'">
-          {{ linha.tipo === 'Falta' ? 'Falta' : 'Presente' }}
-        </ion-badge>
-      </ion-col>
+    <ion-col class="col-situacao">
+      <ion-badge
+        [color]="
+          linha.tipo === 'Falta' ? 'danger' :
+          linha.tipo === 'Holerite' ? 'tertiary' :
+          linha.tipo === 'Haver' ? 'success' :
+          linha.tipo === 'Compensada' ? 'danger' : 'success'
+        "
+      >
+        {{ linha.tipo === 'Falta' ? 'Falta' : 'Presente' }}
+      </ion-badge>
+    </ion-col>
 
-      <ion-col class="col-obs">
-        <ion-input [(ngModel)]="linha.observacao" placeholder="Observação"></ion-input>
-      </ion-col>
-    </ion-row>
-    }
+    <ion-col class="col-obs">
+      <ion-input
+        [(ngModel)]="linha.observacao"
+        placeholder="Observação"
+      ></ion-input>
+    </ion-col>
+  </ion-row>
+}
   </ion-grid>
 </div>
 

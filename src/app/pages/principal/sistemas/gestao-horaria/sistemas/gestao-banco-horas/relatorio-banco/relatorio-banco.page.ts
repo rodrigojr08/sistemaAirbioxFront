@@ -534,6 +534,9 @@ export class RelatorioBancoPage implements OnInit {
     this.calcularTotaisGerais();
   }
 
+  atualizarTipoManual(linha: LinhaTabela) {
+}
+
   salvarRelatorio() {
     this.loading.show("Salvando, Aguarde...");
     const payload = {

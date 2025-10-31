@@ -36,7 +36,9 @@ import {
   IonCardHeader,
   IonCardContent,
   IonCardTitle,
-  IonCardSubtitle
+  IonCardSubtitle,
+  IonSelect,
+  IonSelectOption,
 } from '@ionic/angular/standalone';
 
 export const SHARED_IMPORTS = [
@@ -79,5 +81,8 @@ export const SHARED_IMPORTS = [
   IonCardHeader,
   IonCardContent,
   IonCardTitle,
-  IonCardSubtitle
+  IonCardSubtitle,
+
+  IonSelect,
+  IonSelectOption,
 ];

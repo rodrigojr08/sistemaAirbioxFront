@@ -1,12 +1,12 @@
-import { Component, OnInit } from '@angular/core';
-import { SHARED_IMPORTS } from 'src/app/shared/shared-imports';
-import { BuscarHorasService } from '../services/controle-de-horas.service';
+import { Component, OnInit } from "@angular/core";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { BuscarHorasService } from "../services/controle-de-horas.service";
 
 @Component({
-  selector: 'app-geral',
-  templateUrl: './geral.page.html',
-  styleUrls: ['./geral.page.scss'],
-  imports: [SHARED_IMPORTS]
+  selector: "app-geral",
+  templateUrl: "./geral.page.html",
+  styleUrls: ["./geral.page.scss"],
+  imports: [SHARED_IMPORTS],
 })
 export class GeralPage implements OnInit {
   funcionarios: any[] = [];
@@ -14,22 +14,57 @@ export class GeralPage implements OnInit {
   limit: number = 12; // quantidade de registros por página
   totalPages: number = 1;
 
-  constructor(private service: BuscarHorasService) { }
+  mesSelecionado!: number;
+  anoSelecionado = new Date().getFullYear();
+  linhasMeses: any[] = [];
+  meses = [
+    { nome: "Jan", valor: 1 },
+    { nome: "Fev", valor: 2 },
+    { nome: "Mar", valor: 3 },
+    { nome: "Abr", valor: 4 },
+    { nome: "Mai", valor: 5 },
+    { nome: "Jun", valor: 6 },
+    { nome: "Jul", valor: 7 },
+    { nome: "Ago", valor: 8 },
+    { nome: "Set", valor: 9 },
+    { nome: "Out", valor: 10 },
+    { nome: "Nov", valor: 11 },
+    { nome: "Dez", valor: 12 },
+  ];
+
+  constructor(private service: BuscarHorasService) {}
 
   ngOnInit() {
+    this.organizarMeses();
   }
 
-    loadFuncionarios() {debugger;
-     this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
-        next: (res: any) => {
-          this.funcionarios = res.data;
-          debugger;
-          this.totalPages = res.totalPages;
-        },
-        error: (err) => {
-          console.error("Erro ao carregar funcionários", err);
-        },
-      });
+  loadFuncionarios() {
+    debugger;
+    this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
+      next: (res: any) => {
+        this.funcionarios = res.data;
+        debugger;
+        this.totalPages = res.totalPages;
+      },
+      error: (err) => {
+        console.error("Erro ao carregar funcionários", err);
+      },
+    });
+  }
+
+  organizarMeses() {
+    this.linhasMeses = [];
+    for (let i = 0; i < this.meses.length; i += 3) {
+      this.linhasMeses.push(this.meses.slice(i, i + 3));
+    }
+  }
+
+  selecionarMes(mes: number) {
+    this.mesSelecionado = mes;
+  }
+
+  alterarAno(delta: number) {
+    this.anoSelecionado += delta;
   }
 
   nextPage() {
@@ -45,4 +80,6 @@ export class GeralPage implements OnInit {
       this.loadFuncionarios();
     }
   }
+
+  enviarPeriodo() {}
 }
