@@ -10,7 +10,12 @@ export class BuscarHorasService {
 
   constructor(private http: HttpClient) {}
 
+<<<<<<< HEAD
   buscarHorasFuncionarioGeral(mesAno: string){
     return this.http.get(`${this.apiUrl}/controle-de-horas/geral?mesAno=${mesAno}`);
+=======
+  buscarHorasFuncionarioGeral(pag: number, limitPage: number){
+    return this.http.get(`${this.apiUrl}/controle-de-horas/geral?page=${pag}&limit=${limitPage}`)
+>>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
   }  
 }

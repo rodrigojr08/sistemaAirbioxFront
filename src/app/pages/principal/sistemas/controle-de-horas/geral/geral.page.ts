@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { Component, OnInit } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BuscarHorasService } from "../services/controle-de-horas.service";
@@ -12,6 +13,17 @@ import * as pdfFonts from "pdfmake/build/vfs_fonts";
   templateUrl: "./geral.page.html",
   styleUrls: ["./geral.page.scss"],
   imports: [SHARED_IMPORTS, FormatarSaldoPipe],
+=======
+import { Component, OnInit } from '@angular/core';
+import { SHARED_IMPORTS } from 'src/app/shared/shared-imports';
+import { BuscarHorasService } from '../services/controle-de-horas.service';
+
+@Component({
+  selector: 'app-geral',
+  templateUrl: './geral.page.html',
+  styleUrls: ['./geral.page.scss'],
+  imports: [SHARED_IMPORTS]
+>>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
 })
 export class GeralPage implements OnInit {
   funcionarios: any[] = [];
@@ -19,6 +31,7 @@ export class GeralPage implements OnInit {
   limit: number = 12; // quantidade de registros por página
   totalPages: number = 1;
 
+<<<<<<< HEAD
   mesAnoSelecionado = false;
 
   mesSelecionado!: number;
@@ -184,5 +197,37 @@ gerarPdf() {
     const prefixo =
       saldo.hours < 0 || saldo.minutes < 0 || saldo.seconds < 0 ? '-' : '';
     return `${prefixo}${h}:${m}:${s}`;
+=======
+  constructor(private service: BuscarHorasService) { }
+
+  ngOnInit() {
+  }
+
+    loadFuncionarios() {debugger;
+     this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
+        next: (res: any) => {
+          this.funcionarios = res.data;
+          debugger;
+          this.totalPages = res.totalPages;
+        },
+        error: (err) => {
+          console.error("Erro ao carregar funcionários", err);
+        },
+      });
+  }
+
+  nextPage() {
+    if (this.page < this.totalPages) {
+      this.page++;
+      this.loadFuncionarios();
+    }
+  }
+
+  prevPage() {
+    if (this.page > 1) {
+      this.page--;
+      this.loadFuncionarios();
+    }
+>>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
   }
 }
