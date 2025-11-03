@@ -246,7 +246,7 @@ export class RelatorioBancoVigiaPage implements OnInit {
       } else {
         linha.totalHoras = totalStr;
         linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStrAbs;
-        linha.tipo = bancoSeg >= 0 ? "Haver" : "Compensada";
+        linha.tipo = bancoSeg >= 0 ? "Haver" : "Haver";
       }
 
       linha.diaSemana = dtDia.setLocale("pt-BR").toFormat("ccc");
