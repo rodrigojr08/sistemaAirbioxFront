@@ -6,7 +6,10 @@ import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BancoDeHorasApiService } from "../../services/banco-de-horas-api.service";
 import { RelatorioBancoPage } from "./relatorio-banco/relatorio-banco.page";
 import { RelatorioBancoVigiaPage } from "./relatorio-banco-vigia/relatorio-banco-vigia.page";
+<<<<<<< HEAD
 
+=======
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
 
 
 @Component({
@@ -85,6 +88,7 @@ export class GestaoBancoHorasPage implements OnInit {
       this.relatorioAtivoVigia = false;
     }
   }
+<<<<<<< HEAD
 =======
 import { Component, OnInit } from '@angular/core';
 import { IonHeader } from "@ionic/angular/standalone";
@@ -172,4 +176,6 @@ export class GestaoBancoHorasPage implements OnInit {
     }
   }
 >>>>>>> c9255fc3 (adilçao de resete senha e alteração de senha de usuario e add função de excluir horario no registro de ponto pelo sistema banco de horas e correção para resetar variaveis ao abrir componente)
+=======
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
 }

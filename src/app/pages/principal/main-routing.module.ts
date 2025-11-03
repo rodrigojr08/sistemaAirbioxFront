@@ -7,11 +7,15 @@ const routes: Routes = [
   {
     path: '',
     component: MainPage
+<<<<<<< HEAD
   },
 <<<<<<< HEAD
 
 =======
 >>>>>>> 9db4f3cb (adição do primeiro sistema)
+=======
+  }
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
 ];
 
 @NgModule({

@@ -246,7 +246,11 @@ export class RelatorioBancoVigiaPage implements OnInit {
       } else {
         linha.totalHoras = totalStr;
         linha.bancoHoras = (bancoSeg >= 0 ? "+" : "-") + bancoStrAbs;
+<<<<<<< HEAD
         linha.tipo = bancoSeg >= 0 ? "Haver" : "Haver";
+=======
+        linha.tipo = bancoSeg >= 0 ? "Haver" : "Compensada";
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
       }
 
       linha.diaSemana = dtDia.setLocale("pt-BR").toFormat("ccc");

@@ -33,7 +33,7 @@
 <ion-header class="ion-text-center">
   <h3 style="text-transform: uppercase;">Gestão Horária</h3>
 </ion-header>
-@if(relatorioAtivo == false) {
+@if(relatorioAtivo == false && relatorioAtivoVigia == false) {
 <ion-content class="ion-padding">
   <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
@@ -49,13 +49,20 @@
           </ion-card-header>
 
           <ion-card-content>
-            <ion-chip color="success" *ngIf="funcionario.ativo">
+            @if(funcionario.ativo){
+            <ion-chip color="success">
               <ion-label>Ativo</ion-label>
             </ion-chip>
-            <ion-chip color="medium" *ngIf="!funcionario.ativo">
+            }
+            @if(!funcionario.ativo){
+            <ion-chip color="medium">
               <ion-label>Inativo</ion-label>
             </ion-chip>
+<<<<<<< HEAD
 >>>>>>> 0458bdd9 (add do sistema gestao de banco de horas)
+=======
+            }
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
           </ion-card-content>
         </ion-card>
       </ion-col>
@@ -92,6 +99,7 @@
   <ion-content class="ion-padding">
     <app-relatorio-banco-vigia [funcionario]="funcionario" (fecharRelatorio)="fecharRelatorioVigia($event)"></app-relatorio-banco-vigia>
   </ion-content>
+<<<<<<< HEAD
 }
 =======
 <p>TESTE</p>
@@ -107,3 +115,6 @@
 </ion-content>
 }
 >>>>>>> 08ff8477 (addd tela relatorio banco e correção do sstema de registro de banco de dados, e finlização da tela de listagem de funcionarios)
+=======
+}
+>>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
