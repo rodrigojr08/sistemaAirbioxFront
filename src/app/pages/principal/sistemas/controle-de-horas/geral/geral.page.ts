@@ -1,12 +1,13 @@
 import { Component, OnInit } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BuscarHorasService } from "../services/controle-de-horas.service";
+import { FormatarSaldoPipe } from "src/app/pipes/formatar-saldo.pipe";
 
 @Component({
   selector: "app-geral",
   templateUrl: "./geral.page.html",
   styleUrls: ["./geral.page.scss"],
-  imports: [SHARED_IMPORTS],
+  imports: [SHARED_IMPORTS, FormatarSaldoPipe],
 })
 export class GeralPage implements OnInit {
   funcionarios: any[] = [];
@@ -52,8 +53,8 @@ export class GeralPage implements OnInit {
   }
 
   loadFuncionarios() {
-    debugger;
-    this.service.buscarHorasFuncionarioGeral(this.page, this.limit).subscribe({
+    const mesEAno = this.anoSelecionado + '-' + this.mesSelecionado;
+    this.service.buscarHorasFuncionarioGeral(this.page, this.limit, mesEAno).subscribe({
       next: (res: any) => {
         this.funcionarios = res.data;
         debugger;
@@ -96,5 +97,6 @@ export class GeralPage implements OnInit {
 
   enviarPeriodo() {
     this.mesAnoSelecionado = true;
+    this.loadFuncionarios();
   }
 }
