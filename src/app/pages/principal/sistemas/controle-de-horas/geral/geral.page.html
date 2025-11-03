@@ -61,18 +61,18 @@
       <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
         <ion-card>
           <ion-card-header>
-            <ion-card-title>{{ funcionario.nome }}</ion-card-title>
-            <ion-card-subtitle>{{ funcionario.cargo }}</ion-card-subtitle>
+            <ion-card-title>{{ funcionario.nome_funcionario }}</ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
-            <ion-chip color="success" *ngIf="funcionario.bancoHoras >= 0">
-              <ion-label>Positivas</ion-label>
-              <ion-label>Banco de Horas: {{funcionario.bancoHoras}}</ion-label>
+            <ion-chip color="success" *ngIf="funcionario.saldo_banco_final.hours >= 0">
+              <ion-label>Positivas</ion-label> <br>
+              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
             </ion-chip>
-            <ion-chip color="danger" *ngIf="funcionario.bancoHoras < 0">
-              <ion-label>Negativas</ion-label>
-              <ion-label>Banco de Horas: {{funcionario.bancoHoras}}</ion-label>
+
+            <ion-chip color="danger" *ngIf="funcionario.saldo_banco_final.hours < 0">
+              <ion-label>Negativas</ion-label><br>
+              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
             </ion-chip>
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
           </ion-card-content>
