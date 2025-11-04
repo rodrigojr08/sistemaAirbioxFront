@@ -1740,7 +1740,7 @@ export class RelatorioBancoPage implements OnInit {
             stack: [
               {
                 text: [
-                  { text: "Haver Mês Passado: ", bold: true },
+                  { text: "Horas Mês Passado: ", bold: true },
                   { text: `${this.horasHaverMesPassado}\n` },
                   { text: "Haver: ", bold: true },
                   { text: `${this.totalHaver}\n` },
@@ -1858,7 +1858,7 @@ export class RelatorioBancoPage implements OnInit {
             stack: [
               {
                 text: [
-                  { text: "Haver Mês Passado: ", bold: true },
+                  { text: "Horas Mês Passado: ", bold: true },
                   { text: `${this.horasHaverMesPassado}\n` },
                   { text: "Horas Pagas no Holerite: ", bold: true },
                   { text: `${this.totalHolerite}\n` },
