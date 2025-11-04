@@ -1,10 +1,14 @@
 <ion-header class="ion-text-center">
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
   <ion-toolbar>
     <ion-title style="text-transform: uppercase; letter-spacing: 1px;">
       Controle de Banco de Horas Geral
     </ion-title>
   </ion-toolbar>
+<<<<<<< HEAD
 </ion-header>
 
 @if (mesAnoSelecionado) {
@@ -49,44 +53,70 @@
             <p style="font-size: larger;"><strong>{{ funcionario.saldo_banco_final | formatarSaldo }}</strong></p>
 =======
   <h3 style="text-transform: uppercase;">Controle de Banco de Horas Geral</h3>
+=======
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
 </ion-header>
-@if (mesAnoSelecionado) {
-<ion-content class="ion-padding">
-  <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
+@if (mesAnoSelecionado) {
+<ion-content class="ion-padding background-page">
+
+  <h2 class="titulo-lista">Lista de Funcionários</h2>
+  <h4 class="titulo-lista">{{mesSelecionado}}/{{anoSelecionado}}</h4>
 
   <ion-grid>
     <ion-row>
-      <!-- Percorre a lista de funcionários -->
-      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
-        <ion-card>
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="4"
+        *ngFor="let funcionario of funcionarios"
+      >
+        <ion-card class="card-funcionario" style="text-align: center;">
           <ion-card-header>
             <ion-card-title>{{ funcionario.nome_funcionario }}</ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
-            <ion-chip color="success" *ngIf="funcionario.saldo_banco_final.hours >= 0">
-              <ion-label>Positivas</ion-label> <br>
-              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
+            <ion-chip
+              *ngIf="funcionario.saldo_banco_final.hours >= 0"
+              color="success"
+              class="chip-status"
+            >
+              <ion-label><strong>Positivas</strong></ion-label>
             </ion-chip>
 
-            <ion-chip color="danger" *ngIf="funcionario.saldo_banco_final.hours < 0">
-              <ion-label>Negativas</ion-label><br>
-              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
+            <ion-chip
+              *ngIf="funcionario.saldo_banco_final.hours < 0 || funcionario.saldo_banco_final.minutes < 0 || funcionario.saldo_banco_final.seconds < 0"
+              color="danger"
+              class="chip-status"
+            >
+              <ion-label><strong>Negativas</strong></ion-label>
             </ion-chip>
+<<<<<<< HEAD
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
+=======
+
+            <p class="saldo">
+              Banco de Horas:
+            </p>
+            <p style="font-size: larger;"><strong>{{ funcionario.saldo_banco_final | formatarSaldo }}</strong></p>
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
           </ion-card-content>
         </ion-card>
       </ion-col>
     </ion-row>
   </ion-grid>
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
   <div class="ion-text-center ion-margin-top">
   <ion-button color="primary" (click)="gerarPdf()">
     <ion-icon slot="start" name="print-outline"></ion-icon>
     Imprimir
   </ion-button>
 </div>
+<<<<<<< HEAD
 </ion-content>
 
 }
@@ -153,7 +183,12 @@
 
 
 =======
+=======
+</ion-content>
+
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
 }
+
 @if (!mesAnoSelecionado) {
 >>>>>>> 2f4622af (correção no html do relatorio banco de horas)
 <ion-content class="ion-padding ion-text-center">
@@ -163,25 +198,26 @@
     </ion-card-header>
 
     <ion-card-content>
-      <!-- Navegação de ano -->
       <div class="ano-container">
         <ion-button fill="clear" (click)="alterarAno(-1)">
           <ion-icon name="chevron-back-outline"></ion-icon>
         </ion-button>
-
         <span class="ano-texto">{{ anoSelecionado }}</span>
-
         <ion-button fill="clear" (click)="alterarAno(1)">
           <ion-icon name="chevron-forward-outline"></ion-icon>
         </ion-button>
       </div>
 
-      <!-- Grade de meses -->
       <ion-grid class="grade-meses">
         <ion-row *ngFor="let linha of linhasMeses">
           <ion-col *ngFor="let mes of linha">
-            <ion-button expand="block" fill="outline" [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
-              (click)="selecionarMes(mes.valor)" class="botao-mes">
+            <ion-button
+              expand="block"
+              fill="outline"
+              [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
+              (click)="selecionarMes(mes.valor)"
+              class="botao-mes"
+            >
               {{ mes.nome }}
             </ion-button>
           </ion-col>
@@ -191,8 +227,6 @@
       <ion-button expand="block" color="success" (click)="enviarPeriodo()">
         OK
       </ion-button>
-
-
     </ion-card-content>
   </ion-card>
 </ion-content>

@@ -12,6 +12,7 @@ export class BuscarHorasService {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   buscarHorasFuncionarioGeral(mesAno: string){
     return this.http.get(`${this.apiUrl}/controle-de-horas/geral?mesAno=${mesAno}`);
 =======
@@ -22,5 +23,9 @@ export class BuscarHorasService {
   buscarHorasFuncionarioGeral(pag: number, limitPage: number, mesAno: string){
     return this.http.get(`${this.apiUrl}/controle-de-horas/geral?mesAno=${mesAno}&page=${pag}&limit=${limitPage}`);
 >>>>>>> 852c4335 (add sistema de controle de banco de horas)
+=======
+  buscarHorasFuncionarioGeral(mesAno: string){
+    return this.http.get(`${this.apiUrl}/controle-de-horas/geral?mesAno=${mesAno}`);
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
   }  
 }

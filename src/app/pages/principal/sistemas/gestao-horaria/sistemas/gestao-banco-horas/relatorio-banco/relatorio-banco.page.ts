@@ -112,7 +112,6 @@ export class RelatorioBancoPage implements OnInit {
     this.mesAnoSelecionado = false;
     this.resetService.clear(this);
   }
-  
 
   ngOnInit() {
     this.organizarMeses();
@@ -402,6 +401,7 @@ export class RelatorioBancoPage implements OnInit {
             this.horasHaverMesPassado = this.horasHaverMesPassado;
           } else {
             debugger;
+<<<<<<< HEAD
 =======
 
           if (res.relatorio.horaHMesPassado == 0) {
@@ -425,6 +425,9 @@ export class RelatorioBancoPage implements OnInit {
               res.horaHMesPassado
             );
 >>>>>>> 86ed824d (correção formula e calculos do sistema gerar relatorio)
+=======
+            this.horasHaverMesPassado = this.toHHMMSS(res.horaHMesPassado);
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
           }
           this.linhas = this.processarRegistros(this.registros);
           this.calcularTotaisGerais();
@@ -651,10 +654,14 @@ export class RelatorioBancoPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   async recalcularLinha(linha: LinhaTabela) {
 =======
  async recalcularLinha(linha: LinhaTabela) {
 >>>>>>> 922f7d47 (correção no input para aceitar segundos e alteração na forma  de como enviar alteração no horario ao backend)
+=======
+  async recalcularLinha(linha: LinhaTabela) {
+>>>>>>> 7f91810f (finalização do sistema relatorio geral de banco de horas dos motoristas e alteração da geração de pdf do sistema gerar relatorio bacno de horas)
     // Evita chamadas simultâneas (usuário clicando rápido entre campos)
     if (this.recalculando) return;
     this.recalculando = true;
@@ -1409,7 +1416,10 @@ export class RelatorioBancoPage implements OnInit {
         try {
           if (campo.id) {
             await firstValueFrom(
-              this.service.atualizarHorario({ id: campo.id, hora: horaNormalizada })
+              this.service.atualizarHorario({
+                id: campo.id,
+                hora: horaNormalizada,
+              })
             );
           } else {
             const res: any = await firstValueFrom(
@@ -1458,7 +1468,7 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   calcularTotaisGerais() {
-    debugger
+    debugger;
     this.loading.hide();
     const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
 
@@ -1502,11 +1512,10 @@ export class RelatorioBancoPage implements OnInit {
 
     // 5) Banco parcial e final
     var bancoSeg = null;
-    if(baseSeg > 0){
-     bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg + baseSeg;
-    }
-    else{
-       bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
+    if (baseSeg > 0) {
+      bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg + baseSeg;
+    } else {
+      bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
     }
     const bancoFinalSeg = bancoSeg + totalCompInclBaseSeg; // comp é negativo → reduz
 
@@ -1545,8 +1554,7 @@ export class RelatorioBancoPage implements OnInit {
 >>>>>>> 77c15d2b (relatorio de banco ajustado layout e altera horario no registro de ponto e adiciona horario no registro de ponto)
 =======
 
-  atualizarTipoManual(linha: LinhaTabela) {
-}
+  atualizarTipoManual(linha: LinhaTabela) {}
 
   salvarRelatorio() {
     this.loading.show("Salvando, Aguarde...");
@@ -1607,137 +1615,289 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   gerarPdfRelatorio() {
-    if (!this.linhas || this.linhas.length === 0) {
-      alert("Nenhum dado para gerar o relatório PDF!");
-      return;
-    }
+    if (this.funcionario?.cargo.trim().toLowerCase().includes("motorista")) {
+      if (!this.linhas || this.linhas.length === 0) {
+        alert("Nenhum dado para gerar o relatório PDF!");
+        return;
+      }
 
-    const funcionario = this.funcionario?.nome || "Funcionário";
-    const cargo = this.funcionario?.cargo || "Cargo";
-    const mesAno = `${String(this.mesSelecionado).padStart(2, "0")}/${
-      this.anoSelecionado
-    }`;
+      const funcionario = this.funcionario?.nome || "Funcionário";
+      const cargo = this.funcionario?.cargo || "Cargo";
+      const mesAno = `${String(this.mesSelecionado).padStart(2, "0")}/${
+        this.anoSelecionado
+      }`;
 
-    // === Cabeçalho da tabela ===
-    const tabelaBody: any[] = [
-      [
-        { text: "Dia", bold: true },
-        { text: "Entrada", bold: true },
-        { text: "Almoço", bold: true },
-        { text: "Retorno", bold: true },
-        { text: "Saída", bold: true },
-        { text: "Total", bold: true },
-        { text: "Banco", bold: true },
-        { text: "Tipo", bold: true },
-        { text: "Obs.", bold: true },
-      ],
-    ];
+      // === Cabeçalho da tabela ===
+      const tabelaBody: any[] = [
+        [
+          { text: "Dia", bold: true },
+          { text: "Entrada", bold: true },
+          { text: "Almoço", bold: true },
+          { text: "Retorno", bold: true },
+          { text: "Saída", bold: true },
+          { text: "Total", bold: true },
+          { text: "Banco", bold: true },
+          { text: "Tipo", bold: true },
+          { text: "Obs.", bold: true },
+        ],
+      ];
 
-    // === Linhas ===
-    this.linhas.forEach((linha) => {
-      tabelaBody.push([
-        { text: this.formatarData(linha.data), alignment: "center" },
-        { text: linha.entrada?.hora || "-", alignment: "center" },
-        { text: linha.almoco?.hora || "-", alignment: "center" },
-        { text: linha.retorno?.hora || "-", alignment: "center" },
-        { text: linha.saida?.hora || "-", alignment: "center" },
-        { text: linha.totalHoras || "-", alignment: "center" },
-        { text: linha.bancoHoras || "-", alignment: "center" },
-        {
-          text: linha.tipo || "-",
-          alignment: "center",
-          color:
-            linha.tipo === "Haver"
-              ? "green"
-              : linha.tipo === "Compensada"
-              ? "red"
-              : "black",
-        },
-        { text: linha.observacao || "-", alignment: "center" },
-      ]);
-    });
-
-    // === Monta o documento PDF ===
-    const docDefinition: any = {
-      content: [
-        {
-          text: "Espelho do Cartão Ponto",
-          style: "titulo",
-        },
-        {
-          text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: 08:00 HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
-          style: "subtitulo",
-        },
-        {
-          table: {
-            headerRows: 1,
-            widths: [
-              "auto",
-              "auto",
-              "auto",
-              "auto",
-              "auto",
-              "auto",
-              "auto",
-              "auto",
-              "*",
-            ],
-            body: tabelaBody,
+      // === Linhas ===
+      this.linhas.forEach((linha) => {
+        tabelaBody.push([
+          { text: this.formatarData(linha.data), alignment: "center" },
+          { text: linha.entrada?.hora || "-", alignment: "center" },
+          { text: linha.almoco?.hora || "-", alignment: "center" },
+          { text: linha.retorno?.hora || "-", alignment: "center" },
+          { text: linha.saida?.hora || "-", alignment: "center" },
+          { text: linha.totalHoras || "-", alignment: "center" },
+          { text: linha.bancoHoras || "-", alignment: "center" },
+          {
+            text: linha.tipo || "-",
+            alignment: "center",
+            color:
+              linha.tipo === "Haver"
+                ? "green"
+                : linha.tipo === "Compensada"
+                ? "red"
+                : "black",
           },
-          layout: {
-            fillColor: (rowIndex: number) =>
-              rowIndex === 0 ? "#e0e0e0" : null,
-          },
-          margin: [0, 10, 0, 10],
-        },
+          { text: linha.observacao || "-", alignment: "center" },
+        ]);
+      });
 
-        // === Bloco de totais fora da tabela ===
-        {
-          alignment: "right", // alinha o bloco no canto direito da folha
-          margin: [0, 10, 0, 0],
-          stack: [
-            {
-              text: [
-                { text: "Haver Mês Passado: ", bold: true },
-                { text: `${this.horasHaverMesPassado}\n` },
-                { text: "Haver: ", bold: true },
-                { text: `${this.totalHaver}\n` },
-                { text: "Horas Pagas no Holerite: ", bold: true },
-                { text: `${this.totalHolerite}\n` },
-                { text: "Compensada: ", bold: true },
-                { text: `${this.totalCompensada}\n` },
-                { text: "Banco Final: ", bold: true },
-                { text: `${this.totalBancoFinal}` },
+      // === Monta o documento PDF ===
+      const docDefinition: any = {
+        content: [
+          {
+            text: "Espelho do Cartão Ponto",
+            style: "titulo",
+          },
+          {
+            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: 08:00 HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
+            style: "subtitulo",
+          },
+          {
+            table: {
+              headerRows: 1,
+              widths: [
+                "auto",
+                "auto",
+                "auto",
+                "auto",
+                "auto",
+                "auto",
+                "auto",
+                "auto",
+                "*",
               ],
-              alignment: "left", // textos alinhados à esquerda dentro do bloco
+              body: tabelaBody,
             },
-          ],
-        },
+            layout: {
+              fillColor: (rowIndex: number) =>
+                rowIndex === 0 ? "#e0e0e0" : null,
+            },
+            margin: [0, 10, 0, 10],
+          },
 
-        // === Assinatura ===
-        {
-          text: "_________________________________________\nAssinatura do Funcionário",
-          alignment: "center",
-          margin: [0, 30, 0, 0],
-        },
-      ],
-      styles: {
-        titulo: {
-          fontSize: 15,
-          bold: true,
-          alignment: "center",
-          margin: [0, 0, 0, 10],
-        },
-        subtitulo: {
-          fontSize: 10,
-          margin: [0, 0, 0, 10],
-        },
-      },
-      pageSize: "A4",
-      pageMargins: [30, 40, 30, 40],
-    };
+          // === Bloco de totais fora da tabela ===
+          {
+            alignment: "right", // alinha o bloco no canto direito da folha
+            margin: [0, 10, 0, 0],
+            stack: [
+              {
+                text: [
+                  { text: "Haver Mês Passado: ", bold: true },
+                  { text: `${this.horasHaverMesPassado}\n` },
+                  { text: "Haver: ", bold: true },
+                  { text: `${this.totalHaver}\n` },
+                  { text: "Horas Pagas no Holerite: ", bold: true },
+                  { text: `${this.totalHolerite}\n` },
+                  { text: "Compensada: ", bold: true },
+                  { text: `${this.totalCompensada}\n` },
+                  { text: "Banco Final: ", bold: true },
+                  { text: `${this.totalBancoFinal}` },
+                ],
+                alignment: "left", // textos alinhados à esquerda dentro do bloco
+              },
+            ],
+          },
 
-    pdfMake.createPdf(docDefinition).open();
+          // === Assinatura ===
+          {
+            text: "_________________________________________\nAssinatura do Funcionário",
+            alignment: "center",
+            margin: [0, 30, 0, 0],
+          },
+        ],
+        styles: {
+          titulo: {
+            fontSize: 15,
+            bold: true,
+            alignment: "center",
+            margin: [0, 0, 0, 10],
+          },
+          subtitulo: {
+            fontSize: 10,
+            margin: [0, 0, 0, 10],
+          },
+        },
+        pageSize: "A4",
+        pageMargins: [30, 40, 30, 40],
+      };
+
+      pdfMake.createPdf(docDefinition).open();
+    } else {
+      if (!this.linhas || this.linhas.length === 0) {
+        alert("Nenhum dado para gerar o relatório PDF!");
+        return;
+      }
+
+      const funcionario = this.funcionario?.nome || "Funcionário";
+      const cargo = this.funcionario?.cargo || "Cargo";
+      const mesAno = `${String(this.mesSelecionado).padStart(2, "0")}/${
+        this.anoSelecionado
+      }`;
+
+      // === Cabeçalho da tabela ===
+      const tabelaBody: any[] = [
+        [
+          { text: "Dia", bold: true, alignment: "center" },
+          { text: "Entrada", bold: true, alignment: "center" },
+          { text: "Almoço", bold: true, alignment: "center" },
+          { text: "Retorno", bold: true, alignment: "center" },
+          { text: "Saída", bold: true, alignment: "center" },
+          { text: "Tipo", bold: true, alignment: "center" },
+          { text: "Obs.", bold: true, alignment: "center" },
+        ],
+      ];
+
+      // === Linhas ===
+      this.linhas.forEach((linha) => {
+        tabelaBody.push([
+          { text: this.formatarData(linha.data), alignment: "center" },
+          { text: linha.entrada?.hora || "-", alignment: "center" },
+          { text: linha.almoco?.hora || "-", alignment: "center" },
+          { text: linha.retorno?.hora || "-", alignment: "center" },
+          { text: linha.saida?.hora || "-", alignment: "center" },
+          {
+            text: linha.tipo || "-",
+            alignment: "center",
+            color:
+              linha.tipo === "Haver"
+                ? "green"
+                : linha.tipo === "Compensada"
+                ? "red"
+                : linha.tipo === "Folga"
+                ? "gray"
+                : "black",
+          },
+          { text: linha.observacao || "-", alignment: "center" },
+        ]);
+      });
+
+      // === Monta o documento PDF ===
+      const docDefinition: any = {
+        content: [
+          // ======= Cabeçalho principal =======
+          {
+            columns: [
+              {
+                text: "ESPELHO DO CARTÃO PONTO",
+                style: "titulo",
+                alignment: "left",
+              },
+              {
+                text: mesAno,
+                alignment: "right",
+                fontSize: 12,
+                bold: true,
+              },
+            ],
+          },
+          {
+            canvas: [
+              { type: "line", x1: 0, y1: 0, x2: 515, y2: 0, lineWidth: 1 },
+            ],
+            margin: [0, 5, 0, 10],
+          },
+
+          // ======= Dados do funcionário =======
+          {
+            style: "dadosFuncionario",
+            table: {
+              widths: ["auto", "*", "auto", "*"],
+              body: [
+                [
+                  { text: "Funcionário:", bold: true },
+                  funcionario,
+                  { text: "Cargo:", bold: true },
+                  cargo,
+                ],
+                [
+                  { text: "Mês/Ano:", bold: true },
+                  { text: mesAno, colSpan: 3 },
+                  {}, // obrigatório após colSpan
+                  {},
+                ],
+              ],
+            },
+            layout: "noBorders",
+            margin: [0, 0, 0, 10],
+          },
+
+          // ======= Tabela de ponto =======
+          {
+            table: {
+              headerRows: 1,
+              widths: [
+                45, // Dia
+                60, // Entrada
+                60, // Almoço
+                60, // Retorno
+                60, // Saída
+                80, // Tipo
+                "*", // Obs
+              ],
+              body: tabelaBody,
+            },
+            layout: {
+              fillColor: (rowIndex: number) =>
+                rowIndex === 0
+                  ? "#e0e0e0"
+                  : rowIndex % 2 === 0
+                  ? "#f9f9f9"
+                  : null,
+              hLineColor: "#bfbfbf",
+              vLineColor: "#bfbfbf",
+            },
+            margin: [0, 10, 0, 20],
+          },
+
+          // ======= Rodapé: assinatura =======
+          {
+            text: "_________________________________________\nAssinatura do Funcionário",
+            alignment: "center",
+            margin: [0, 10, 0, 0],
+          },
+        ],
+        styles: {
+          titulo: {
+            fontSize: 16,
+            bold: true,
+            color: "#333333",
+          },
+          dadosFuncionario: {
+            fontSize: 10,
+            margin: [0, 5, 0, 5],
+          },
+        },
+        pageSize: "A4",
+        pageMargins: [30, 40, 30, 40],
+      };
+
+      pdfMake.createPdf(docDefinition).open();
+    }
   }
 
   formatarData(dataStr: string): string {
