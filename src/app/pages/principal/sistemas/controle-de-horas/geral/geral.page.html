@@ -1,49 +1,66 @@
 <ion-header class="ion-text-center">
-  <h3 style="text-transform: uppercase;">Controle de Banco de Horas Geral</h3>
+  <ion-toolbar>
+    <ion-title style="text-transform: uppercase; letter-spacing: 1px;">
+      Controle de Banco de Horas Geral
+    </ion-title>
+  </ion-toolbar>
 </ion-header>
-@if (mesAnoSelecionado) {
-<ion-content class="ion-padding">
-  <h5 style="text-transform: uppercase; text-align: center;">Lista Funcionários</h5>
 
+@if (mesAnoSelecionado) {
+<ion-content class="ion-padding background-page">
+
+  <h2 class="titulo-lista">Lista de Funcionários</h2>
+  <h4 class="titulo-lista">{{mesSelecionado}}/{{anoSelecionado}}</h4>
 
   <ion-grid>
     <ion-row>
-      <!-- Percorre a lista de funcionários -->
-      <ion-col size="12" size-md="6" size-lg="4" *ngFor="let funcionario of funcionarios">
-        <ion-card>
+      <ion-col
+        size="12"
+        size-md="6"
+        size-lg="4"
+        *ngFor="let funcionario of funcionarios"
+      >
+        <ion-card class="card-funcionario" style="text-align: center;">
           <ion-card-header>
             <ion-card-title>{{ funcionario.nome_funcionario }}</ion-card-title>
           </ion-card-header>
 
           <ion-card-content>
-            <ion-chip color="success" *ngIf="funcionario.saldo_banco_final.hours >= 0">
-              <ion-label>Positivas</ion-label> <br>
-              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
+            <ion-chip
+              *ngIf="funcionario.saldo_banco_final.hours >= 0"
+              color="success"
+              class="chip-status"
+            >
+              <ion-label><strong>Positivas</strong></ion-label>
             </ion-chip>
 
-            <ion-chip color="danger" *ngIf="funcionario.saldo_banco_final.hours < 0">
-              <ion-label>Negativas</ion-label><br>
-              <ion-label>Banco de Horas: {{ funcionario.saldo_banco_final | formatarSaldo }}</ion-label>
+            <ion-chip
+              *ngIf="funcionario.saldo_banco_final.hours < 0 || funcionario.saldo_banco_final.minutes < 0 || funcionario.saldo_banco_final.seconds < 0"
+              color="danger"
+              class="chip-status"
+            >
+              <ion-label><strong>Negativas</strong></ion-label>
             </ion-chip>
+
+            <p class="saldo">
+              Banco de Horas:
+            </p>
+            <p style="font-size: larger;"><strong>{{ funcionario.saldo_banco_final | formatarSaldo }}</strong></p>
           </ion-card-content>
         </ion-card>
       </ion-col>
     </ion-row>
   </ion-grid>
-
-  <!-- Paginação -->
-  <ion-row class="ion-justify-content-center ion-margin-top">
-    <ion-button (click)="prevPage()" [disabled]="page === 1">Anterior</ion-button>
-    <ion-button (click)="nextPage()" [disabled]="page === totalPages">Próxima</ion-button>
-  </ion-row>
-
-  <!-- Exibe info -->
-  <p style="text-align: center; margin-top: 10px;">
-    Página {{ page }} de {{ totalPages }}
-  </p>
-
+  <div class="ion-text-center ion-margin-top">
+  <ion-button color="primary" (click)="gerarPdf()">
+    <ion-icon slot="start" name="print-outline"></ion-icon>
+    Imprimir
+  </ion-button>
+</div>
 </ion-content>
+
 }
+
 @if (!mesAnoSelecionado) {
 <ion-content class="ion-padding ion-text-center">
   <ion-card class="card-container">
@@ -52,25 +69,26 @@
     </ion-card-header>
 
     <ion-card-content>
-      <!-- Navegação de ano -->
       <div class="ano-container">
         <ion-button fill="clear" (click)="alterarAno(-1)">
           <ion-icon name="chevron-back-outline"></ion-icon>
         </ion-button>
-
         <span class="ano-texto">{{ anoSelecionado }}</span>
-
         <ion-button fill="clear" (click)="alterarAno(1)">
           <ion-icon name="chevron-forward-outline"></ion-icon>
         </ion-button>
       </div>
 
-      <!-- Grade de meses -->
       <ion-grid class="grade-meses">
         <ion-row *ngFor="let linha of linhasMeses">
           <ion-col *ngFor="let mes of linha">
-            <ion-button expand="block" fill="outline" [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
-              (click)="selecionarMes(mes.valor)" class="botao-mes">
+            <ion-button
+              expand="block"
+              fill="outline"
+              [color]="mes.valor === mesSelecionado ? 'success' : 'medium'"
+              (click)="selecionarMes(mes.valor)"
+              class="botao-mes"
+            >
               {{ mes.nome }}
             </ion-button>
           </ion-col>
@@ -80,8 +98,6 @@
       <ion-button expand="block" color="success" (click)="enviarPeriodo()">
         OK
       </ion-button>
-
-
     </ion-card-content>
   </ion-card>
 </ion-content>

@@ -2,6 +2,10 @@ import { Component, OnInit } from "@angular/core";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { BuscarHorasService } from "../services/controle-de-horas.service";
 import { FormatarSaldoPipe } from "src/app/pipes/formatar-saldo.pipe";
+import * as pdfMake from "pdfmake/build/pdfmake";
+import * as pdfFonts from "pdfmake/build/vfs_fonts";
+(pdfMake as any).vfs = pdfFonts;
+
 
 @Component({
   selector: "app-geral",
@@ -54,11 +58,9 @@ export class GeralPage implements OnInit {
 
   loadFuncionarios() {
     const mesEAno = this.anoSelecionado + '-' + this.mesSelecionado;
-    this.service.buscarHorasFuncionarioGeral(this.page, this.limit, mesEAno).subscribe({
+    this.service.buscarHorasFuncionarioGeral(mesEAno).subscribe({
       next: (res: any) => {
         this.funcionarios = res.data;
-        debugger;
-        this.totalPages = res.totalPages;
       },
       error: (err) => {
         console.error("Erro ao carregar funcionários", err);
@@ -81,22 +83,106 @@ export class GeralPage implements OnInit {
     this.anoSelecionado += delta;
   }
 
-  nextPage() {
-    if (this.page < this.totalPages) {
-      this.page++;
-      this.loadFuncionarios();
-    }
-  }
-
-  prevPage() {
-    if (this.page > 1) {
-      this.page--;
-      this.loadFuncionarios();
-    }
-  }
-
   enviarPeriodo() {
     this.mesAnoSelecionado = true;
     this.loadFuncionarios();
+  }
+
+gerarPdf() {
+  if (!this.funcionarios || this.funcionarios.length === 0) {
+    alert('Nenhum dado disponível para impressão.');
+    return;
+  }
+
+  const header = {
+    text: 'Controle de Banco de Horas Geral\n' + this.mesSelecionado + '/' + this.anoSelecionado,
+    style: 'header',
+    alignment: 'center',
+    margin: [0, 0, 0, 20]
+  };
+
+  // 👇 força o tipo para any[] para poder usar color, bold etc
+  const tableBody: any[] = [];
+
+  // cabeçalho da tabela
+  tableBody.push([
+    { text: 'Funcionário', style: 'tableHeader' },
+    { text: 'Status', style: 'tableHeader' },
+    { text: 'Banco de Horas', style: 'tableHeader' }
+  ]);
+
+  this.funcionarios.forEach((f) => {
+    const saldo = this.formatarSaldo(f.saldo_banco_final);
+    const isPositivo =
+      f.saldo_banco_final.hours >= 0 &&
+      f.saldo_banco_final.minutes >= 0 &&
+      f.saldo_banco_final.seconds >= 0;
+
+    tableBody.push([
+      { text: f.nome_funcionario, style: 'tableCell' },
+      {
+        text: isPositivo ? 'Positivas' : 'Negativas',
+        color: isPositivo ? 'green' : 'red',
+        bold: true,
+        style: 'tableCell'
+      },
+      { text: saldo, style: 'tableCell' }
+    ]);
+  });
+
+  const docDefinition: any = {
+    pageSize: 'A4',
+    pageMargins: [40, 60, 40, 40],
+    content: [
+      header,
+      {
+        table: {
+          headerRows: 1,
+          widths: ['*', 'auto', 'auto'],
+          body: tableBody
+        },
+        layout: {
+          fillColor: (rowIndex: number) => (rowIndex === 0 ? '#eeeeee' : null),
+          hLineWidth: () => 0.5,
+          vLineWidth: () => 0.5,
+          hLineColor: () => '#cccccc',
+          vLineColor: () => '#cccccc'
+        }
+      },
+    ],
+    styles: {
+      header: {
+        fontSize: 16,
+        bold: true,
+        margin: [0, 0, 0, 10]
+      },
+      tableHeader: {
+        bold: true,
+        fontSize: 11,
+        color: 'black'
+      },
+      tableCell: {
+        fontSize: 10
+      },
+      small: {
+        fontSize: 9,
+        italics: true,
+        color: '#666'
+      }
+    }
+  };
+
+  pdfMake.createPdf(docDefinition).open();
+}
+
+  // Função auxiliar (mesmo pipe do HTML)
+  formatarSaldo(saldo: any): string {
+    if (!saldo) return '00:00:00';
+    const h = Math.abs(saldo.hours || 0).toString().padStart(2, '0');
+    const m = Math.abs(saldo.minutes || 0).toString().padStart(2, '0');
+    const s = Math.abs(saldo.seconds || 0).toString().padStart(2, '0');
+    const prefixo =
+      saldo.hours < 0 || saldo.minutes < 0 || saldo.seconds < 0 ? '-' : '';
+    return `${prefixo}${h}:${m}:${s}`;
   }
 }
