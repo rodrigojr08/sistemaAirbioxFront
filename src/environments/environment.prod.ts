@@ -3,6 +3,7 @@ export const environment = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   apiUrl: 'http://localhost:3000'
 };
 =======
@@ -17,3 +18,7 @@ export const environment = {
   apiUrl: 'http://192.168.1.110:3000'
 };
 >>>>>>> 187e8676 (correção de rota apontando para servidor publicado)
+=======
+  apiUrl: 'http://192.168.20.50:3000'
+};
+>>>>>>> 1123d39e (correção environment para novo ip)
