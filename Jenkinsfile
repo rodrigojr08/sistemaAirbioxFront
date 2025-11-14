@@ -149,7 +149,7 @@ pipeline {
     }
 
     environment {
-        SERVER = "192.168.1.10"
+        SERVER = "192.168.20.50"
         REMOTE_BASE = "/var/www/html/frontends"
         GITHUB_ORG = "airbiox-frontend"
     }
@@ -213,7 +213,7 @@ pipeline {
                         sudo bash -c "cat > \\\$CONF_FILE" <<'CONF'
 server {
     listen 80;
-    server_name 192.168.1.10;
+    server_name 192.168.20.50;
 
     root /var/www/html/frontends;
     index index.html;
