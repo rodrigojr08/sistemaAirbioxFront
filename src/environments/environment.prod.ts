@@ -7,6 +7,7 @@ export const environment = {
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
   apiUrl: 'http://localhost:3000'
 };
 =======
@@ -37,3 +38,7 @@ export const environment = {
   apiUrl: 'https://api.airbiox.com/'
 };
 >>>>>>> 216b9170 (corretão rota api do environment)
+=======
+  apiUrl: 'https://api.airbiox.com'
+};
+>>>>>>> 23ea6f84 (correção environment)
