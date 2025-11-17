@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.sistema.airbiox.com/'
+  apiUrl: 'https://api.airbiox.com/'
 };
