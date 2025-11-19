@@ -1,4 +1,7 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4e543c48 (correção do login)
 import { Component, OnInit } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import {
@@ -11,6 +14,7 @@ import {
 import { Router } from "@angular/router";
 import { AuthService } from "../../services/auth.service";
 import { LoadingService } from "src/app/services/loading.service";
+<<<<<<< HEAD
 import {
   IonHeader,
   IonToolbar,
@@ -31,6 +35,8 @@ import { LoadingService } from 'src/app/services/loading.service';
 <<<<<<< HEAD
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
 =======
+=======
+>>>>>>> 4e543c48 (correção do login)
 import {
   IonHeader,
   IonToolbar,
@@ -39,15 +45,23 @@ import {
   IonItem,
   IonLabel,
   IonInput,
+<<<<<<< HEAD
   IonButton
 } from '@ionic/angular/standalone';
 >>>>>>> 4fdbfd15 (correção dos imports)
+=======
+  IonButton,
+} from "@ionic/angular/standalone";
+>>>>>>> 4e543c48 (correção do login)
 
 @Component({
   selector: "app-login",
   templateUrl: "./login.page.html",
   standalone: true,
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4e543c48 (correção do login)
   imports: [
     CommonModule,
     FormsModule,
@@ -62,6 +76,7 @@ import {
     IonButton,
   ],
   styleUrls: ["./login.page.scss"],
+<<<<<<< HEAD
 =======
   imports: [  CommonModule,
   FormsModule,
@@ -76,6 +91,8 @@ import {
   IonButton],
   styleUrls: ['./login.page.scss'],
 >>>>>>> 4fdbfd15 (correção dos imports)
+=======
+>>>>>>> 4e543c48 (correção do login)
 })
 export class LoginPage implements OnInit {
   form!: FormGroup;
@@ -99,6 +116,9 @@ export class LoginPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 4e543c48 (correção do login)
   login() {
     this.loading.show("Carregando...");
     this.auth
@@ -106,6 +126,7 @@ export class LoginPage implements OnInit {
       .subscribe({
         next: (res: any) => {
           this.auth.setAccessToken(res.accessToken);
+<<<<<<< HEAD
 
           localStorage.setItem("refreshToken", res.refreshToken);
 
@@ -132,9 +153,12 @@ login() {
   this.auth.login(this.form.value.username, this.form.value.password).subscribe({
     next: (res: any) => {
       this.auth.setAccessToken(res.accessToken);
+=======
+>>>>>>> 4e543c48 (correção do login)
 
-      localStorage.setItem("refreshToken", res.refreshToken);
+          localStorage.setItem("refreshToken", res.refreshToken);
 
+<<<<<<< HEAD
       this.router.navigate(['/dashboard']);
       this.loading.hide();
     },
@@ -145,4 +169,23 @@ login() {
   });
 }
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+          this.router.navigate(["/dashboard"]);
+          this.loading.hide();
+        },
+        error: (err) => {
+          if (err.status === 429) {
+            alert("Muitas tentativas de login. Aguarde alguns segundos.");
+          } else if (err.status === 0) {
+            alert(
+              "Erro de conexão. Verifique sua internet ou tente novamente."
+            );
+          } else {
+            alert(err.error?.error || "Usuário ou senha incorretos.");
+          }
+          this.loading.hide();
+        },
+      });
+  }
+>>>>>>> 4e543c48 (correção do login)
 }
