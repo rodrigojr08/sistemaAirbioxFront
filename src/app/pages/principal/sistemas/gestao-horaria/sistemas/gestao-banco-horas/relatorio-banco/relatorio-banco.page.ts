@@ -459,8 +459,10 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   calcularTotaisGerais() {
-    if (this.funcionario?.cargo.trim().toLowerCase().includes("motorista") 
-      || this.funcionario?.cargo.trim().toLowerCase().includes("t.i")) {
+    if (
+      this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
+      this.funcionario?.cargo.trim().toLowerCase().includes("t.i")
+    ) {
       this.loading.hide();
       const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
 
@@ -647,7 +649,10 @@ export class RelatorioBancoPage implements OnInit {
   }
 
   gerarPdfRelatorio() {
-    if (this.funcionario?.cargo.trim().toLowerCase().includes("motorista")) {
+    if (
+      this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
+      this.funcionario?.cargo.trim().toLowerCase().includes("t.i")
+    ) {
       if (!this.linhas || this.linhas.length === 0) {
         alert("Nenhum dado para gerar o relatório PDF!");
         return;
@@ -662,31 +667,32 @@ export class RelatorioBancoPage implements OnInit {
       // === Cabeçalho da tabela ===
       const tabelaBody: any[] = [
         [
-          { text: "Dia", bold: true },
-          { text: "Entrada", bold: true },
-          { text: "Almoço", bold: true },
-          { text: "Retorno", bold: true },
-          { text: "Saída", bold: true },
-          { text: "Total", bold: true },
-          { text: "Banco", bold: true },
-          { text: "Tipo", bold: true },
-          { text: "Obs.", bold: true },
+          { text: "Dia", bold: true, fontSize: 10 },
+          { text: "Entrada", bold: true, fontSize: 10 },
+          { text: "Almoço", bold: true, fontSize: 10 },
+          { text: "Retorno", bold: true, fontSize: 10 },
+          { text: "Saída", bold: true, fontSize: 10 },
+          { text: "Total", bold: true, fontSize: 10 },
+          { text: "Banco", bold: true, fontSize: 10 },
+          { text: "Tipo", bold: true, fontSize: 10 },
+          { text: "Obs.", bold: true, fontSize: 10 },
         ],
       ];
 
       // === Linhas ===
       this.linhas.forEach((linha) => {
         tabelaBody.push([
-          { text: this.formatarData(linha.data), alignment: "center" },
-          { text: linha.entrada?.hora || "-", alignment: "center" },
-          { text: linha.almoco?.hora || "-", alignment: "center" },
-          { text: linha.retorno?.hora || "-", alignment: "center" },
-          { text: linha.saida?.hora || "-", alignment: "center" },
-          { text: linha.totalHoras || "-", alignment: "center" },
-          { text: linha.bancoHoras || "-", alignment: "center" },
+          { text: this.formatarData(linha.data), alignment: "center", fontSize: 8 },
+          { text: linha.entrada?.hora || "-", alignment: "center", fontSize: 8 },
+          { text: linha.almoco?.hora || "-", alignment: "center", fontSize: 8 },
+          { text: linha.retorno?.hora || "-", alignment: "center", fontSize: 8 },
+          { text: linha.saida?.hora || "-", alignment: "center", fontSize: 8 },
+          { text: linha.totalHoras || "-", alignment: "center", fontSize: 8 },
+          { text: linha.bancoHoras || "-", alignment: "center", fontSize: 8 },
           {
             text: linha.tipo || "-",
-            alignment: "center",
+            alignment: "center", 
+            fontSize: 8,
             color:
               linha.tipo === "Haver"
                 ? "green"
@@ -694,7 +700,8 @@ export class RelatorioBancoPage implements OnInit {
                 ? "red"
                 : "black",
           },
-          { text: linha.observacao || "-", alignment: "center" },
+          
+          { text: linha.observacao || "-", alignment: "center", fontSize: 8 },
         ]);
       });
 
@@ -712,7 +719,7 @@ export class RelatorioBancoPage implements OnInit {
           {
             table: {
               headerRows: 1,
-              widths: Array(7).fill("*"), // 👈 todas as colunas com largura igual
+              widths: [ 30, 50, 50, 50, 50, 50, 60, 80, 50], // 👈 todas as colunas com largura igual
               body: tabelaBody,
             },
             layout: {
@@ -754,7 +761,7 @@ export class RelatorioBancoPage implements OnInit {
         ],
         styles: {
           titulo: {
-            fontSize: 15,
+            fontSize: 14,
             bold: true,
             alignment: "center",
             margin: [0, 0, 0, 10],
