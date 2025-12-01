@@ -1524,7 +1524,7 @@ export class RelatorioBancoPage implements OnInit {
       var bancoSeg = null;
       debugger;
       if (baseSeg > 0) {
-        bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg + baseSeg;
+        bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
       } else {
         bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg;
       }
