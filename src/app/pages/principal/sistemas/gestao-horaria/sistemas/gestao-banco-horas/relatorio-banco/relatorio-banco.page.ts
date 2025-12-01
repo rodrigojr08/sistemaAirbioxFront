@@ -440,24 +440,29 @@ export class RelatorioBancoPage implements OnInit {
 
   private parseDuracaoSeg(valor: string): number {
     if (!valor) return 0;
+
     const s = valor.trim();
 
-    // Sinal
-    const sinal = s.startsWith("-") ? -1 : 1;
+    // Detecta sinal
+    const negativo = s.startsWith("-");
 
-    // Limpa +/-
-    const limpo = s.replace(/[+-]/g, "").trim();
+    // Remove sinal para parse puro
+    const limpo = negativo ? s.substring(1) : s;
 
-    // Aceita HH:mm:ss ou HH:mm
-    let dt = DateTime.fromFormat(limpo, "HH:mm:ss");
-    if (!dt.isValid) dt = DateTime.fromFormat(limpo, "HH:mm");
+    const partes = limpo.split(":");
 
-    if (!dt.isValid) return 0;
+    if (partes.length < 2 || partes.length > 3) return 0;
 
-    const seg = dt.hour * 3600 + dt.minute * 60 + dt.second;
-    return seg * sinal;
+    const h = Number(partes[0]);
+    const m = Number(partes[1]);
+    const sec = partes.length === 3 ? Number(partes[2]) : 0;
+
+    if ([h, m, sec].some((x) => isNaN(x))) return 0;
+
+    const total = h * 3600 + m * 60 + sec;
+
+    return negativo ? -total : total;
   }
-
   calcularTotaisGerais() {
     if (
       this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
@@ -491,11 +496,13 @@ export class RelatorioBancoPage implements OnInit {
       );
 
       // 3) Regras que você pediu
+      debugger;
       const totalHaverInclBaseSeg =
         baseSeg > 0 ? totalHaverSeg + baseSeg : totalHaverSeg;
+      debugger;
       const totalCompInclBaseSeg =
         baseSeg < 0 ? totalCompSeg + baseSeg : totalCompSeg;
-
+      debugger;
       // 4) Formatações (Duration para não “virar” em 24h)
       this.totalHaver = this.formatDuracaoHHMMSS(totalHaverInclBaseSeg);
       this.totalCompensada =
@@ -506,6 +513,7 @@ export class RelatorioBancoPage implements OnInit {
 
       // 5) Banco parcial e final
       var bancoSeg = null;
+      debugger;
       if (baseSeg > 0) {
         bancoSeg = totalHaverInclBaseSeg - totalHoleriteSeg + baseSeg;
       } else {
@@ -682,16 +690,28 @@ export class RelatorioBancoPage implements OnInit {
       // === Linhas ===
       this.linhas.forEach((linha) => {
         tabelaBody.push([
-          { text: this.formatarData(linha.data), alignment: "center", fontSize: 8 },
-          { text: linha.entrada?.hora || "-", alignment: "center", fontSize: 8 },
+          {
+            text: this.formatarData(linha.data),
+            alignment: "center",
+            fontSize: 8,
+          },
+          {
+            text: linha.entrada?.hora || "-",
+            alignment: "center",
+            fontSize: 8,
+          },
           { text: linha.almoco?.hora || "-", alignment: "center", fontSize: 8 },
-          { text: linha.retorno?.hora || "-", alignment: "center", fontSize: 8 },
+          {
+            text: linha.retorno?.hora || "-",
+            alignment: "center",
+            fontSize: 8,
+          },
           { text: linha.saida?.hora || "-", alignment: "center", fontSize: 8 },
           { text: linha.totalHoras || "-", alignment: "center", fontSize: 8 },
           { text: linha.bancoHoras || "-", alignment: "center", fontSize: 8 },
           {
             text: linha.tipo || "-",
-            alignment: "center", 
+            alignment: "center",
             fontSize: 8,
             color:
               linha.tipo === "Haver"
@@ -700,7 +720,7 @@ export class RelatorioBancoPage implements OnInit {
                 ? "red"
                 : "black",
           },
-          
+
           { text: linha.observacao || "-", alignment: "center", fontSize: 8 },
         ]);
       });
@@ -719,7 +739,7 @@ export class RelatorioBancoPage implements OnInit {
           {
             table: {
               headerRows: 1,
-              widths: [ 30, 50, 50, 50, 50, 50, 60, 80, 50], // 👈 todas as colunas com largura igual
+              widths: [30, 50, 50, 50, 50, 50, 60, 80, 50], // 👈 todas as colunas com largura igual
               body: tabelaBody,
             },
             layout: {
