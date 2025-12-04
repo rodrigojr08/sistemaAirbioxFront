@@ -843,11 +843,14 @@ export class RelatorioBancoPage implements OnInit {
           { text: linha.observacao || "-", alignment: "center" },
         ]);
       });
-      let hora: any;
+      let horaEntrada: any;
+      let horaSaida: any;
       if(this.funcionario?.cargo.trim().toLowerCase().includes("faxineira")){
-        hora = '07:00'
+        horaEntrada = '07:00'
+        horaSaida = '17:00'
       }else {
-        hora = '08:00'
+        horaEntrada = '08:00'
+        horaSaida = '18:00'
       }
       // === Documento PDF ===
       const docDefinition: any = {
@@ -858,7 +861,7 @@ export class RelatorioBancoPage implements OnInit {
           },
           {
             
-            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: ${hora} HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
+            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: ${horaEntrada} HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: ${horaSaida}\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
             style: "subtitulo",
           },
           {
