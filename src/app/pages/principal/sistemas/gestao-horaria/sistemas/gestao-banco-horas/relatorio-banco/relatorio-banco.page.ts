@@ -1472,6 +1472,7 @@ export class RelatorioBancoPage implements OnInit {
 
     return negativo ? -total : total;
   }
+
   calcularTotaisGerais() {
     if (
       this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
@@ -1854,7 +1855,12 @@ export class RelatorioBancoPage implements OnInit {
           { text: linha.observacao || "-", alignment: "center" },
         ]);
       });
-
+      let hora: any;
+      if(this.funcionario?.cargo.trim().toLowerCase().includes("faxineira")){
+        hora = '07:00'
+      }else {
+        hora = '08:00'
+      }
       // === Documento PDF ===
       const docDefinition: any = {
         content: [
@@ -1863,13 +1869,14 @@ export class RelatorioBancoPage implements OnInit {
             style: "titulo",
           },
           {
-            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: 08:00 HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
+            
+            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: ${hora} HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
             style: "subtitulo",
           },
           {
             table: {
               headerRows: 1,
-              widths: [50, 60, 60, 60, 60, 60, 80],
+              widths: [50, 60, 60, 60, 60, 80, 80],
               body: tabelaBody,
             },
             layout: {
@@ -1918,7 +1925,7 @@ export class RelatorioBancoPage implements OnInit {
           },
         },
         pageSize: "A4",
-        pageMargins: [30, 40, 30, 40],
+        pageMargins: [30, 40, 40, 20],
       };
 
       pdfMake.createPdf(docDefinition).open();
