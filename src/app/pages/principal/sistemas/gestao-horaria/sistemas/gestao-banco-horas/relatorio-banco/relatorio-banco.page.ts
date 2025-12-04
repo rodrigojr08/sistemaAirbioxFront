@@ -467,7 +467,8 @@ export class RelatorioBancoPage implements OnInit {
   calcularTotaisGerais() {
     if (
       this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
-      this.funcionario?.cargo.trim().toLowerCase().includes("t.i")
+      this.funcionario?.cargo.trim().toLowerCase().includes("t.i") || this.funcionario?.cargo.trim().toLowerCase().includes("faxineira") 
+      || this.funcionario?.cargo.trim().toLowerCase().includes("assistente administrativa rh")
     ) {
       this.loading.hide();
       const LIMITE_HOLERITE_SEG = 1 * 3600 + 12 * 60; // 01:12:00
@@ -660,7 +661,9 @@ export class RelatorioBancoPage implements OnInit {
   gerarPdfRelatorio() {
     if (
       this.funcionario?.cargo.trim().toLowerCase().includes("motorista") ||
-      this.funcionario?.cargo.trim().toLowerCase().includes("t.i")
+      this.funcionario?.cargo.trim().toLowerCase().includes("t.i") || 
+      this.funcionario?.cargo.trim().toLowerCase().includes("faxineira") || 
+      this.funcionario?.cargo.trim().toLowerCase().includes("assistente administrativa rh")
     ) {
       if (!this.linhas || this.linhas.length === 0) {
         alert("Nenhum dado para gerar o relatório PDF!");
@@ -725,7 +728,15 @@ export class RelatorioBancoPage implements OnInit {
           { text: linha.observacao || "-", alignment: "center", fontSize: 8 },
         ]);
       });
-
+      let horaEntrada: any;
+      let horaSaida: any;
+      if(this.funcionario?.cargo.trim().toLowerCase().includes("faxineira")){
+        horaEntrada = '07:00'
+        horaSaida = '17:00'
+      }else {
+        horaEntrada = '08:00'
+        horaSaida = '18:00'
+      }
       // === Monta o documento PDF ===
       const docDefinition: any = {
         content: [
@@ -734,7 +745,7 @@ export class RelatorioBancoPage implements OnInit {
             style: "titulo",
           },
           {
-            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: 08:00 HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: 18HRS\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
+            text: `Funcionário: ${funcionario}\nCargo: ${cargo}\nMês/Ano: ${mesAno}\nHorário de Trabalho: Segunda à Sexta\nEntrada: ${horaEntrada} HRS\nIntervalo do Almoço: 01:12 HRS\nSaída: ${horaSaida}\nHoras Trabalhadas Por Dia: 08:48:00 HRS\n44 HRS Semanais`,
             style: "subtitulo",
           },
           {
