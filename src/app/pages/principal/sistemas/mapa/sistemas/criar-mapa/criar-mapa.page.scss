@@ -1,0 +1,74 @@
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  /* impede barra quando não precisa */
+  scrollbar-gutter: stable both-edges;
+}
+
+/* largura mínima real da tabela */
+.table-minw {
+  min-width: 700px;
+}
+
+.col-center{
+  text-align: center;
+}
+
+/* garante que o ion-text respeite o alinhamento e ocupe a largura da coluna */
+.table-minw ion-col ion-text{
+  display: block;
+  width: 100%;
+}
+/* Webkit (Chrome, Edge, Safari) — só mostra se houver overflow */
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+}
+
+.qty-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* deixa o input pequeno e centralizado */
+.qty-input{
+  width: 56px;
+  text-align: center;
+}
+
+/* garante que o texto digitado fique centralizado */
+.qty-input input{
+  text-align: center !important;
+}
+
+/* opcional: reduz padding dos botões clear pra caber melhor */
+.qty-wrap ion-button{
+  --padding-start: 6px;
+  --padding-end: 6px;
+  min-width: 28px;
+}
+
+.titulo-principal{
+    text-align: center;
+}
+
+.item-data {
+  --background: transparent;
+  --border-color: transparent;
+  --highlight-height: 0;
+}
+
+
+/* Se não houver overflow, o navegador NÃO cria scrollbar */
