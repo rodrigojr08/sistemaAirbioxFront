@@ -10,6 +10,7 @@ export class MapaService {
 
   constructor(private http: HttpClient) {}
 
+<<<<<<< HEAD
   buscarGases(){
     return this.http.get(`${this.apiUrl}/mapa/gases`);
   }  
@@ -58,4 +59,9 @@ export class MapaService {
     dados
   );
 }
+=======
+  buscarHorasFuncionarioGeral(){
+    return this.http.get(`${this.apiUrl}/mapa/gases`);
+  }  
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 }

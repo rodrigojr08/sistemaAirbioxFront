@@ -8,6 +8,7 @@ const routes: Routes = [
     path: '',
     component: MainPage
 <<<<<<< HEAD
+<<<<<<< HEAD
   },
 <<<<<<< HEAD
 
@@ -16,6 +17,9 @@ const routes: Routes = [
 =======
   }
 >>>>>>> 4b910443 (acrescentando função de gerar relatorio com regras para os vigias no sistema gestão banco de horas)
+=======
+  },
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 ];
 
 @NgModule({

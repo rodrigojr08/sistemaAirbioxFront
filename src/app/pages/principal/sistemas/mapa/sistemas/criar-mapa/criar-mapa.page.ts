@@ -1,16 +1,39 @@
 import { Component, OnInit } from "@angular/core";
+<<<<<<< HEAD
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../services/mapa.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { AdicionarGasModalPage } from "./adicionar-gas-modal/adicionar-gas-modal.page";
 import { ModalController } from "@ionic/angular/standalone";
 import { Router } from "@angular/router";
+=======
+import {
+  IonHeader,
+  IonSearchbar,
+  IonDatetime,
+  IonDatetimeButton,
+  IonModal,
+} from "@ionic/angular/standalone";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { MapaService } from "../../services/mapa.service";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 
 @Component({
   selector: "app-criar-mapa",
   templateUrl: "./criar-mapa.page.html",
   styleUrls: ["./criar-mapa.page.scss"],
+<<<<<<< HEAD
   imports: [SHARED_IMPORTS],
+=======
+  imports: [
+    IonModal,
+    IonDatetimeButton,
+    IonDatetime,
+    IonSearchbar,
+    SHARED_IMPORTS,
+  ],
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
   standalone: true,
 })
 export class CriarMapaPage implements OnInit {
@@ -20,6 +43,7 @@ export class CriarMapaPage implements OnInit {
   form!: FormGroup;
   dtOpen = false;
   tempData: string | null = null;
+<<<<<<< HEAD
   dateNow: any;
   quantidadeTotal: number = 0;
 
@@ -36,29 +60,47 @@ export class CriarMapaPage implements OnInit {
     this.dateNow = new Date().toISOString().split("T")[0];
     this.criarForm();
     this.buscarGases();
+=======
+
+  constructor(private service: MapaService, private formBuilder: FormBuilder) {}
+
+  ngOnInit() {
+    this.criarForm();
+    this.buscarMapa();
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
   }
 
   criarForm() {
     this.form = this.formBuilder.group({
+<<<<<<< HEAD
       data: [this.dateNow, Validators.required],
       cidade: ["", Validators.required],
       placa: ["",],
       motorista: ["",],
       dados: [[]],
       quantidade_total: [0],
+=======
+      data: ["", Validators.required],
+      cidade: ["", Validators.required],
+      dados: [[]],
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
     });
   }
 
   inc(item: any) {
     debugger;
     item.quantidade = (item.quantidade ?? 0) + 1;
+<<<<<<< HEAD
     this.calcularQuantidadeTotal();
+=======
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
   }
 
   dec(item: any) {
     debugger;
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
+<<<<<<< HEAD
     this.calcularQuantidadeTotal();
   }
 
@@ -72,15 +114,26 @@ export class CriarMapaPage implements OnInit {
   buscarGases() {
     debugger;
     this.service.buscarGases().subscribe((data: any) => {
+=======
+  }
+
+  buscarMapa() {
+    debugger;
+    this.service.buscarHorasFuncionarioGeral().subscribe((data: any) => {
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
       this.gases = data;
       this.gases = this.gases.map((g) => ({
         ...g,
         quantidade: g.quantidade ?? 0,
+<<<<<<< HEAD
         observacao: g.observacao ?? "",
+=======
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
       }));
     });
   }
 
+<<<<<<< HEAD
 
   setData(data: any) {
     debugger;
@@ -140,4 +193,7 @@ export class CriarMapaPage implements OnInit {
       this.buscarGases();
     }
   }
+=======
+  salvar() {}
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 }

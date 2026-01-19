@@ -1,14 +1,21 @@
+<<<<<<< HEAD
 import { Component, OnInit, Output } from "@angular/core";
 import { FormBuilder, FormGroup } from "@angular/forms";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../services/mapa.service";
 import { DatePipe } from "@angular/common";
 import { MapaSelecionadoPage } from "./mapa-selecionado/mapa-selecionado.page";
+=======
+import { Component, OnInit } from "@angular/core";
+import { IonHeader } from "@ionic/angular/standalone";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 
 @Component({
   selector: "app-editar-mapa",
   templateUrl: "./editar-mapa.page.html",
   styleUrls: ["./editar-mapa.page.scss"],
+<<<<<<< HEAD
   imports: [SHARED_IMPORTS, MapaSelecionadoPage],
   standalone: true,
 })
@@ -97,4 +104,13 @@ export class EditarMapaPage implements OnInit {
       this.limparFiltro();
     }
   }
+=======
+  imports: [SHARED_IMPORTS],
+  standalone: true,
+})
+export class EditarMapaPage implements OnInit {
+  constructor() {}
+
+  ngOnInit() {}
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
 }

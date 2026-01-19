@@ -293,7 +293,37 @@ export const routes: Routes = [
         data: { title: "Controle de Horas Individual" },
         canMatch: [authGuard],
       },
+<<<<<<< HEAD
 >>>>>>> 9f786883 (finalização e add do sistema registro mensal)
+=======
+      {
+        path: "sistema/mapa",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/mapa/mapa.page").then(
+            (m) => m.MapaPage
+          ),
+        data: { title: "Gerenciar Mapa" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/mapa/criar",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/mapa/sistemas/criar-mapa/criar-mapa.page"
+          ).then((m) => m.CriarMapaPage),
+        data: { title: "Criar Mapa" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/mapa/editar",
+        loadComponent: () =>
+          import(
+            "./pages/principal/sistemas/mapa/sistemas/editar-mapa/editar-mapa.page"
+          ).then((m) => m.EditarMapaPage),
+        data: { title: "Editar Mapa" },
+        canMatch: [authGuard],
+      },
+>>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
