@@ -12,7 +12,11 @@
         <ion-modal keep-contents-mounted="true">
           <ng-template>
             <ion-datetime id="dtMapa" presentation="date" locale="pt-BR" showDefaultButtons="true" cancelText="Cancelar"
+<<<<<<< HEAD
               doneText="Selecionar" [value]="form.get('data')?.value">
+=======
+              doneText="Selecionar" [value]="form.get('data')?.value" >
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
             </ion-datetime>
           </ng-template>
         </ion-modal>
@@ -26,6 +30,7 @@
         </ion-item>
       </ion-col>
 
+<<<<<<< HEAD
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Placa</ion-label>
         <ion-item>
@@ -40,6 +45,8 @@
         </ion-item>
       </ion-col>
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     </ion-row>
   </ion-grid>
 
@@ -54,18 +61,31 @@
 
             <!-- Cabeçalho -->
             <ion-row class="ion-padding-vertical" style="border-bottom: 1px solid var(--ion-color-step-200);">
+<<<<<<< HEAD
               <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
               <ion-col size="1" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
               <ion-col size="3" class="col-center"> <ion-text color="medium">Observação</ion-text> </ion-col>
+=======
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
             </ion-row>
             @for (item of gases; track item.id){
             <ion-row class="ion-align-items-center ion-padding-vertical"
               style="border-bottom: 1px solid var(--ion-color-step-150);">
+<<<<<<< HEAD
               <ion-col size="2" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
               <ion-col size="1" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+=======
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
               <ion-col size="2" class="col-center"> <ion-text>{{item.unidade_medida}}</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text>{{item.tipo_cilindro}}</ion-text> </ion-col>
               <ion-col size="2" class="col-center">
@@ -75,8 +95,11 @@
                   </ion-input>
                 </div>
               </ion-col>
+<<<<<<< HEAD
               <ion-col size="3" class="col-center"><ion-item><ion-input type="text" [(ngModel)]="item.observacao"
                     [ngModelOptions]="{ standalone: true }" readonly></ion-input></ion-item></ion-col>
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
             </ion-row>
             }
           </ion-grid>

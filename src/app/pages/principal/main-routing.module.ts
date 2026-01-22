@@ -11,6 +11,7 @@ const routes: Routes = [
 <<<<<<< HEAD
   },
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> 9db4f3cb (adição do primeiro sistema)
@@ -20,6 +21,10 @@ const routes: Routes = [
 =======
   },
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+
+
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 ];
 
 @NgModule({

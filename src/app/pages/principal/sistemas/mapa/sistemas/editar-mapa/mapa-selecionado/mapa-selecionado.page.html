@@ -6,7 +6,11 @@
         <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
         <ion-item class="item-data">
 
+<<<<<<< HEAD
           <ion-datetime-button datetime="dtMapa" [disabled]="finalizado"></ion-datetime-button>
+=======
+          <ion-datetime-button datetime="dtMapa"></ion-datetime-button>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
         </ion-item>
 
         <ion-modal keep-contents-mounted="true">
@@ -22,13 +26,18 @@
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Cidade</ion-label>
         <ion-item>
+<<<<<<< HEAD
           <ion-input type="text" formControlName="cidade" [readonly]="finalizado"></ion-input>
+=======
+          <ion-input type="text" formControlName="cidade"></ion-input>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
           <ion-text color="danger" *ngIf="form.get('cidade')?.touched && form.get('cidade')?.invalid">
             Cidade é obrigatória.
           </ion-text>
         </ion-item>
       </ion-col>
 
+<<<<<<< HEAD
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Placa</ion-label>
         <ion-item>
@@ -49,6 +58,8 @@
         </ion-button>
       </ion-col>
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     </ion-row>
   </ion-grid>
 
@@ -63,49 +74,77 @@
 
             <!-- Cabeçalho -->
             <ion-row class="ion-padding-vertical" style="border-bottom: 1px solid var(--ion-color-step-200);">
+<<<<<<< HEAD
               <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
               <ion-col size="1" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
               <ion-col size="3" class="col-center"> <ion-text color="medium">Observação</ion-text> </ion-col>
+=======
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
             </ion-row>
             @for (item of gases; track item.id){
             <ion-row class="ion-align-items-center ion-padding-vertical"
               style="border-bottom: 1px solid var(--ion-color-step-150);">
+<<<<<<< HEAD
               <ion-col size="2" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
               <ion-col size="1" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+=======
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
               <ion-col size="2" class="col-center"> <ion-text>{{item.unidade_medida}}</ion-text> </ion-col>
               <ion-col size="2" class="col-center"> <ion-text>{{item.tipo_cilindro}}</ion-text> </ion-col>
               <ion-col size="2" class="col-center">
                 <div class="qty-wrap">
+<<<<<<< HEAD
                   <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0 || finalizado"
                     (click)="dec(item)">
+=======
+                  <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0" (click)="dec(item)">
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
                     -
                   </ion-button>
 
                   <ion-input class="qty-input" type="number" inputmode="numeric" [value]="item.quantidade" readonly>
                   </ion-input>
 
+<<<<<<< HEAD
                   <ion-button fill="clear" size="small" (click)="inc(item)" [disabled]="finalizado">
+=======
+                  <ion-button fill="clear" size="small" (click)="inc(item)">
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
                     +
                   </ion-button>
                 </div>
               </ion-col>
+<<<<<<< HEAD
               <ion-col size="3" class="col-center"><ion-item><ion-input type="text" [(ngModel)]="item.observacao"
                     [ngModelOptions]="{ standalone: true }"></ion-input></ion-item></ion-col>
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
             </ion-row>
             }
           </ion-grid>
         </div>
 
       </ion-col>
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     </ion-row>
 
   </ion-grid>
 
+<<<<<<< HEAD
   <ion-grid fixed class="ion-margin-top">
     <ion-row>
       <ion-col size="2">
@@ -114,6 +153,8 @@
     </ion-row>
   </ion-grid>
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   <!-- Botão (mesma largura) -->
   <ion-grid fixed class="ion-margin-top">
     <ion-row>
@@ -123,6 +164,7 @@
         </ion-button>
       </ion-col>
       <ion-col size="2">
+<<<<<<< HEAD
         <ion-button expand="block" color="primary" (click)="salvarEdicao()" [disabled]="finalizado">
           Salvar Edição
         </ion-button>
@@ -137,6 +179,17 @@
           Concluir
         </ion-button>
       </ion-col>
+=======
+        <ion-button expand="block" color="primary" (click)="salvarEdicao()">
+          Salvar Edição
+        </ion-button>
+      </ion-col>
+      <ion-col size="8" style="text-align: end;">
+        <ion-button color="warning" (click)="confirmaAcao(id_mapa)">
+          Finalizar
+        </ion-button>
+      </ion-col>
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     </ion-row>
   </ion-grid>
 </form>

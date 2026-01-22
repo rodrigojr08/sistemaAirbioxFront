@@ -18,7 +18,11 @@ export class AdicionarGasModalPage implements OnInit {
   tipoCilindro: any = [{'id': 1, 'descricao': 'Ferro'}, {'id': 2, 'descricao': 'Alumínio'}];
   resultado: any;
 
+<<<<<<< HEAD
   constructor(private modalCtrl: ModalController, private formBuilder: FormBuilder, private mapaService: MapaService) {}
+=======
+  constructor(private modalCtrl: ModalController, private formBuilder: FormBuilder, private mapaService: MapaService,) {}
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 
   ngOnInit() {
     this.criarForm();

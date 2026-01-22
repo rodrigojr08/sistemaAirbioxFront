@@ -37,13 +37,17 @@ export class MapaSelecionadoPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [null, Validators.required],
       cidade: [null, Validators.required],
+<<<<<<< HEAD
       motorista: [null],
       placa: [null],
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
       dados: [[]],
     });
   }
 
   buscarMapa() {
+<<<<<<< HEAD
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
         this.mapa = res;
@@ -52,6 +56,16 @@ export class MapaSelecionadoPage implements OnInit {
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
         this.form.controls["placa"].setValue(this.mapa.placa);
+=======
+    debugger;
+    this.service.buscarMapa(this.id_mapa).subscribe({
+      next: (res: any) => {
+        debugger;
+        this.mapa = res;
+        this.gases = this.mapa.dados;
+        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["cidade"].setValue(this.mapa.cidade);
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");
@@ -59,11 +73,14 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
 
+<<<<<<< HEAD
   converterParaISO(dataBR: string): string {
     const [dia, mes, ano] = dataBR.split("-");
     return `${ano}-${mes}-${dia}`;
   }
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   Voltar() {
     this.cancela_edicao.emit(true);
   }

@@ -3,8 +3,12 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../../services/mapa.service";
 import { Router } from "@angular/router";
+<<<<<<< HEAD
 import { AlertController, ModalController } from "@ionic/angular/standalone";
 import { AdicionarGasPage } from "../../editar-mapa/mapa-selecionado/adicionar-gas/adicionar-gas.page";
+=======
+import { AlertController } from "@ionic/angular/standalone";
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 
 @Component({
   selector: "app-mapa-selecionado",
@@ -22,14 +26,20 @@ export class MapaSelecionadoPage implements OnInit {
   tempData: string | null = null;
   @Input() id_mapa: any;
   @Output() cancela_edicao = new EventEmitter<boolean>();
+<<<<<<< HEAD
   quantidadeTotal: number = 0;
   finalizado: boolean = false;
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
     private router: Router,
     private alertCtrl: AlertController,
+<<<<<<< HEAD
     private modalCtrl: ModalController,
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   ) {}
 
   ngOnInit() {
@@ -41,6 +51,7 @@ export class MapaSelecionadoPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [null, Validators.required],
       cidade: [null, Validators.required],
+<<<<<<< HEAD
       placa: [null],
       motorista: [null],
       dados: [[]],
@@ -59,10 +70,29 @@ export class MapaSelecionadoPage implements OnInit {
   }
 
   buscarMapa() {
+=======
+      dados: [[]],
+    });
+  }
+  inc(item: any) {
+    debugger;
+    item.quantidade = (item.quantidade ?? 0) + 1;
+  }
+
+  dec(item: any) {
+    debugger;
+    const atual = item.quantidade ?? 0;
+    item.quantidade = Math.max(0, atual - 1);
+  }
+
+  buscarMapa() {
+    debugger;
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
         debugger;
         this.mapa = res;
+<<<<<<< HEAD
         if (this.mapa.status?.toLowerCase().includes("finalizado")) {
           this.finalizado = true;
         } else {
@@ -80,6 +110,11 @@ export class MapaSelecionadoPage implements OnInit {
           this.mapa.quantidade_total,
         );
         this.quantidadeTotal = this.form.value.quantidade_total;
+=======
+        this.gases = this.mapa.dados;
+        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["cidade"].setValue(this.mapa.cidade);
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");
@@ -87,6 +122,7 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
 
+<<<<<<< HEAD
   converterParaISO(dataBR: string): string {
     const [dia, mes, ano] = dataBR.split("-");
     return `${ano}-${mes}-${dia}`;
@@ -96,6 +132,14 @@ export class MapaSelecionadoPage implements OnInit {
     const iso = data.detail.value as string;
     const pgDate = iso?.substring(0, 10);
     this.form.controls["data"].setValue(pgDate);
+=======
+  setData(data: any) {
+    debugger;
+    const iso = data.detail.value as string;
+    const pgDate = iso?.substring(0, 10);
+    this.form.controls["data"].setValue(pgDate);
+    debugger;
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   }
 
   salvarEdicao() {
@@ -104,10 +148,16 @@ export class MapaSelecionadoPage implements OnInit {
       data: this.form.value.data,
       cidade: this.form.value.cidade,
       dados: this.form.value.dados,
+<<<<<<< HEAD
       placa: this.form.value.placa,
       motorista: this.form.value.motorista,
       quantidade_total: this.form.value.quantidade_total,
     };
+=======
+    };
+    debugger;
+
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       alert("Preencha todos os campos obrigatórios.");
@@ -159,6 +209,7 @@ export class MapaSelecionadoPage implements OnInit {
     await alert.present();
   }
 
+<<<<<<< HEAD
   async confirmaAcaoConcluir(id: any) {
     const alert = await this.alertCtrl.create({
       header: "Confirmação",
@@ -196,6 +247,8 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   finalizarMapa(id: any) {
     this.service.finalizarMapa(id).subscribe({
       next: (res: any) => {
@@ -212,6 +265,7 @@ export class MapaSelecionadoPage implements OnInit {
     this.cancela_edicao.emit(true);
   }
 
+<<<<<<< HEAD
   calcularQuantidadeTotal() {
     this.quantidadeTotal = this.gases.reduce((total, gas) => {
       return total + (gas.quantidade ?? 0);
@@ -233,4 +287,6 @@ export class MapaSelecionadoPage implements OnInit {
       this.buscarMapa();
     }
   }
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 }

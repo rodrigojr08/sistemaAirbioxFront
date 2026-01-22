@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../services/mapa.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
@@ -18,11 +19,20 @@ import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../services/mapa.service";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { MapaService } from "../../services/mapa.service";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { AdicionarGasModalPage } from "./adicionar-gas-modal/adicionar-gas-modal.page";
+import { ModalController } from "@ionic/angular/standalone";
+import { Router } from "@angular/router";
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 
 @Component({
   selector: "app-criar-mapa",
   templateUrl: "./criar-mapa.page.html",
   styleUrls: ["./criar-mapa.page.scss"],
+<<<<<<< HEAD
 <<<<<<< HEAD
   imports: [SHARED_IMPORTS],
 =======
@@ -34,6 +44,9 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
     SHARED_IMPORTS,
   ],
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+  imports: [SHARED_IMPORTS],
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   standalone: true,
 })
 export class CriarMapaPage implements OnInit {
@@ -43,6 +56,7 @@ export class CriarMapaPage implements OnInit {
   form!: FormGroup;
   dtOpen = false;
   tempData: string | null = null;
+<<<<<<< HEAD
 <<<<<<< HEAD
   dateNow: any;
   quantidadeTotal: number = 0;
@@ -61,17 +75,36 @@ export class CriarMapaPage implements OnInit {
     this.criarForm();
     this.buscarGases();
 =======
+=======
+  dateNow: any;
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 
-  constructor(private service: MapaService, private formBuilder: FormBuilder) {}
+  constructor(
+    private service: MapaService,
+    private formBuilder: FormBuilder,
+    private modalCtrl: ModalController,
+    private router: Router,
+  ) {}
 
-  ngOnInit() {
+  ionViewWillEnter() {
+    this.dateNow = new Date().toISOString().split("T")[0];
+    this.buscarGases();
     this.criarForm();
+<<<<<<< HEAD
     this.buscarMapa();
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+  }
+  ngOnInit() {
+    this.dateNow = new Date().toISOString().split("T")[0];
+    this.criarForm();
+    this.buscarGases();
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   }
 
   criarForm() {
     this.form = this.formBuilder.group({
+<<<<<<< HEAD
 <<<<<<< HEAD
       data: [this.dateNow, Validators.required],
       cidade: ["", Validators.required],
@@ -81,6 +114,9 @@ export class CriarMapaPage implements OnInit {
       quantidade_total: [0],
 =======
       data: ["", Validators.required],
+=======
+      data: [this.dateNow, Validators.required],
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
       cidade: ["", Validators.required],
       dados: [[]],
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
@@ -117,10 +153,14 @@ export class CriarMapaPage implements OnInit {
 =======
   }
 
-  buscarMapa() {
+  buscarGases() {
     debugger;
+<<<<<<< HEAD
     this.service.buscarHorasFuncionarioGeral().subscribe((data: any) => {
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+    this.service.buscarGases().subscribe((data: any) => {
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
       this.gases = data;
       this.gases = this.gases.map((g) => ({
         ...g,
@@ -134,7 +174,10 @@ export class CriarMapaPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
   setData(data: any) {
     debugger;
     const iso = data.detail.value as string;
@@ -193,7 +236,10 @@ export class CriarMapaPage implements OnInit {
       this.buscarGases();
     }
   }
+<<<<<<< HEAD
 =======
   salvar() {}
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 }

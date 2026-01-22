@@ -59,6 +59,9 @@ import {
   IonCardSubtitle,
   IonSelect,
   IonSelectOption,
+  IonModal, 
+  IonDatetimeButton, 
+  IonDatetime,
 } from '@ionic/angular/standalone';
 
 export const SHARED_IMPORTS = [
@@ -87,11 +90,17 @@ export const SHARED_IMPORTS = [
   IonRouterOutlet,
   IonText,
 <<<<<<< HEAD
+<<<<<<< HEAD
   IonModal, 
   IonDatetimeButton, 
   IonDatetime,
 =======
 >>>>>>> 4fdbfd15 (correção dos imports)
+=======
+  IonModal, 
+  IonDatetimeButton, 
+  IonDatetime,
+>>>>>>> 824ba258 (Finalização do sistema Mapa)
 
   // Grid
   IonGrid,
