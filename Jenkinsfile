@@ -77,22 +77,22 @@ pipeline {
                             root /var/www/html/frontends;
                             index index.html;
 
-                            location /${SYSTEM_NAME}/ {
-                                try_files \$uri \$uri/ /${SYSTEM_NAME}/index.html;
+                            location /\${SYSTEM_NAME}/ {
+                            try_files \$uri \$uri/ /\${SYSTEM_NAME}/index.html;
                             }
 
-                            location ~* ^/${SYSTEM_NAME}/.*[.](?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)\$ {
-                                try_files \$uri =404;
-                                expires 7d;
-                                add_header Cache-Control "public, max-age=604800";
+                            location ~* ^/\${SYSTEM_NAME}/.*[.](?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)\$ {
+                            try_files \$uri =404;
+                            expires 7d;
+                            add_header Cache-Control "public, max-age=604800";
                             }
 
                             location = / {
-                                return 302 /${SYSTEM_NAME}/;
+                            return 302 /\${SYSTEM_NAME}/;
                             }
 
-                            access_log /var/log/nginx/${SYSTEM_NAME}_access.log;
-                            error_log  /var/log/nginx/${SYSTEM_NAME}_error.log;
+                            access_log /var/log/nginx/\${SYSTEM_NAME}_access.log;
+                            error_log  /var/log/nginx/\${SYSTEM_NAME}_error.log;
                         }
                         CONF
                         sudo ln -sf \\\$CONF_FILE \\\$ENABLED_FILE
