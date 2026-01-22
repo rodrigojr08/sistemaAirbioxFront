@@ -39,6 +39,9 @@ import {
   IonCardSubtitle,
   IonSelect,
   IonSelectOption,
+  IonModal, 
+  IonDatetimeButton, 
+  IonDatetime,
 } from '@ionic/angular/standalone';
 
 export const SHARED_IMPORTS = [
@@ -66,6 +69,9 @@ export const SHARED_IMPORTS = [
   IonMenuToggle,
   IonRouterOutlet,
   IonText,
+  IonModal, 
+  IonDatetimeButton, 
+  IonDatetime,
 
   // Grid
   IonGrid,

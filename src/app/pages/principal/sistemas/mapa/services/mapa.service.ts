@@ -10,7 +10,45 @@ export class MapaService {
 
   constructor(private http: HttpClient) {}
 
-  buscarHorasFuncionarioGeral(){
+  buscarGases(){
     return this.http.get(`${this.apiUrl}/mapa/gases`);
   }  
+  inserirGas(dados: any){
+    return this.http.post(`${this.apiUrl}/mapa/inserir-gas`, dados);
+  }
+
+  salvarNovoMapa(dados: any){
+    return this.http.post(`${this.apiUrl}/mapa/inserir-mapa`, dados);
+  }
+
+  buscarMapas(){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas`);
+  }
+
+  buscarMapasFinalizados(){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-finalizados`);
+  }
+
+    buscarMapasFinalizadosComFiltro(data: any, cidade: any){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-finalizados-filtro?data=${data}&cidade=${cidade}`);
+  }
+
+  buscarMapasComFiltro(data: any, cidade: any){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-filtro?data=${data}&cidade=${cidade}`);
+  }
+
+  finalizarMapa(id: number){
+    return this.http.put(`${this.apiUrl}/mapa/finalizar-mapa`, {id});
+  }
+
+  buscarMapa(id_mapa: any){
+      return this.http.get(`${this.apiUrl}/mapa/buscar-mapa/${id_mapa}`);
+  }
+
+  atualizarMapa(id: number, dados: any) {
+  return this.http.put(
+    `${this.apiUrl}/mapa/atualizar-mapa/${id}`,
+    dados
+  );
+}
 }

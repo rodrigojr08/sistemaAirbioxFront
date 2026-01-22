@@ -1,5 +1,5 @@
 import { Component, OnInit } from "@angular/core";
-import { ActivatedRoute } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { IonHeader } from "@ionic/angular/standalone";
 import { LoadingService } from "src/app/services/loading.service";
 import { SistemasService } from "src/app/services/sistemas.service";
@@ -13,9 +13,14 @@ import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
   standalone: true,
 })
 export class MapaPage implements OnInit {
-    sistemas: any[] = [];
+  sistemas: any[] = [];
   idSistema!: any;
-  constructor(private sistemasService: SistemasService, private route: ActivatedRoute, private loading: LoadingService) {}
+  constructor(
+    private sistemasService: SistemasService,
+    private route: ActivatedRoute,
+    private loading: LoadingService,
+
+  ) {}
 
   ngOnInit() {
     this.idSistema = this.route.snapshot.queryParamMap.get("id");

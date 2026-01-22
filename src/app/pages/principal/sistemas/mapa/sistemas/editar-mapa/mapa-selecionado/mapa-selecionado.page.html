@@ -1,0 +1,103 @@
+<form [formGroup]="form">
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <!-- DATA -->
+      <ion-col size="12" size-md="6">
+        <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
+        <ion-item class="item-data">
+
+          <ion-datetime-button datetime="dtMapa"></ion-datetime-button>
+        </ion-item>
+
+        <ion-modal keep-contents-mounted="true">
+          <ng-template>
+            <ion-datetime id="dtMapa" presentation="date" locale="pt-BR" showDefaultButtons="true" cancelText="Cancelar"
+              doneText="Selecionar" (ionChange)="setData($event)" [value]="form.get('data')?.value">
+            </ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-col>
+
+      <!-- CIDADE -->
+      <ion-col size="12" size-md="6">
+        <ion-label class="labels" position="stacked">Cidade</ion-label>
+        <ion-item>
+          <ion-input type="text" formControlName="cidade"></ion-input>
+          <ion-text color="danger" *ngIf="form.get('cidade')?.touched && form.get('cidade')?.invalid">
+            Cidade é obrigatória.
+          </ion-text>
+        </ion-item>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+
+  <!-- Tabela com rolagem horizontal quando precisar (mesma largura) -->
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="12">
+
+        <div class="table-scroll">
+          <ion-grid class="table-minw">
+
+            <!-- Cabeçalho -->
+            <ion-row class="ion-padding-vertical" style="border-bottom: 1px solid var(--ion-color-step-200);">
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
+            </ion-row>
+            @for (item of gases; track item.id){
+            <ion-row class="ion-align-items-center ion-padding-vertical"
+              style="border-bottom: 1px solid var(--ion-color-step-150);">
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
+              <ion-col size="3" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text>{{item.unidade_medida}}</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text>{{item.tipo_cilindro}}</ion-text> </ion-col>
+              <ion-col size="2" class="col-center">
+                <div class="qty-wrap">
+                  <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0" (click)="dec(item)">
+                    -
+                  </ion-button>
+
+                  <ion-input class="qty-input" type="number" inputmode="numeric" [value]="item.quantidade" readonly>
+                  </ion-input>
+
+                  <ion-button fill="clear" size="small" (click)="inc(item)">
+                    +
+                  </ion-button>
+                </div>
+              </ion-col>
+            </ion-row>
+            }
+          </ion-grid>
+        </div>
+
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+  <!-- Botão (mesma largura) -->
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="2">
+        <ion-button expand="block" color="danger" (click)="cancelarEdicao()">
+          Cancelar
+        </ion-button>
+      </ion-col>
+      <ion-col size="2">
+        <ion-button expand="block" color="primary" (click)="salvarEdicao()">
+          Salvar Edição
+        </ion-button>
+      </ion-col>
+      <ion-col size="8" style="text-align: end;">
+        <ion-button color="warning" (click)="confirmaAcao(id_mapa)">
+          Finalizar
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</form>

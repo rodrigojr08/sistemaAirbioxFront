@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Adicionar</ion-title>
+
+    <!-- Botão X -->
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="fechar()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form">
+    <ion-item>
+      <ion-label position="stacked">Tipo</ion-label>
+      <ion-input formControlName="tipo"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tamanho</ion-label>
+      <ion-input formControlName="tamanho"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Unidade de Medida</ion-label>
+      <ion-select formControlName="unidade_medida" placeholder="Selecione">
+        @for(item of unidadeMedida; track item.id){
+        <ion-select-option [value]="item.descricao">{{item.descricao}}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+
+    <ion-item>
+      <ion-label position="stacked">Tipo do Cilindro</ion-label>
+      <ion-select formControlName="tipo_cilindro" placeholder="Selecione">
+        @for(item of tipoCilindro; track item.id){
+        <ion-select-option [value]="item.descricao">{{item.descricao}}</ion-select-option>
+        }
+      </ion-select>
+    </ion-item>
+  </form>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="medium" (click)="fechar()">Cancelar</ion-button>
+    </ion-buttons>
+
+    <ion-buttons slot="end">
+      <ion-button color="primary" (click)="salvar()">Salvar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

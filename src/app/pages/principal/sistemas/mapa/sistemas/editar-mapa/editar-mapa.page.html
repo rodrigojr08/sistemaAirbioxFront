@@ -1,13 +1,78 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>editar-mapa</ion-title>
+@if(id_mapa == null || id_mapa == '' || id_mapa == undefined){
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-title>
+      <div class="titulo-principal">Editor de Mapas</div>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">editar-mapa</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <form [formGroup]="formData">
+    <ion-grid fixed>
+      <ion-col size="12" size-md="12">
+        <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
+        <ion-item class="item-data">
+
+          <ion-datetime-button datetime="dtMapa"></ion-datetime-button>
+        </ion-item>
+
+        <ion-modal keep-contents-mounted="true">
+          <ng-template>
+            <ion-datetime id="dtMapa" presentation="date" locale="pt-BR" showDefaultButtons="true" cancelText="Cancelar"
+              doneText="Selecionar" (ionChange)="setData($event)" [value]="formData.get('data')?.value">
+            </ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-label class="labels" position="stacked">Cidade</ion-label>
+        <ion-item>
+          <ion-input type="text" formControlName="cidade"></ion-input>
+        </ion-item>
+      </ion-col>
+
+      <ion-col size="12" size-md="12">
+        <ion-button expand="block" color="primary" (click)="filtrarMapas()">Filtrar</ion-button>
+      </ion-col>
+      @if(botaoLimparFiltro){
+      <ion-col size="12" size-md="12">
+        <ion-button expand="block" color="danger" (click)="limparFiltro()">Limpar Filtro</ion-button>
+      </ion-col>
+      }
+    </ion-grid>
+
+  </form>
+  <ion-grid fixed>
+    <ion-row class="ion-justify-content-start ion-align-items-start">
+      @for (mapa of mapas; track mapa.id) {
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card button color="success" (click)="selecionarMapa(mapa.id)">
+          <ion-card-header>
+            <ion-card-title class="title-card">{{ mapa.cidade }}</ion-card-title>
+          </ion-card-header>
+          <ion-card-content class="content-card">
+            <h5 style="font-weight:bold;">Data para Entrega</h5>
+            <p>{{ mapa.data | date:'dd/MM/yyyy' }}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
 </ion-content>
+}
+@if(id_mapa != null && id_mapa != undefined && id_mapa != ''){
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>
+      <div class="titulo-principal">Mapa Selecionado</div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content class="ion-padding">
+  <app-mapa-selecionado [id_mapa]="id_mapa" (cancela_edicao)="cancelaEdicao($event)"></app-mapa-selecionado>
+</ion-content>
+
+}
