@@ -81,7 +81,7 @@ pipeline {
                                 try_files \$uri \$uri/ /${SYSTEM_NAME}/index.html;
                             }
 
-                            location ~* ^/${SYSTEM_NAME}/.*[.](?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)$ {
+                            location ~* ^/${SYSTEM_NAME}/.*[.](?:ico|css|js|gif|jpe?g|png|svg|webp|woff2?|ttf|map)\$ {
                                 try_files \$uri =404;
                                 expires 7d;
                                 add_header Cache-Control "public, max-age=604800";
