@@ -9,7 +9,7 @@ import { MapaSelecionadoPage } from "./mapa-selecionado/mapa-selecionado.page";
   selector: "app-editar-mapa",
   templateUrl: "./editar-mapa.page.html",
   styleUrls: ["./editar-mapa.page.scss"],
-  imports: [SHARED_IMPORTS, DatePipe, MapaSelecionadoPage],
+  imports: [SHARED_IMPORTS, MapaSelecionadoPage],
   standalone: true,
 })
 export class EditarMapaPage implements OnInit {

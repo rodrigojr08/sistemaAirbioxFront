@@ -37,19 +37,21 @@ export class MapaSelecionadoPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [null, Validators.required],
       cidade: [null, Validators.required],
+      motorista: [null,],
+      placa: [null,],
       dados: [[]],
     });
   }
 
   buscarMapa() {
-    debugger;
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
-        debugger;
         this.mapa = res;
         this.gases = this.mapa.dados;
         this.form.controls["data"].setValue(this.mapa.data);
         this.form.controls["cidade"].setValue(this.mapa.cidade);
+        this.form.controls["motorista"].setValue(this.mapa.motorista);
+        this.form.controls["placa"].setValue(this.mapa.placa);
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");

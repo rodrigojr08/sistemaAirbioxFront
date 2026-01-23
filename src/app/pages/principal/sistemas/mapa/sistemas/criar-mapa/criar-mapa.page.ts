@@ -44,6 +44,8 @@ export class CriarMapaPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [this.dateNow, Validators.required],
       cidade: ["", Validators.required],
+      placa: ["",],
+      motorista: ["",],
       dados: [[]],
     });
   }
@@ -66,9 +68,11 @@ export class CriarMapaPage implements OnInit {
       this.gases = this.gases.map((g) => ({
         ...g,
         quantidade: g.quantidade ?? 0,
+        observacao: g.observacao ?? "",
       }));
     });
   }
+
 
   setData(data: any) {
     debugger;
