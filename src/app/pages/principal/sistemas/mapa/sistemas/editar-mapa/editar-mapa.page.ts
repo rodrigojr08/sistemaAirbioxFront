@@ -26,6 +26,9 @@ import { MapaSelecionadoPage } from "./mapa-selecionado/mapa-selecionado.page";
   styleUrls: ["./editar-mapa.page.scss"],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
   imports: [SHARED_IMPORTS, MapaSelecionadoPage],
   standalone: true,
 })

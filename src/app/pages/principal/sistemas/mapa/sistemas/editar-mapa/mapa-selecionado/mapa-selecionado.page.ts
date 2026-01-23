@@ -52,6 +52,7 @@ export class MapaSelecionadoPage implements OnInit {
       data: [null, Validators.required],
       cidade: [null, Validators.required],
 <<<<<<< HEAD
+<<<<<<< HEAD
       placa: [null],
       motorista: [null],
       dados: [[]],
@@ -71,6 +72,10 @@ export class MapaSelecionadoPage implements OnInit {
 
   buscarMapa() {
 =======
+=======
+      placa: [null,],
+      motorista: [null,],
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
       dados: [[]],
     });
   }
@@ -114,7 +119,12 @@ export class MapaSelecionadoPage implements OnInit {
         this.gases = this.mapa.dados;
         this.form.controls["data"].setValue(this.mapa.data);
         this.form.controls["cidade"].setValue(this.mapa.cidade);
+<<<<<<< HEAD
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+        this.form.controls["placa"].setValue(this.mapa.placa);
+        this.form.controls["motorista"].setValue(this.mapa.motorista);
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");

@@ -38,15 +38,21 @@ export class MapaSelecionadoPage implements OnInit {
       data: [null, Validators.required],
       cidade: [null, Validators.required],
 <<<<<<< HEAD
+<<<<<<< HEAD
       motorista: [null],
       placa: [null],
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+      motorista: [null,],
+      placa: [null,],
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
       dados: [[]],
     });
   }
 
   buscarMapa() {
+<<<<<<< HEAD
 <<<<<<< HEAD
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
@@ -58,14 +64,20 @@ export class MapaSelecionadoPage implements OnInit {
         this.form.controls["placa"].setValue(this.mapa.placa);
 =======
     debugger;
+=======
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
-        debugger;
         this.mapa = res;
         this.gases = this.mapa.dados;
         this.form.controls["data"].setValue(this.mapa.data);
         this.form.controls["cidade"].setValue(this.mapa.cidade);
+<<<<<<< HEAD
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+        this.form.controls["motorista"].setValue(this.mapa.motorista);
+        this.form.controls["placa"].setValue(this.mapa.placa);
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");

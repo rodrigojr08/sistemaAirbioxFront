@@ -166,18 +166,26 @@ export class CriarMapaPage implements OnInit {
         ...g,
         quantidade: g.quantidade ?? 0,
 <<<<<<< HEAD
+<<<<<<< HEAD
         observacao: g.observacao ?? "",
 =======
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+        observacao: g.observacao ?? "",
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
       }));
     });
   }
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+
+>>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
   setData(data: any) {
     debugger;
     const iso = data.detail.value as string;
