@@ -43,21 +43,17 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
   inc(item: any) {
-    debugger;
     item.quantidade = (item.quantidade ?? 0) + 1;
   }
 
   dec(item: any) {
-    debugger;
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
   }
 
   buscarMapa() {
-    debugger;
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
-        debugger;
         this.mapa = res;
         this.gases = this.mapa.dados;
         this.form.controls["data"].setValue(this.mapa.data);
@@ -72,11 +68,9 @@ export class MapaSelecionadoPage implements OnInit {
   }
 
   setData(data: any) {
-    debugger;
     const iso = data.detail.value as string;
     const pgDate = iso?.substring(0, 10);
     this.form.controls["data"].setValue(pgDate);
-    debugger;
   }
 
   salvarEdicao() {
@@ -85,9 +79,9 @@ export class MapaSelecionadoPage implements OnInit {
       data: this.form.value.data,
       cidade: this.form.value.cidade,
       dados: this.form.value.dados,
+      placa: this.form.value.placa,
+      motorista: this.form.value.motorista,
     };
-    debugger;
-
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       alert("Preencha todos os campos obrigatórios.");
