@@ -80,22 +80,22 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
   inc(item: any) {
-    debugger;
     item.quantidade = (item.quantidade ?? 0) + 1;
   }
 
   dec(item: any) {
-    debugger;
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
   }
 
   buscarMapa() {
+<<<<<<< HEAD
     debugger;
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+>>>>>>> b99ce23c (finalização das alterações corrigidas)
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
-        debugger;
         this.mapa = res;
 <<<<<<< HEAD
         if (this.mapa.status?.toLowerCase().includes("finalizado")) {
@@ -144,12 +144,14 @@ export class MapaSelecionadoPage implements OnInit {
     this.form.controls["data"].setValue(pgDate);
 =======
   setData(data: any) {
-    debugger;
     const iso = data.detail.value as string;
     const pgDate = iso?.substring(0, 10);
     this.form.controls["data"].setValue(pgDate);
+<<<<<<< HEAD
     debugger;
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+>>>>>>> b99ce23c (finalização das alterações corrigidas)
   }
 
   salvarEdicao() {
@@ -158,6 +160,7 @@ export class MapaSelecionadoPage implements OnInit {
       data: this.form.value.data,
       cidade: this.form.value.cidade,
       dados: this.form.value.dados,
+<<<<<<< HEAD
 <<<<<<< HEAD
       placa: this.form.value.placa,
       motorista: this.form.value.motorista,
@@ -168,6 +171,11 @@ export class MapaSelecionadoPage implements OnInit {
     debugger;
 
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+      placa: this.form.value.placa,
+      motorista: this.form.value.motorista,
+    };
+>>>>>>> b99ce23c (finalização das alterações corrigidas)
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       alert("Preencha todos os campos obrigatórios.");
