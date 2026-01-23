@@ -21,7 +21,6 @@ export class EditarMapaPage implements OnInit {
   constructor(
     private formBuilder: FormBuilder,
     private service: MapaService,
-
   ) {}
 
   ionViewWillEnter() {
@@ -61,6 +60,9 @@ export class EditarMapaPage implements OnInit {
 
   setData(data: any) {
     const iso = data.detail.value as string;
+
+    console.log("RAW value:", iso);
+    console.log("slice(0,10):", iso?.substring(0, 10));
     const pgDate = iso?.substring(0, 10);
     this.formData.controls["data"].setValue(pgDate);
   }
@@ -83,7 +85,6 @@ export class EditarMapaPage implements OnInit {
       });
   }
 
-
   limparFiltro() {
     this.buscarMapas();
     this.botaoLimparFiltro = false;
@@ -93,7 +94,6 @@ export class EditarMapaPage implements OnInit {
     if (dados) {
       this.id_mapa = null;
       this.limparFiltro();
-      
     }
   }
 }
