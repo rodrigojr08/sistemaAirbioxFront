@@ -405,6 +405,7 @@ export class RelatorioBancoPage implements OnInit {
         };
 
         try {
+          debugger;
           if (campo.id) {
             await firstValueFrom(
               this.service.atualizarHorario({
@@ -413,6 +414,7 @@ export class RelatorioBancoPage implements OnInit {
               })
             );
           } else {
+            debugger;
             const res: any = await firstValueFrom(
               this.service.inserirHorario(payload)
             );
@@ -423,8 +425,9 @@ export class RelatorioBancoPage implements OnInit {
           campo.hora = horaNormalizada;
           campo.horaAnterior = horaNormalizada;
         } catch (err) {
+          debugger;
           console.error("Erro ao salvar horário:", err);
-          alert("Erro ao salvar horário no servidor!");
+        //  alert("Erro ao salvar horário no servidor!");
         }
       }
 
