@@ -37,8 +37,8 @@ export class MapaSelecionadoPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [null, Validators.required],
       cidade: [null, Validators.required],
-      motorista: [null,],
-      placa: [null,],
+      motorista: [null],
+      placa: [null],
       dados: [[]],
     });
   }
@@ -48,7 +48,7 @@ export class MapaSelecionadoPage implements OnInit {
       next: (res: any) => {
         this.mapa = res;
         this.gases = this.mapa.dados;
-        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
         this.form.controls["placa"].setValue(this.mapa.placa);
@@ -57,6 +57,11 @@ export class MapaSelecionadoPage implements OnInit {
         alert(err.error.error || "Erro ao carregar");
       },
     });
+  }
+
+  converterParaISO(dataBR: string): string {
+    const [dia, mes, ano] = dataBR.split("-");
+    return `${ano}-${mes}-${dia}`;
   }
 
   Voltar() {
