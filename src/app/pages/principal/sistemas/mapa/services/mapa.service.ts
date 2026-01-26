@@ -69,6 +69,9 @@ export class MapaService {
   buscarGases(){
     return this.http.get(`${this.apiUrl}/mapa/gases`);
   }  
+  buscarGas(id_gas: any){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-gas/${id_gas}`);
+  }
   inserirGas(dados: any){
     return this.http.post(`${this.apiUrl}/mapa/inserir-gas`, dados);
   }

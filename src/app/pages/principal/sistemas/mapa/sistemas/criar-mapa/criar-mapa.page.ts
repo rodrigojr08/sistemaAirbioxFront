@@ -60,6 +60,7 @@ export class CriarMapaPage implements OnInit {
 <<<<<<< HEAD
   dateNow: any;
   quantidadeTotal: number = 0;
+<<<<<<< HEAD
 
   constructor(
     private service: MapaService,
@@ -78,6 +79,8 @@ export class CriarMapaPage implements OnInit {
 =======
   dateNow: any;
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+>>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
 
   constructor(
     private service: MapaService,
@@ -112,6 +115,7 @@ export class CriarMapaPage implements OnInit {
       motorista: ["",],
       dados: [[]],
       quantidade_total: [0],
+<<<<<<< HEAD
 =======
       data: ["", Validators.required],
 =======
@@ -120,6 +124,8 @@ export class CriarMapaPage implements OnInit {
       cidade: ["", Validators.required],
       dados: [[]],
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+>>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
     });
   }
 
@@ -127,9 +133,13 @@ export class CriarMapaPage implements OnInit {
     debugger;
     item.quantidade = (item.quantidade ?? 0) + 1;
 <<<<<<< HEAD
+<<<<<<< HEAD
     this.calcularQuantidadeTotal();
 =======
 >>>>>>> 28bec912 (primeiro commit do sistema quase finalizado chamado criar mapa)
+=======
+    this.calcularQuantidadeTotal();
+>>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
   }
 
   dec(item: any) {
@@ -137,6 +147,9 @@ export class CriarMapaPage implements OnInit {
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
     this.calcularQuantidadeTotal();
   }
 
