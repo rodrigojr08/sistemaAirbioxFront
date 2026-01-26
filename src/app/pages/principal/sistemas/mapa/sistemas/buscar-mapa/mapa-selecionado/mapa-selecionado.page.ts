@@ -39,6 +39,7 @@ export class MapaSelecionadoPage implements OnInit {
       cidade: [null, Validators.required],
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
       motorista: [null],
       placa: [null],
 =======
@@ -47,6 +48,10 @@ export class MapaSelecionadoPage implements OnInit {
       motorista: [null,],
       placa: [null,],
 >>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
+=======
+      motorista: [null],
+      placa: [null],
+>>>>>>> 71bbff41 (correção de conversao de data do sistema mapa)
       dados: [[]],
     });
   }
@@ -70,7 +75,7 @@ export class MapaSelecionadoPage implements OnInit {
       next: (res: any) => {
         this.mapa = res;
         this.gases = this.mapa.dados;
-        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
         this.form.controls["cidade"].setValue(this.mapa.cidade);
 <<<<<<< HEAD
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
@@ -86,13 +91,19 @@ export class MapaSelecionadoPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 71bbff41 (correção de conversao de data do sistema mapa)
   converterParaISO(dataBR: string): string {
     const [dia, mes, ano] = dataBR.split("-");
     return `${ano}-${mes}-${dia}`;
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+>>>>>>> 71bbff41 (correção de conversao de data do sistema mapa)
   Voltar() {
     this.cancela_edicao.emit(true);
   }
