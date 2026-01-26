@@ -6,7 +6,7 @@
         <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
         <ion-item class="item-data">
 
-          <ion-datetime-button datetime="dtMapa"></ion-datetime-button>
+          <ion-datetime-button datetime="dtMapa" [disabled]="finalizado"></ion-datetime-button>
         </ion-item>
 
         <ion-modal keep-contents-mounted="true">
@@ -22,7 +22,7 @@
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Cidade</ion-label>
         <ion-item>
-          <ion-input type="text" formControlName="cidade"></ion-input>
+          <ion-input type="text" formControlName="cidade" [readonly]="finalizado"></ion-input>
           <ion-text color="danger" *ngIf="form.get('cidade')?.touched && form.get('cidade')?.invalid">
             Cidade é obrigatória.
           </ion-text>
@@ -32,19 +32,19 @@
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Placa</ion-label>
         <ion-item>
-          <ion-input type="text" formControlName="placa"></ion-input>
+          <ion-input type="text" formControlName="placa" [readonly]="finalizado"></ion-input>
         </ion-item>
       </ion-col>
 
       <ion-col size="12" size-md="6">
         <ion-label class="labels" position="stacked">Motorista</ion-label>
         <ion-item>
-          <ion-input type="text" formControlName="motorista"></ion-input>
+          <ion-input type="text" formControlName="motorista" [readonly]="finalizado"></ion-input>
         </ion-item>
       </ion-col>
 
       <ion-col size="12" style="text-align: end;">
-        <ion-button color="warning" (click)="adicionarGas()">
+        <ion-button color="warning" (click)="adicionarGas()" [disabled]="finalizado">
           Adicionar Gás
         </ion-button>
       </ion-col>
@@ -79,14 +79,15 @@
               <ion-col size="2" class="col-center"> <ion-text>{{item.tipo_cilindro}}</ion-text> </ion-col>
               <ion-col size="2" class="col-center">
                 <div class="qty-wrap">
-                  <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0" (click)="dec(item)">
+                  <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0 || finalizado"
+                    (click)="dec(item)">
                     -
                   </ion-button>
 
                   <ion-input class="qty-input" type="number" inputmode="numeric" [value]="item.quantidade" readonly>
                   </ion-input>
 
-                  <ion-button fill="clear" size="small" (click)="inc(item)">
+                  <ion-button fill="clear" size="small" (click)="inc(item)" [disabled]="finalizado">
                     +
                   </ion-button>
                 </div>
@@ -122,13 +123,18 @@
         </ion-button>
       </ion-col>
       <ion-col size="2">
-        <ion-button expand="block" color="primary" (click)="salvarEdicao()">
+        <ion-button expand="block" color="primary" (click)="salvarEdicao()" [disabled]="finalizado">
           Salvar Edição
         </ion-button>
       </ion-col>
-      <ion-col size="8" style="text-align: end;">
-        <ion-button color="warning" (click)="confirmaAcao(id_mapa)">
+      <ion-col size="2">
+        <ion-button expand="block" color="success" (click)="confirmaAcao(id_mapa)" [disabled]="finalizado">
           Finalizar
+        </ion-button>
+      </ion-col>
+      <ion-col size="6" style="text-align: end;">
+        <ion-button color="warning" (click)="concluirMapa(id_mapa)">
+          Concluir
         </ion-button>
       </ion-col>
     </ion-row>

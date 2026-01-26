@@ -46,6 +46,7 @@ export class EditarMapaPage implements OnInit {
   buscarMapas() {
     this.service.buscarMapas().subscribe({
       next: (res: any) => {
+        debugger;
         this.mapas = res;
       },
       error: (err: any) => {

@@ -45,7 +45,7 @@ export class BuscarMapaPage implements OnInit {
   }
 
   buscarMapas() {
-    this.service.buscarMapasFinalizados().subscribe({
+    this.service.buscarMapasConcluidos().subscribe({
       next: (res: any) => {
         this.mapas = res;
       },
@@ -68,7 +68,7 @@ export class BuscarMapaPage implements OnInit {
   filtrarMapas() {
     debugger;
     this.service
-      .buscarMapasFinalizadosComFiltro(
+      .buscarMapasConcluidosComFiltro(
         this.formData.value.data,
         this.formData.value.cidade,
       )

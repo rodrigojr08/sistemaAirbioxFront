@@ -23,6 +23,7 @@ export class MapaSelecionadoPage implements OnInit {
   @Input() id_mapa: any;
   @Output() cancela_edicao = new EventEmitter<boolean>();
   quantidadeTotal: number = 0;
+  finalizado: boolean = true;
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
@@ -60,7 +61,11 @@ export class MapaSelecionadoPage implements OnInit {
   buscarMapa() {
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
+        debugger;
         this.mapa = res;
+        if(this.mapa.status?.toLowerCase().includes('finalizado')){
+          this.finalizado = true;
+        }
         this.gases = this.mapa.dados;
         this.gases.sort((a, b) =>
           a.tipo.localeCompare(b.tipo, "pt-BR", { sensitivity: "base" }),
@@ -146,6 +151,43 @@ export class MapaSelecionadoPage implements OnInit {
       ],
     });
     await alert.present();
+  }
+
+    async confirmaAcaoConcluir(id: any) {
+    const alert = await this.alertCtrl.create({
+      header: "Confirmação",
+      message:
+        "Deseja realmente conluir? Ao finalizar não será possível editar e o motorista não poderá visualizar o mapa novamente",
+      buttons: [
+        {
+          text: "Não",
+          role: "cancel",
+          handler: () => {
+            console.log("Usuário clicou em NÃO");
+          },
+        },
+        {
+          text: "Sim",
+          handler: () => {
+            console.log("Usuário clicou em SIM");
+            this.concluirMapa(id);
+          },
+        },
+      ],
+    });
+    await alert.present();
+  }
+
+  concluirMapa(id: any) {
+    this.service.concluirMapa(id).subscribe({
+      next: (res: any) => {
+        alert("Mapa Concluído com Sucesso!");
+        this.cancelarEdicao();
+      },
+      error: (err) => {
+        console.error(err);
+      },
+    });
   }
 
   finalizarMapa(id: any) {

@@ -28,12 +28,12 @@ export class MapaService {
     return this.http.get(`${this.apiUrl}/mapa/buscar-mapas`);
   }
 
-  buscarMapasFinalizados(){
-    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-finalizados`);
+  buscarMapasConcluidos(){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-concluidos`);
   }
 
-    buscarMapasFinalizadosComFiltro(data: any, cidade: any){
-    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-finalizados-filtro?data=${data}&cidade=${cidade}`);
+    buscarMapasConcluidosComFiltro(data: any, cidade: any){
+    return this.http.get(`${this.apiUrl}/mapa/buscar-mapas-concluidos-filtro?data=${data}&cidade=${cidade}`);
   }
 
   buscarMapasComFiltro(data: any, cidade: any){
@@ -42,6 +42,10 @@ export class MapaService {
 
   finalizarMapa(id: number){
     return this.http.put(`${this.apiUrl}/mapa/finalizar-mapa`, {id});
+  }
+
+  concluirMapa(id: number){
+    return this.http.put(`${this.apiUrl}/mapa/concluir-mapa`, {id});
   }
 
   buscarMapa(id_mapa: any){
