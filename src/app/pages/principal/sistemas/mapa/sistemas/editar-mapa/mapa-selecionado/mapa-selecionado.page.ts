@@ -62,11 +62,17 @@ export class MapaSelecionadoPage implements OnInit {
       next: (res: any) => {
         this.mapa = res;
         this.gases = this.mapa.dados;
+        this.gases.sort((a, b) =>
+          a.tipo.localeCompare(b.tipo, "pt-BR", { sensitivity: "base" }),
+        );
+
         this.form.controls["data"].setValue(this.mapa.data);
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["placa"].setValue(this.mapa.placa);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
-        this.form.controls["quantidade_total"].setValue(this.mapa.quantidade_total);
+        this.form.controls["quantidade_total"].setValue(
+          this.mapa.quantidade_total,
+        );
         this.quantidadeTotal = this.form.value.quantidade_total;
       },
       error: (err: any) => {
