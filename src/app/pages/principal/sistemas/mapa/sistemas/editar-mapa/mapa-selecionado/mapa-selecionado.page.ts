@@ -23,7 +23,7 @@ export class MapaSelecionadoPage implements OnInit {
   @Input() id_mapa: any;
   @Output() cancela_edicao = new EventEmitter<boolean>();
   quantidadeTotal: number = 0;
-  finalizado: boolean = true;
+  finalizado: boolean = false;
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
@@ -65,6 +65,9 @@ export class MapaSelecionadoPage implements OnInit {
         this.mapa = res;
         if(this.mapa.status?.toLowerCase().includes('finalizado')){
           this.finalizado = true;
+        }
+        else{
+          this.finalizado = false;
         }
         this.gases = this.mapa.dados;
         this.gases.sort((a, b) =>
