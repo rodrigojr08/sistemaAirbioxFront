@@ -63,18 +63,16 @@ export class MapaSelecionadoPage implements OnInit {
       next: (res: any) => {
         debugger;
         this.mapa = res;
-        if(this.mapa.status?.toLowerCase().includes('finalizado')){
+        if (this.mapa.status?.toLowerCase().includes("finalizado")) {
           this.finalizado = true;
-        }
-        else{
+        } else {
           this.finalizado = false;
         }
         this.gases = this.mapa.dados;
         this.gases.sort((a, b) =>
           a.tipo.localeCompare(b.tipo, "pt-BR", { sensitivity: "base" }),
         );
-
-        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["placa"].setValue(this.mapa.placa);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
@@ -87,6 +85,11 @@ export class MapaSelecionadoPage implements OnInit {
         alert(err.error.error || "Erro ao carregar");
       },
     });
+  }
+
+  converterParaISO(dataBR: string): string {
+    const [dia, mes, ano] = dataBR.split("-");
+    return `${ano}-${mes}-${dia}`;
   }
 
   setData(data: any) {
@@ -156,7 +159,7 @@ export class MapaSelecionadoPage implements OnInit {
     await alert.present();
   }
 
-    async confirmaAcaoConcluir(id: any) {
+  async confirmaAcaoConcluir(id: any) {
     const alert = await this.alertCtrl.create({
       header: "Confirmação",
       message:
