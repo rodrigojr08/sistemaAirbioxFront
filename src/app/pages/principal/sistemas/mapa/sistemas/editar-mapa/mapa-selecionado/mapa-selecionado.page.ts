@@ -35,6 +35,7 @@ export class MapaSelecionadoPage implements OnInit {
 <<<<<<< HEAD
   quantidadeTotal: number = 0;
 <<<<<<< HEAD
+<<<<<<< HEAD
   finalizado: boolean = false;
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
@@ -44,6 +45,9 @@ export class MapaSelecionadoPage implements OnInit {
 =======
   finalizado: boolean = true;
 >>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
+=======
+  finalizado: boolean = false;
+>>>>>>> 2a44d969 (correção de regra)
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
@@ -133,6 +137,9 @@ export class MapaSelecionadoPage implements OnInit {
         if(this.mapa.status?.toLowerCase().includes('finalizado')){
           this.finalizado = true;
 >>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
+        }
+        else{
+          this.finalizado = false;
         }
         this.gases = this.mapa.dados;
         this.gases.sort((a, b) =>
