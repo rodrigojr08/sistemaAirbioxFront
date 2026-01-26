@@ -67,6 +67,7 @@ export class EditarMapaPage implements OnInit {
     this.service.buscarMapas().subscribe({
       next: (res: any) => {
         debugger;
+<<<<<<< HEAD
         this.mapas = res;
       },
       error: (err: any) => {
@@ -166,6 +167,8 @@ export class EditarMapaPage implements OnInit {
   buscarMapas() {
     this.service.buscarMapas().subscribe({
       next: (res: any) => {
+=======
+>>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
         this.mapas = res;
       },
       error: (err: any) => {

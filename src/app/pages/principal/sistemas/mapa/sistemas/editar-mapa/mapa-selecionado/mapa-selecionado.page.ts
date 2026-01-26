@@ -34,12 +34,16 @@ export class MapaSelecionadoPage implements OnInit {
 <<<<<<< HEAD
 <<<<<<< HEAD
   quantidadeTotal: number = 0;
+<<<<<<< HEAD
   finalizado: boolean = false;
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
 =======
   quantidadeTotal: number = 0;
 >>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
+=======
+  finalizado: boolean = true;
+>>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
@@ -117,12 +121,18 @@ export class MapaSelecionadoPage implements OnInit {
 >>>>>>> b99ce23c (finalização das alterações corrigidas)
     this.service.buscarMapa(this.id_mapa).subscribe({
       next: (res: any) => {
+        debugger;
         this.mapa = res;
+<<<<<<< HEAD
 <<<<<<< HEAD
         if (this.mapa.status?.toLowerCase().includes("finalizado")) {
           this.finalizado = true;
         } else {
           this.finalizado = false;
+=======
+        if(this.mapa.status?.toLowerCase().includes('finalizado')){
+          this.finalizado = true;
+>>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
         }
         this.gases = this.mapa.dados;
         this.gases.sort((a, b) =>
@@ -266,7 +276,11 @@ export class MapaSelecionadoPage implements OnInit {
   }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
   async confirmaAcaoConcluir(id: any) {
+=======
+    async confirmaAcaoConcluir(id: any) {
+>>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
     const alert = await this.alertCtrl.create({
       header: "Confirmação",
       message:
@@ -303,8 +317,11 @@ export class MapaSelecionadoPage implements OnInit {
     });
   }
 
+<<<<<<< HEAD
 =======
 >>>>>>> 824ba258 (Finalização do sistema Mapa)
+=======
+>>>>>>> f619723b (finalização para visualizar mapas finalizados, e add do botão concluir no sistema de mapa)
   finalizarMapa(id: any) {
     this.service.finalizarMapa(id).subscribe({
       next: (res: any) => {

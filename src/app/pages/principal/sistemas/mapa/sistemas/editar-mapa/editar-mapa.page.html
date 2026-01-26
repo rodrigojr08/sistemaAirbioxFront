@@ -152,18 +152,41 @@
   </form>
   <ion-grid fixed>
     <ion-row class="ion-justify-content-start ion-align-items-start">
+
       @for (mapa of mapas; track mapa.id) {
+
+      @if (mapa.status?.toLowerCase().includes('editavel')) {
       <ion-col size="12" size-md="6" size-lg="3">
-        <ion-card button color="success" (click)="selecionarMapa(mapa.id)">
+        <ion-card button color="warning" (click)="selecionarMapa(mapa.id)">
           <ion-card-header>
-            <ion-card-title class="title-card">{{ mapa.cidade }}</ion-card-title>
+            <ion-card-title class="title-card">
+              {{ mapa.cidade }}
+            </ion-card-title>
           </ion-card-header>
-          <ion-card-content class="content-card">
-            <h5 style="font-weight:bold;">Data para Entrega</h5>
+          <ion-card-content>
+            <p>Editável</p>
+            <h5><b>Data para Entrega</b></h5>
             <p>{{ mapa.data }}</p>
           </ion-card-content>
         </ion-card>
       </ion-col>
+      }
+      @else if (mapa.status?.toLowerCase().includes('finalizado')) {
+      <ion-col size="12" size-md="6" size-lg="3">
+        <ion-card button color="success" (click)="selecionarMapa(mapa.id)">
+          <ion-card-header>
+            <ion-card-title class="title-card">
+              {{ mapa.cidade }}
+            </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Finalizado</p>
+            <h5><b>Data para Entrega</b></h5>
+            <p>{{ mapa.data }}</p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+      }
       }
     </ion-row>
   </ion-grid>
