@@ -3,7 +3,8 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
 import { MapaService } from "../../../services/mapa.service";
 import { Router } from "@angular/router";
-import { AlertController } from "@ionic/angular/standalone";
+import { AlertController, ModalController } from "@ionic/angular/standalone";
+import { AdicionarGasPage } from "../../editar-mapa/mapa-selecionado/adicionar-gas/adicionar-gas.page";
 
 @Component({
   selector: "app-mapa-selecionado",
@@ -21,11 +22,13 @@ export class MapaSelecionadoPage implements OnInit {
   tempData: string | null = null;
   @Input() id_mapa: any;
   @Output() cancela_edicao = new EventEmitter<boolean>();
+  quantidadeTotal: number = 0;
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
     private router: Router,
     private alertCtrl: AlertController,
+    private modalCtrl: ModalController,
   ) {}
 
   ngOnInit() {
@@ -37,18 +40,21 @@ export class MapaSelecionadoPage implements OnInit {
     this.form = this.formBuilder.group({
       data: [null, Validators.required],
       cidade: [null, Validators.required],
-      placa: [null,],
-      motorista: [null,],
+      placa: [null],
+      motorista: [null],
       dados: [[]],
+      quantidade_total: [0],
     });
   }
   inc(item: any) {
     item.quantidade = (item.quantidade ?? 0) + 1;
+    this.calcularQuantidadeTotal();
   }
 
   dec(item: any) {
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
+    this.calcularQuantidadeTotal();
   }
 
   buscarMapa() {
@@ -60,6 +66,8 @@ export class MapaSelecionadoPage implements OnInit {
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["placa"].setValue(this.mapa.placa);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
+        this.form.controls["quantidade_total"].setValue(this.mapa.quantidade_total);
+        this.quantidadeTotal = this.form.value.quantidade_total;
       },
       error: (err: any) => {
         alert(err.error.error || "Erro ao carregar");
@@ -81,6 +89,7 @@ export class MapaSelecionadoPage implements OnInit {
       dados: this.form.value.dados,
       placa: this.form.value.placa,
       motorista: this.form.value.motorista,
+      quantidade_total: this.form.value.quantidade_total,
     };
     this.form.markAllAsTouched();
     if (this.form.invalid) {
@@ -149,4 +158,25 @@ export class MapaSelecionadoPage implements OnInit {
     this.cancela_edicao.emit(true);
   }
 
+  calcularQuantidadeTotal() {
+    this.quantidadeTotal = this.gases.reduce((total, gas) => {
+      return total + (gas.quantidade ?? 0);
+    }, 0);
+    this.form.controls["quantidade_total"].setValue(this.quantidadeTotal);
+  }
+
+  async adicionarGas() {
+    const modal = await this.modalCtrl.create({
+      component: AdicionarGasPage,
+      backdropDismiss: false, // não fecha clicando fora
+    });
+
+    await modal.present();
+
+    const { data, role } = await modal.onWillDismiss();
+
+    if (role === "confirm") {
+      this.buscarMapa();
+    }
+  }
 }

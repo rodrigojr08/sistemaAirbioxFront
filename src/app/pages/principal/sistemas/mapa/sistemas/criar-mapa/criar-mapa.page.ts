@@ -21,6 +21,7 @@ export class CriarMapaPage implements OnInit {
   dtOpen = false;
   tempData: string | null = null;
   dateNow: any;
+  quantidadeTotal: number = 0;
 
   constructor(
     private service: MapaService,
@@ -47,18 +48,28 @@ export class CriarMapaPage implements OnInit {
       placa: ["",],
       motorista: ["",],
       dados: [[]],
+      quantidade_total: [0],
     });
   }
 
   inc(item: any) {
     debugger;
     item.quantidade = (item.quantidade ?? 0) + 1;
+    this.calcularQuantidadeTotal();
   }
 
   dec(item: any) {
     debugger;
     const atual = item.quantidade ?? 0;
     item.quantidade = Math.max(0, atual - 1);
+    this.calcularQuantidadeTotal();
+  }
+
+  calcularQuantidadeTotal() {
+    this.quantidadeTotal = this.gases.reduce((total, gas) => {
+      return total + (gas.quantidade ?? 0);
+    }, 0);
+    this.form.controls["quantidade_total"].setValue(this.quantidadeTotal);
   }
 
   buscarGases() {
