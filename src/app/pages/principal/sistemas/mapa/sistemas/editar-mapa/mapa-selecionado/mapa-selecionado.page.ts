@@ -128,6 +128,7 @@ export class MapaSelecionadoPage implements OnInit {
         this.gases.sort((a, b) =>
           a.tipo.localeCompare(b.tipo, "pt-BR", { sensitivity: "base" }),
         );
+<<<<<<< HEAD
         this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["placa"].setValue(this.mapa.placa);
@@ -149,6 +150,16 @@ export class MapaSelecionadoPage implements OnInit {
 >>>>>>> 98c0d2a2 (finalização oe add campos placa, motorista e campo observação)
 =======
         this.form.controls["quantidade_total"].setValue(this.mapa.quantidade_total);
+=======
+
+        this.form.controls["data"].setValue(this.mapa.data);
+        this.form.controls["cidade"].setValue(this.mapa.cidade);
+        this.form.controls["placa"].setValue(this.mapa.placa);
+        this.form.controls["motorista"].setValue(this.mapa.motorista);
+        this.form.controls["quantidade_total"].setValue(
+          this.mapa.quantidade_total,
+        );
+>>>>>>> eff6ca82 (alteração do favicon e alteração nome do sistema)
         this.quantidadeTotal = this.form.value.quantidade_total;
 >>>>>>> f8460890 (finalização das inclusões da função de somar quantidade total e correção da inclusao de novos gases no sistema mapa)
       },
