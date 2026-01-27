@@ -152,6 +152,42 @@ export const routes: Routes = [
         data: { title: "Buscar Mapa" },
         canMatch: [authGuard],
       },
+      {
+        path: "sistema/tabuleiro",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/tabuleiro/tabuleiro.page").then(
+            (m) => m.TabuleiroPage,
+          ),
+        data: { title: "Gerenciar Tabuleiro" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/tabuleiro/criar",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/tabuleiro/sistemas/criar-tabuleiro/criar-tabuleiro.page").then(
+            (m) => m.CriarTabuleiroPage,
+          ),
+        data: { title: "Criar Tabuleiro" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/tabuleiro/editar",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/tabuleiro/sistemas/editar-tabuleiro/editar-tabuleiro.page").then(
+            (m) => m.EditarTabuleiroPage,
+          ),
+        data: { title: "Editar Tabuleiro" },
+        canMatch: [authGuard],
+      },
+      {
+        path: "sistema/tabuleiro/buscar",
+        loadComponent: () =>
+          import("./pages/principal/sistemas/tabuleiro/sistemas/buscar-tabuleiro/buscar-tabuleiro.page").then(
+            (m) => m.BuscarTabuleiroPage,
+          ),
+        data: { title: "Buscar Tabuleiro" },
+        canMatch: [authGuard],
+      },
       { path: "", redirectTo: "dashboard", pathMatch: "full" },
     ],
   },
