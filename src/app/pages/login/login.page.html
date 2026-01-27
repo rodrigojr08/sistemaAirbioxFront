@@ -5,7 +5,7 @@
 </ion-header>
 
 <ion-content>
-  <form [formGroup]="form">
+  <form [formGroup]="form" (ngSubmit)="login()">
     <ion-item>
       <ion-label class="labels" position="stacked">Nome de Usuário</ion-label>
       <ion-input type="text" formControlName="username"></ion-input>
@@ -16,7 +16,7 @@
       <ion-input type="password" formControlName="password"></ion-input>
     </ion-item>
 
-    <ion-button expand="block" (click)="login()" [disabled]="form.invalid">
+    <ion-button expand="block" type="submit" [disabled]="form.invalid">
       Login
     </ion-button>
   </form>
