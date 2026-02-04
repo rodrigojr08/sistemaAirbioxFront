@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://api.airbiox.com'
+  apiUrl: 'http://localhost:3000'
 };
