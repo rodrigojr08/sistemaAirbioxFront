@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Remover Horário</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="fechar()">Fechar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list *ngIf="registros.length > 0; else vazio">
+    <ion-item *ngFor="let r of registros">
+      <ion-label>
+        <h3>{{ r.data }} - {{ r.hora }}</h3>
+        <p>{{ r.nome }} - {{ r.departamento }} - {{ r.maquina }}</p>
+      </ion-label>
+      <ion-button color="danger" slot="end" (click)="remover(r)">
+        Remover
+      </ion-button>
+    </ion-item>
+  </ion-list>
+
+  <ng-template #vazio>
+    <ion-text color="medium" class="ion-text-center">
+      Nenhum registro encontrado
+    </ion-text>
+  </ng-template>
+</ion-content>

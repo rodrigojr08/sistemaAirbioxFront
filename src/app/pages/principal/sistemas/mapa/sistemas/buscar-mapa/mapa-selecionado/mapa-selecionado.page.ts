@@ -1,0 +1,70 @@
+import { Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { AlertController, IonHeader } from "@ionic/angular/standalone";
+import { SHARED_IMPORTS } from "src/app/shared/shared-imports";
+import { MapaService } from "../../../services/mapa.service";
+import { Router } from "@angular/router";
+import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+
+@Component({
+  selector: "app-mapa-selecionado-do-buscar",
+  templateUrl: "./mapa-selecionado.page.html",
+  styleUrls: ["./mapa-selecionado.page.scss"],
+  imports: [SHARED_IMPORTS],
+  standalone: true,
+})
+export class MapaSelecionadoPage implements OnInit {
+  dataMapa?: string;
+  gases: Gas[] = [];
+  form!: FormGroup;
+  mapa: any;
+  dtOpen = false;
+  tempData: string | null = null;
+  @Input() id_mapa: any;
+  @Output() cancela_edicao = new EventEmitter<boolean>();
+  constructor(
+    private service: MapaService,
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private alertCtrl: AlertController,
+  ) {}
+
+  ngOnInit() {
+    this.criarForm();
+    this.buscarMapa();
+  }
+
+  criarForm() {
+    this.form = this.formBuilder.group({
+      data: [null, Validators.required],
+      cidade: [null, Validators.required],
+      motorista: [null],
+      placa: [null],
+      dados: [[]],
+    });
+  }
+
+  buscarMapa() {
+    this.service.buscarMapa(this.id_mapa).subscribe({
+      next: (res: any) => {
+        this.mapa = res;
+        this.gases = this.mapa.dados;
+        this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
+        this.form.controls["cidade"].setValue(this.mapa.cidade);
+        this.form.controls["motorista"].setValue(this.mapa.motorista);
+        this.form.controls["placa"].setValue(this.mapa.placa);
+      },
+      error: (err: any) => {
+        alert(err.error.error || "Erro ao carregar");
+      },
+    });
+  }
+
+  converterParaISO(dataBR: string): string {
+    const [dia, mes, ano] = dataBR.split("-");
+    return `${ano}-${mes}-${dia}`;
+  }
+
+  Voltar() {
+    this.cancela_edicao.emit(true);
+  }
+}

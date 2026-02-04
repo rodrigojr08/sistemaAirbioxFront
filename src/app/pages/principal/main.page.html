@@ -1,0 +1,58 @@
+<!-- MENU LATERAL -->
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title >
+        <img src="assets/logo_airbiox.png" alt="Logo" style="height: 32px;" />
+      </ion-title>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content class="ion-padding">
+    <ion-list>
+      <ion-item routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        [disabled]="isActive('/dashboard')">
+        Dashboard
+      </ion-item>
+
+      <ion-item routerLink="/sistemas/register" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        [disabled]="isActive('/sistemas/register')">
+        Criar Usuário
+      </ion-item>
+
+      <ion-item routerLink="/sistemas/gestao-horaria" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        [disabled]="isActive('/sistemas/gestao-horaria')">
+        Gestão Horária
+      </ion-item>
+
+    </ion-list>
+  </ion-content>
+  <ion-footer>
+    <ion-toolbar>
+      <ion-buttons slot="end"><ion-button (click)="logout()">SAIR</ion-button></ion-buttons>
+    </ion-toolbar>
+  </ion-footer>
+</ion-menu>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      @if (!isDashboard) {
+      <ion-button (click)="voltar()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+      }
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <img src="assets/logo_airbiox.png" alt="Logo" style="height: 32px; vertical-align: middle; margin-right: 8px;" [routerLink]="['/dashboard']"/>
+
+    </ion-title>
+
+    <ion-buttons slot="end"><ion-button (click)="logout()">SAIR</ion-button></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content id="main-content" class="ion-padding">
+  <ion-router-outlet></ion-router-outlet>
+</ion-content>

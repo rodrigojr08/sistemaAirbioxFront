@@ -1,0 +1,23 @@
+.titulo-principal{
+    text-align: center;
+}
+
+.item-data {
+  --background: transparent;
+  --border-color: transparent;
+  --highlight-height: 0;
+}
+
+.title-card {
+    text-align: center;
+    font-weight: bold;
+}
+.subtitle-card{
+    text-align: center;
+}
+.content-card{
+    text-align: center;
+}
+ion-card {
+  cursor: pointer;
+}

@@ -1,0 +1,188 @@
+ion-content {
+  --background: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 16px;
+}
+
+/* ======== Cards ======== */
+.card-container,
+.card-funcionario,
+.card-resumo {
+  background: #1e1e1e;
+  border-radius: 16px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+  color: #e0e0e0;
+  padding: 24px;
+  transition: transform 0.2s ease;
+}
+
+.card-container:hover {
+  transform: translateY(-4px);
+}
+
+/* ======== Layout dos dois cards ======== */
+ion-grid {
+  width: 100%;
+}
+
+ion-row.cards-horizontal {
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 20px;
+}
+
+ion-col {
+  flex: 1;
+  max-width: 50%;
+}
+
+.linha-total {
+  margin: 6px 0;
+}
+
+ion-badge {
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* ======== Tabela com Scroll ======== */
+.tabela-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+}
+
+/* Larguras fixas controladas por variáveis */
+:root {
+  --w-dia: 140px;
+  --w-hora: 110px;
+  --w-total: 120px;
+  --w-banco: 120px;
+  --w-tipo: 120px;
+  --w-situacao: 120px;
+  --w-obs: 260px;
+}
+
+.tabela-container ion-grid {
+  display: inline-block !important;
+  width: calc(var(--w-dia) + 4 * var(--w-hora) + var(--w-total) + var(--w-banco) + var(--w-tipo) + var(--w-situacao) + var(--w-obs));
+  min-width: 1850px;
+}
+
+.tabela-container ion-row {
+  flex-wrap: nowrap !important;
+}
+
+.tabela-container ion-col {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.col-dia {
+  flex: 0 0 var(--w-dia) !important;
+  max-width: var(--w-dia);
+}
+
+.col-hora {
+  flex: 0 0 var(--w-hora) !important;
+  max-width: var(--w-hora);
+}
+
+.col-total {
+  flex: 0 0 var(--w-total) !important;
+  max-width: var(--w-total);
+}
+
+.col-banco {
+  flex: 0 0 var(--w-banco) !important;
+  max-width: var(--w-banco);
+}
+
+.col-tipo {
+  flex: 0 0 var(--w-tipo) !important;
+  max-width: var(--w-tipo);
+}
+
+.col-situacao {
+  flex: 0 0 var(--w-situacao) !important;
+  max-width: var(--w-situacao);
+}
+
+.col-obs {
+  flex: 0 0 var(--w-obs) !important;
+  max-width: var(--w-obs);
+}
+
+.tabela-container ion-input {
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Barra de rolagem personalizada */
+.tabela-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tabela-container::-webkit-scrollbar-thumb {
+  background: #3ea6ff;
+  border-radius: 4px;
+}
+
+.tabela-container::-webkit-scrollbar-track {
+  background: #1e1e1e;
+}
+
+/* ======== Responsividade ======== */
+@media (max-width: 1366px) {
+  .tabela-container ion-grid {
+    min-width: 1050px;
+  }
+}
+
+@media (max-width: 992px) {
+  ion-col {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+  }
+
+  ion-row.cards-horizontal {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-funcionario,
+  .card-resumo {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .tabela-container ion-grid {
+    min-width: 900px;
+  }
+}
+
+/* Corrige altura e alinhamento vertical dos ion-input */
+.tabela-container ion-input {
+  --padding-top: 0 !important;
+  --padding-bottom: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex;
+  align-items: center; /* centraliza verticalmente o texto dentro do input */
+  justify-content: center;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Garante que as colunas com input fiquem alinhadas com as que não têm */
+.tabela-container ion-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
