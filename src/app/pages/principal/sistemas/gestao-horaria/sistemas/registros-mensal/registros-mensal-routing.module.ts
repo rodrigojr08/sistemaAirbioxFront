@@ -7,14 +7,6 @@ const routes: Routes = [
   {
     path: '',
     component: RegistrosMensalPage
-  },
-  {
-    path: 'modal-adicionar-horario',
-    loadChildren: () => import('./modal-adicionar-horario/modal-adicionar-horario.page').then( m => m.ModalAdicionarHorarioPage)
-  },
-  {
-    path: 'modal-remover-horario',
-    loadChildren: () => import('./modal-remover-horario/modal-remover-horario.page').then( m => m.ModalRemoverHorarioPage)
   }
 ];
 

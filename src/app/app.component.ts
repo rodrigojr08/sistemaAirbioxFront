@@ -7,6 +7,6 @@ import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
   standalone: true,
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
-  imports: [CommonModule, RouterOutlet, IonApp, IonRouterOutlet],
+  imports: [CommonModule, IonApp, IonRouterOutlet],
 })
 export class AppComponent {}

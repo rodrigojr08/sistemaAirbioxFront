@@ -84,6 +84,15 @@
       }
     </ion-row>
   </ion-grid>
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="4">
+        <ion-button expand="block" class="ion-margin-top" (click)="gerarPdfMapasEmGrade()">
+          Gerar PDF
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 </ion-content>
 }
 @if(id_mapa != null && id_mapa != undefined && id_mapa != ''){

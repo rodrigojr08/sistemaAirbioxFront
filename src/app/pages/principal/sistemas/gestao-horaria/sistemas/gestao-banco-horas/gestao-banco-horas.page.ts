@@ -64,8 +64,8 @@ export class GestaoBancoHorasPage implements OnInit {
     if (!func.cargo || !func.cargo.trim().toLowerCase().includes('vigia')){
     this.funcionario = func;
     this.relatorioAtivo = true;
-    }else
-    {
+    }
+    else{
     this.funcionario = func;
     this.relatorioAtivoVigia = true;
     }

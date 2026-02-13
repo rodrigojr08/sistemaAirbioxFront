@@ -1,0 +1,122 @@
+<ion-content [fullscreen]="true">
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="12">
+        @if(!balcao){
+        <h3 style="text-transform: uppercase; font-weight: bold;">{{dadosTabuleiro?.cidade}}</h3>
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Motorista:
+          </span>{{dadosTabuleiro?.motorista}}</h5>
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Placa:
+          </span>{{dadosTabuleiro?.placa}}
+        </h5>
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Status:
+          </span>{{status}}</h5>
+        @if(dadosTabuleiro.data_saida != null){
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Saída:
+          </span>{{dadosTabuleiro?.data_saida_filtrado}} - {{dadosTabuleiro?.horario_saida}}</h5>
+        }
+        @if(dadosTabuleiro.data_retorno != null){
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Retorno:
+          </span>{{dadosTabuleiro?.data_retorno_filtrado}} - {{dadosTabuleiro?.horario_retorno}}</h5>
+        }
+        @if(dadosTabuleiro.conferente_saida_nome != null){
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Conferente
+            Saída:
+          </span>{{dadosTabuleiro?.conferente_saida_nome}}</h5>
+        }
+        @if(dadosTabuleiro.conferente_retorno_nome != null){
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Conferente
+            Retorno:
+          </span>{{dadosTabuleiro?.conferente_retorno_nome}}</h5>
+        }
+        }
+        @else {
+        <h3 style="text-transform: uppercase; font-weight: bold;">BALCÃO</h3>
+        @if(dadosTabuleiro.conferente_finalizacao_nome != null){
+        <h5 style="text-transform: uppercase;"><span style="text-transform: uppercase; font-weight: bold;">Conferente:
+          </span>{{dadosTabuleiro?.conferente_finalizacao_nome}}</h5>
+        }
+        }
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="12">
+        <div class="table-scroll">
+          <ion-grid class="table-minw">
+            <!-- Cabeçalho -->
+            <ion-row class="table-header ion-padding-vertical">
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text color="medium">Carga</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text color="medium">Venda</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text color="medium">Vazio</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text color="medium">Cheio</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Credito</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Emprestimo</ion-text>
+              </ion-col>
+              <ion-col size="2" class="col-center"> <ion-text color="medium">Retirada</ion-text>
+              </ion-col>
+            </ion-row>
+            @for (item of tabuleiro; track item.id){
+
+            <ion-row class="ion-align-items-center ion-padding-vertical"
+              style="border-bottom: 1px solid rgb(108, 108, 108)">
+              <ion-col size="2" class="col-center"> <ion-text>{{item.tipo}}
+                  {{item.tamanho}}{{item.unidade_medida}}
+                  {{item.tipo_cilindro}}</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text>{{item.quantidade}}</ion-text> </ion-col>
+              <ion-col size="1" class="col-center">
+                <ion-text>{{item.venda}}</ion-text>
+              </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text>{{item.vazio}}</ion-text> </ion-col>
+              <ion-col size="1" class="col-center"> <ion-text>{{item.cheio}}</ion-text> </ion-col>
+              <ion-col size="2" class="col-center"><ion-text>{{item.credito}}</ion-text></ion-col>
+              <ion-col size="2" class="col-center"><ion-text>{{item.emprestimo}}</ion-text></ion-col>
+              <ion-col size="2" class="col-center"><ion-text>{{item.retirada}}</ion-text></ion-col>
+            </ion-row>
+            }
+
+            <ion-row class="ion-align-items-center ion-padding-vertical table-header"
+              style="border-bottom: 1px solid var(--ion-color-step-150);">
+              <ion-col size="2" class="col-center" style="border-right: 1px solid rgb(108, 108, 108)">Total:</ion-col>
+              <ion-col size="1" class="col-center" style="border-right: 1px solid rgb(108, 108, 108)">
+                <ion-text>{{total_carga}}</ion-text> </ion-col>
+              <ion-col size="1" class="col-center" style="border-right: 1px solid rgb(108, 108, 108)">
+                <ion-text>{{total_vendas}}</ion-text> </ion-col>
+              <ion-col size="2" class="col-center" style="border-right: 1px solid rgb(108, 108, 108)">
+                <ion-text>{{total_vazio_cheio}}</ion-text> </ion-col>
+              <ion-col size="6" class="col-center" style="border-right: 1px solid rgb(108, 108, 108)">
+                <ion-text></ion-text> </ion-col>
+            </ion-row>
+          </ion-grid>
+        </div>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      @for(id_venda of id_vendas; track id_venda.id){
+      <ion-col size="12">
+        <ion-text>Id Venda: {{id_venda}}</ion-text>
+      </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row>
+      <ion-col size="4">
+        <ion-button expand="block" class="ion-margin-top" color="warning" (click)="voltarPaginaAnterior()">
+          Voltar
+        </ion-button>
+      </ion-col>
+      <ion-col size="4">
+        <ion-button expand="block" class="ion-margin-top" (click)="gerarPdfTabuleiro()">
+          Gerar PDF (1 folha)
+        </ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

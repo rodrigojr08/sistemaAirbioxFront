@@ -8,10 +8,6 @@ const routes: Routes = [
     path: '',
     component: GestaoBancoHorasPage
   },
-  {
-    path: 'relatorio-banco',
-    loadChildren: () => import('./relatorio-banco/relatorio-banco.page').then( m => m.RelatorioBancoPage)
-  }
 ];
 
 @NgModule({

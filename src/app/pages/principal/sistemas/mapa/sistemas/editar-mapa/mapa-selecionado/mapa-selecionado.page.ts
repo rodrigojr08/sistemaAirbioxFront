@@ -24,6 +24,8 @@ export class MapaSelecionadoPage implements OnInit {
   @Output() cancela_edicao = new EventEmitter<boolean>();
   quantidadeTotal: number = 0;
   finalizado: boolean = false;
+  placa: any;
+  motorista: any;
   constructor(
     private service: MapaService,
     private formBuilder: FormBuilder,
@@ -34,6 +36,8 @@ export class MapaSelecionadoPage implements OnInit {
 
   ngOnInit() {
     this.criarForm();
+    this.buscarMotoristas();
+    this.buscarPlacas();
     this.buscarMapa();
   }
 
@@ -72,7 +76,9 @@ export class MapaSelecionadoPage implements OnInit {
         this.gases.sort((a, b) =>
           a.tipo.localeCompare(b.tipo, "pt-BR", { sensitivity: "base" }),
         );
-        this.form.controls["data"].setValue(this.converterParaISO(this.mapa.data));
+        this.form.controls["data"].setValue(
+          this.converterParaISO(this.mapa.data),
+        );
         this.form.controls["cidade"].setValue(this.mapa.cidade);
         this.form.controls["placa"].setValue(this.mapa.placa);
         this.form.controls["motorista"].setValue(this.mapa.motorista);
@@ -82,6 +88,42 @@ export class MapaSelecionadoPage implements OnInit {
         this.quantidadeTotal = this.form.value.quantidade_total;
       },
       error: (err: any) => {
+        alert(err.error.error || "Erro ao carregar");
+      },
+    });
+  }
+
+  buscarPlacas() {
+    this.service.buscarPlacas().subscribe({
+      next: (res) => {
+        this.placa = res;
+        this.placa.push({
+          id: 0,
+          placa: "SEM PLACA",
+          marca_veiculo: null,
+          nome_veiculo: null,
+        });
+      },
+      error: (err) => {
+        alert(err.error.error || "Erro ao carregar");
+      },
+    });
+  }
+
+  buscarMotoristas() {
+    this.service.buscarMotoristas().subscribe({
+      next: (res) => {
+        this.motorista = res;
+        this.motorista.push({
+          id: 0,
+          nome: "SEM MOTORISTA",
+          cargo: "",
+          email: "",
+          usuario: "",
+          ativo: true,
+        });
+      },
+      error: (err) => {
         alert(err.error.error || "Erro ao carregar");
       },
     });

@@ -11,7 +11,7 @@
     <ion-grid fixed class="ion-margin-top">
       <ion-row>
         <!-- DATA -->
-        <ion-col size="12" size-md="6">
+        <ion-col size="12" size-md="12">
           <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
           <ion-item class="item-data">
 
@@ -33,59 +33,105 @@
           <ion-label class="labels" position="stacked">Cidade</ion-label>
           <ion-item>
             <ion-input type="text" formControlName="cidade"></ion-input>
-            <ion-text color="danger" *ngIf="form.get('cidade')?.touched && form.get('cidade')?.invalid">
+            @if(form.get('cidade')?.touched && form.get('cidade')?.invalid){
+            <ion-text color="danger">
               Cidade é obrigatória.
             </ion-text>
+            }
           </ion-item>
         </ion-col>
 
         <ion-col size="12" size-md="6">
           <ion-label class="labels" position="stacked">Placa</ion-label>
           <ion-item>
-            <ion-input type="text" formControlName="placa"></ion-input>
+            <ion-select formControlName="placa" placeholder="Selecione" [disabled]="bloquearPlacaMotorista">
+              @for(item of placa; track item.id){
+              <ion-select-option [value]="item.placa">{{item.placa}}</ion-select-option>
+              }
+            </ion-select>
+            @if(form.get('placa')?.touched && form.get('placa')?.invalid){
+            <ion-text color="danger">
+              Placa é obrigatória.
+            </ion-text>
+            }
           </ion-item>
         </ion-col>
 
         <ion-col size="12" size-md="6">
           <ion-label class="labels" position="stacked">Motorista</ion-label>
           <ion-item>
-            <ion-input type="text" formControlName="motorista"></ion-input>
+            <ion-select formControlName="motorista" placeholder="Selecione" [disabled]="bloquearPlacaMotorista">
+              @for(item of motorista; track item.id){
+              <ion-select-option [value]="item.nome">{{item.nome}}</ion-select-option>
+              }
+            </ion-select>
+            @if(form.get('motorista')?.touched && form.get('motorista')?.invalid){
+            <ion-text color="danger">
+              Motorista é obrigatório.
+            </ion-text>
+            }
           </ion-item>
         </ion-col>
 
-        <ion-col size="12" style="text-align: end;">
+        <ion-col size="6" size-md="6">
+          <ion-label class="labels" position="stacked">Venda Balcão</ion-label>
+          <ion-item>
+            <ion-select formControlName="balcao" placeholder="Selecione" (ionChange)="PlacaMotorista()">
+              <ion-select-option [value]="false">Não</ion-select-option>
+              <ion-select-option [value]="true">Sim</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+
+        <ion-col size="6" style="text-align: start;">
           <ion-button color="warning" (click)="adicionarGas()">
             Adicionar Gás
           </ion-button>
         </ion-col>
+        @if(bloquearPlacaMotorista){
+        <ion-col size="6" size-md="6">
+          <ion-label class="labels" position="stacked">Venda/Retorno</ion-label>
+          <ion-item>
+            <ion-select formControlName="venda_retorno" placeholder="Selecione">
+              <ion-select-option [value]="'Venda'">Venda</ion-select-option>
+              <ion-select-option [value]="'Retorno'">Retorno</ion-select-option>
+            </ion-select>
+            @if(form.get('venda_retorno')?.touched && form.get('venda_retorno')?.invalid){
+            <ion-text color="danger">
+              Venda/Retorno é obrigatório.
+            </ion-text>
+            }
+          </ion-item>
+        </ion-col>
+        }
       </ion-row>
     </ion-grid>
+
+
 
 
     <!-- Tabela com rolagem horizontal quando precisar (mesma largura) -->
     <ion-grid fixed class="ion-margin-top">
       <ion-row>
         <ion-col size="12">
-
           <div class="table-scroll">
             <ion-grid class="table-minw">
-
               <!-- Cabeçalho -->
               <ion-row class="ion-padding-vertical" style="border-bottom: 1px solid var(--ion-color-step-200);">
-                <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
-                <ion-col size="1" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
+                <ion-col size="3" class="col-center"> <ion-text color="medium">Tipo</ion-text> </ion-col>
+                <ion-col size="2" class="col-center"> <ion-text color="medium">Tamanho</ion-text> </ion-col>
                 <ion-col size="2" class="col-center"> <ion-text color="medium">Uni. Medida</ion-text> </ion-col>
                 <ion-col size="2" class="col-center"> <ion-text color="medium">Tipo Cilindro</ion-text> </ion-col>
-                <ion-col size="2" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
+                <ion-col size="3" class="col-center"> <ion-text color="medium">Quantidade</ion-text> </ion-col>
               </ion-row>
               @for (item of gases; track item.id){
               <ion-row class="ion-align-items-center ion-padding-vertical"
                 style="border-bottom: 1px solid var(--ion-color-step-150);">
-                <ion-col size="2" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
-                <ion-col size="1" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
+                <ion-col size="3" class="col-center"> <ion-text>{{item.tipo}}</ion-text> </ion-col>
+                <ion-col size="2" class="col-center"> <ion-text>{{item.tamanho}}</ion-text> </ion-col>
                 <ion-col size="2" class="col-center"> <ion-text>{{item.unidade_medida}}</ion-text> </ion-col>
                 <ion-col size="2" class="col-center"> <ion-text>{{item.tipo_cilindro}}</ion-text> </ion-col>
-                <ion-col size="2" class="col-center">
+                <ion-col size="3" class="col-center">
 
                   <div class="qty-wrap">
                     <ion-button fill="clear" size="small" [disabled]="item.quantidade === 0" (click)="dec(item)">
@@ -104,10 +150,8 @@
               }
             </ion-grid>
           </div>
-
         </ion-col>
       </ion-row>
-
     </ion-grid>
 
 
@@ -118,12 +162,12 @@
         </ion-col>
       </ion-row>
     </ion-grid>
-    
+
     <!-- Botão (mesma largura) -->
     <ion-grid fixed class="ion-margin-top">
       <ion-row>
         <ion-col size="2">
-          <ion-button expand="block" color="primary" >
+          <ion-button expand="block" color="primary" (click)="criarTabuleiro()">
             Salvar
           </ion-button>
         </ion-col>

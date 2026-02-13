@@ -25,18 +25,18 @@ export class GeralPage implements OnInit {
   anoSelecionado = new Date().getFullYear();
   linhasMeses: any[] = [];
   meses = [
-    { nome: "Jan", valor: 1 },
-    { nome: "Fev", valor: 2 },
-    { nome: "Mar", valor: 3 },
-    { nome: "Abr", valor: 4 },
-    { nome: "Mai", valor: 5 },
-    { nome: "Jun", valor: 6 },
-    { nome: "Jul", valor: 7 },
-    { nome: "Ago", valor: 8 },
-    { nome: "Set", valor: 9 },
-    { nome: "Out", valor: 10 },
-    { nome: "Nov", valor: 11 },
-    { nome: "Dez", valor: 12 },
+    { nome: "Jan", valor: '01' },
+    { nome: "Fev", valor: '02' },
+    { nome: "Mar", valor: '03' },
+    { nome: "Abr", valor: '04' },
+    { nome: "Mai", valor: '05' },
+    { nome: "Jun", valor: '06' },
+    { nome: "Jul", valor: '07' },
+    { nome: "Ago", valor: '08' },
+    { nome: "Set", valor: '09' },
+    { nome: "Out", valor: '10' },
+    { nome: "Nov", valor: '11' },
+    { nome: "Dez", valor: '12' },
   ];
 
   constructor(private service: BuscarHorasService) {}

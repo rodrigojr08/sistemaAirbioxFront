@@ -29,19 +29,37 @@
         </ion-item>
       </ion-col>
 
-      <ion-col size="12" size-md="6">
-        <ion-label class="labels" position="stacked">Placa</ion-label>
-        <ion-item>
-          <ion-input type="text" formControlName="placa" [readonly]="finalizado"></ion-input>
-        </ion-item>
-      </ion-col>
+        <ion-col size="12" size-md="6">
+          <ion-label class="labels" position="stacked">Placa</ion-label>
+          <ion-item>
+            <ion-select formControlName="placa" placeholder="Selecione">
+              @for(item of placa; track item.id){
+              <ion-select-option [value]="item.placa">{{item.placa}}</ion-select-option>
+              }
+            </ion-select>
+            @if(form.get('placa')?.touched && form.get('placa')?.invalid){
+            <ion-text color="danger">
+              Placa é obrigatória.
+            </ion-text>
+            }
+          </ion-item>
+        </ion-col>
 
-      <ion-col size="12" size-md="6">
-        <ion-label class="labels" position="stacked">Motorista</ion-label>
-        <ion-item>
-          <ion-input type="text" formControlName="motorista" [readonly]="finalizado"></ion-input>
-        </ion-item>
-      </ion-col>
+        <ion-col size="12" size-md="6">
+          <ion-label class="labels" position="stacked">Motorista</ion-label>
+          <ion-item>
+            <ion-select formControlName="motorista" placeholder="Selecione">
+              @for(item of motorista; track item.id){
+              <ion-select-option [value]="item.nome">{{item.nome}}</ion-select-option>
+              }
+            </ion-select>
+            @if(form.get('motorista')?.touched && form.get('motorista')?.invalid){
+            <ion-text color="danger">
+              Motorista é obrigatório.
+            </ion-text>
+            }
+          </ion-item>
+        </ion-col>
 
       <ion-col size="12" style="text-align: end;">
         <ion-button color="warning" (click)="adicionarGas()" [disabled]="finalizado">

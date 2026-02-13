@@ -22,6 +22,8 @@ export class CriarMapaPage implements OnInit {
   tempData: string | null = null;
   dateNow: any;
   quantidadeTotal: number = 0;
+  placa: any;
+  motorista: any;
 
   constructor(
     private service: MapaService,
@@ -31,14 +33,13 @@ export class CriarMapaPage implements OnInit {
   ) {}
 
   ionViewWillEnter() {
-    this.dateNow = new Date().toISOString().split("T")[0];
-    this.buscarGases();
-    this.criarForm();
   }
   ngOnInit() {
     this.dateNow = new Date().toISOString().split("T")[0];
     this.criarForm();
     this.buscarGases();
+    this.buscarMotoristas();
+    this.buscarPlacas();
   }
 
   criarForm() {
@@ -127,6 +128,42 @@ export class CriarMapaPage implements OnInit {
       },
     });
     debugger;
+  }
+
+    buscarPlacas() {
+    this.service.buscarPlacas().subscribe({
+      next: (res) => {
+        this.placa = res;
+        this.placa.push({
+          id: 0,
+          placa: "SEM PLACA",
+          marca_veiculo: null,
+          nome_veiculo: null,
+        });
+      },
+      error: (err) => {
+        alert(err.error.error || "Erro ao carregar");
+      },
+    });
+  }
+
+  buscarMotoristas() {
+    this.service.buscarMotoristas().subscribe({
+      next: (res) => {
+        this.motorista = res;
+        this.motorista.push({
+          id: 0,
+          nome: "SEM MOTORISTA",
+          cargo: "",
+          email: "",
+          usuario: "",
+          ativo: true,
+        });
+      },
+      error: (err) => {
+        alert(err.error.error || "Erro ao carregar");
+      },
+    });
   }
 
   async adicionarGas() {

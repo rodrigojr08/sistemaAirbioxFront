@@ -1,0 +1,58 @@
+.title-card {
+    text-align: center;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+.subtitle-card{
+    text-align: center;
+}
+.content-card{
+    text-align: center;
+}
+ion-card {
+  cursor: pointer;
+}
+h5{
+  text-align: center;
+  text-transform: uppercase;
+}
+p{
+  text-align: center;
+}
+
+.item-data {
+  --background: transparent;
+  --border-color: transparent;
+  --highlight-height: 0;
+}
+.lista-transparente {
+  background: transparent !important;
+  --background: transparent !important;
+}
+h2{
+  color: black;
+}
+.empty-state {
+  width: 100%;
+  margin-top: 60px;
+  text-align: center;
+  color: var(--ion-color-medium);
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  color: var(--ion-color-warning);
+}
+
+.empty-state h3 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+.titulo-principal{
+    text-align: center;
+}

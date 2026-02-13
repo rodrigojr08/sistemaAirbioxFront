@@ -1,13 +1,168 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>buscar-tabuleiro</ion-title>
+@if(!tabuleiroSelecionado){
+<ion-header>
+  <ion-toolbar color="success">
+    <ion-title>
+      <div class="titulo-principal">Buscar Tabuleiro</div>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">buscar-tabuleiro</ion-title>
-    </ion-toolbar>
-  </ion-header>
+
+  <!-- FORM / FILTROS -->
+  <form [formGroup]="form">
+
+    <ion-grid fixed class="ion-margin-top">
+      <ion-row>
+
+        <!-- DATA -->
+        <ion-col size="12" size-md="12">
+          <ion-label class="labels" position="stacked">Data de Entrega</ion-label>
+
+          <ion-item class="item-data">
+            <ion-datetime-button datetime="dtMapa"></ion-datetime-button>
+          </ion-item>
+
+          <ion-modal keep-contents-mounted="true">
+            <ng-template>
+              <ion-datetime id="dtMapa" presentation="date" locale="pt-BR" showDefaultButtons="true"
+                cancelText="Cancelar" doneText="Selecionar" (ionChange)="setData($event)"
+                [value]="form.get('data')?.value">
+              </ion-datetime>
+            </ng-template>
+          </ion-modal>
+        </ion-col>
+
+        <!-- FILTRO GERAL -->
+        <ion-col size="12" size-md="12">
+          <ion-label class="labels" position="stacked">Filtrar</ion-label>
+          <ion-item>
+            <ion-input type="text" formControlName="outros" placeholder="Cidade, placa, motorista ou status..."
+              (ionInput)="buscarTabuleirosComFiltro()"></ion-input>
+          </ion-item>
+        </ion-col>
+
+      </ion-row>
+    </ion-grid>
+
+    <!-- BOTÕES -->
+    <ion-grid fixed class="ion-margin-top">
+      <ion-row>
+        <ion-col size="6">
+          <ion-button expand="block" color="primary" (click)="buscarTabuleirosComFiltro()">
+            Filtrar
+          </ion-button>
+        </ion-col>
+        <ion-col size="6">
+          <ion-button expand="block" color="danger" (click)="limparFiltro()">
+            Limpar Filtro
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+  </form>
+
+  <!-- LISTA -->
+  @if(!tabuleiroSelecionado){
+
+  <ion-grid fixed class="ion-margin-top">
+    <ion-row class="ion-justify-content-start ion-align-items-start">
+
+      @if(tabuleiros.length > 0){
+
+      @for (tabuleiro of tabuleiros; track tabuleiro.id) {
+      <ion-col size="12" size-md="6" size-lg="6">
+        <ion-card button color="warning" (click)="tabSelecionado(tabuleiro.id, tabuleiro.status)">
+
+          <ion-card-header>
+            <ion-card-title class="title-card">{{ tabuleiro.cidade }}</ion-card-title>
+
+            <ion-card-subtitle>
+              <ion-item>
+                <ion-label class="ion-text-center" style="font-weight: bold; font-size: large;">
+                  {{ tabuleiro.status }}
+                </ion-label>
+              </ion-item>
+            </ion-card-subtitle>
+          </ion-card-header>
+
+          <ion-card-content class="content-card">
+            <h5 style="font-weight:bold;">Data para Entrega</h5>
+            <p>{{ tabuleiro.data }}</p>
+
+            @if(tabuleiro.motorista == 'SEM MOTORISTA'){
+            <p><span style="font-weight: bold;">Motorista:</span> {{ tabuleiro.motorista }}</p>
+            }
+            @else {
+            <p><span style="font-weight: bold;">Motorista:</span> {{ tabuleiro.motorista }}</p>
+            }
+
+            @if(tabuleiro.placa == "SEM PLACA"){
+            <p><span style="font-weight:bold;">Placa:</span> {{ tabuleiro.placa }}</p>
+            }
+            @else {
+            <p><span style="font-weight:bold;">Placa:</span> {{ tabuleiro.placa }}</p>
+            }
+          </ion-card-content>
+
+        </ion-card>
+      </ion-col>
+      }
+
+      } @else {
+
+      <ion-col size="12">
+        <div class="empty-state">
+          <ion-icon name="clipboard-outline" class="empty-icon"></ion-icon>
+
+          <h3>Nenhum tabuleiro encontrado</h3>
+          <p>No momento não existem tabuleiros disponíveis para você.</p>
+
+          <ion-button fill="outline" (click)="recarregar()">
+            Atualizar
+          </ion-button>
+        </div>
+      </ion-col>
+
+      }
+
+    </ion-row>
+  </ion-grid>
+
+  <!-- PAGINAÇÃO -->
+  <ion-grid fixed class="ion-margin-top" *ngIf="totalPages > 1">
+    <ion-row class="ion-align-items-center">
+
+      <ion-col size="4">
+        <ion-button expand="block" (click)="paginaAnterior()" [disabled]="!podeIrAnterior">
+          Anterior
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="4" class="ion-text-center">
+        <div style="font-weight: 600;">
+          Página {{ page }} de {{ totalPages }}
+        </div>
+        <div style="font-size: 12px; opacity: 0.8;">
+          Total: {{ total }}
+        </div>
+      </ion-col>
+
+      <ion-col size="4">
+        <ion-button expand="block" (click)="proximaPagina()" [disabled]="!podeIrProxima">
+          Próxima
+        </ion-button>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+  }
+
 </ion-content>
+}
+
+@if(tabuleiroSelecionado){
+<app-tabuleiro-selecionado [idTabuleiro]="id_tabuleiro" [status]="status" (voltarPagAnterior)="voltarPaginaAnterior()"></app-tabuleiro-selecionado>
+}

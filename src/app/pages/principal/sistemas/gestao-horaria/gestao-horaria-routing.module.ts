@@ -7,15 +7,7 @@ const routes: Routes = [
   {
     path: '',
     component: GestaoHorariaPage
-  },
-  {
-    path: 'registros-mensal',
-    loadChildren: () => import('./sistemas/registros-mensal/registros-mensal.page').then( m => m.RegistrosMensalPage)
-  },
-  {
-    path: 'gestao-banco-horas',
-    loadChildren: () => import('./sistemas/gestao-banco-horas/gestao-banco-horas.page').then( m => m.GestaoBancoHorasPage)
-  },
+  }
 ];
 
 @NgModule({

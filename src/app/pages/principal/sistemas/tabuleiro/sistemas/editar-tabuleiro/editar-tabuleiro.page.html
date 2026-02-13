@@ -1,13 +1,63 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>editar-tabuleiro</ion-title>
+<ion-header>
+  <ion-toolbar color="warning">
+    <ion-title>
+      <div class="titulo-principal">Editar Tabuleiro</div>
+    </ion-title>
   </ion-toolbar>
 </ion-header>
+@if(!tabuleiroSelecionado){
+<ion-grid fixed>
+  <ion-row class="ion-justify-content-start ion-align-items-start">
+    @if(tabuleiros.length > 0){
+    @for (tabuleiro of tabuleiros; track tabuleiro.id) {
+    <ion-col size="12" size-md="6" size-lg="6">
+      <ion-card button color="warning" (click)="tabSelecionado(tabuleiro.id)">
+        <ion-card-header>
+          <ion-card-title class="title-card">{{ tabuleiro.cidade }}</ion-card-title>
+          <ion-card-subtitle>
+            <ion-item> <ion-label class="ion-text-center" style="font-weight: bold; font-size: large;">
+                {{ tabuleiro.status }}
+              </ion-label></ion-item>
+          </ion-card-subtitle>
+        </ion-card-header>
+        <h5 style="font-weight:bold;">Data para Entrega</h5>
+        <p>{{tabuleiro.data}}</p>
+        @if(tabuleiro.motorista == 'SEM MOTORISTA'){
+        <p><span style="font-weight: bold;">Motorista:</span> {{tabuleiro.motorista}}</p>
+        }
+        @if(tabuleiro.placa == "SEM PLACA"){
+        <p><span style="font-weight:bold;">Placa:</span> {{tabuleiro.placa}}</p>
+        }
+        <ion-card-content class="content-card">
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+    }
+    }
+    @else {
+    <ion-col size="12">
+      <div class="empty-state">
+        <ion-icon name="clipboard-outline" class="empty-icon"></ion-icon>
 
+        <h3>Nenhum tabuleiro encontrado</h3>
+        <p>
+          No momento não existem tabuleiros disponíveis para você.
+        </p>
+
+        <ion-button fill="outline" (click)="recarregar()">
+          Atualizar
+        </ion-button>
+      </div>
+    </ion-col>
+    }
+
+  </ion-row>
+</ion-grid>
+
+}
+
+@if(tabuleiroSelecionado){
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">editar-tabuleiro</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <app-tabuleiro-para-edicao [idTabuleiro]="id_tabuleiro"></app-tabuleiro-para-edicao>
 </ion-content>
+}

@@ -52,6 +52,13 @@ export class MapaService {
       return this.http.get(`${this.apiUrl}/mapa/buscar-mapa/${id_mapa}`);
   }
 
+  buscarPlacas(){
+    return this.http.get(`${this.apiUrl}/veiculos/buscar-veiculos`);
+  }
+  buscarMotoristas(){
+    return this.http.get(`${this.apiUrl}/motoristas/buscar-motoristas`);
+  }
+
   atualizarMapa(id: number, dados: any) {
   return this.http.put(
     `${this.apiUrl}/mapa/atualizar-mapa/${id}`,
